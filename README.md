@@ -10,23 +10,8 @@ This is a hobby project. It is not part of GTNH and not made or endorsed by the 
 
 | Mod | Version | What it does | Needs |
 |---|---|---|---|
-| [Day IO Plug](projects/003_io_plug) | 0.3.5 | Connects any machine with an inventory or tank to pipes, even the Bricked Blast Furnace | Day Lib |
-| [Day Lib](projects/000_lib) | 0.9.0 | Shared library with blocks and items that several mods use | |
-
-### Day IO Plug
-
-Some machines refuse pipes, above all the Bricked Blast Furnace and the Coke Oven. The IO-Plug connects them anyway.
-
-- **Place it:** Sneak and place it on the outside of the machine. On the Bricked Blast Furnace and the Coke Oven, any
-  brick of the outer wall will do.
-- **Set it up:** Right-click it to choose items or fluid, input or output, and the slot.
-- **Turn it:** A wrench turns the hole to another side.
-
-Three plugs are enough for steel: iron into slot 1, coal into slot 3, and one on Output with All for steel and ashes. Each
-input needs its own pipe. On a Coke Oven, a plug on Fluid drains the creosote.
-
-GTNH leaves the Bricked Blast Furnace manual on purpose, as a reason to move on to better machines. If you like it that
-way, this mod is not for you.
+| [Day IO Plug](projects/003_io_plug/docs/README.md) | 0.4.0 | Connects any machine with an inventory or tank to pipes, even the Bricked Blast Furnace and the Coke Oven | Day Lib |
+| [Day Lib](projects/000_lib) | 0.11.0 | Shared library with blocks and items that several mods use | |
 
 ## Installing
 
