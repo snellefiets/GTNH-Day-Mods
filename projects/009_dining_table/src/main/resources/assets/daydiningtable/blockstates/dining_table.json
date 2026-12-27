@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=south": { "model": "daydiningtable:block/dining_table" },
+    "facing=west": { "model": "daydiningtable:block/dining_table", "y": 90 },
+    "facing=north": { "model": "daydiningtable:block/dining_table", "y": 180 },
+    "facing=east": { "model": "daydiningtable:block/dining_table", "y": 270 }
+  }
+}

@@ -1,0 +1,21 @@
+# Day Tool Station, English. One line per key
+daytoolstation.button.einzeln=Single
+daytoolstation.button.einzeln.info=One ingot per slot, as before
+daytoolstation.button.ganze_barren=Whole ingots
+daytoolstation.button.ganze_barren.info=Every ingot is fully used
+daytoolstation.button.voll=Full
+daytoolstation.button.voll.info=The last one maybe only in part
+
+daytoolstation.button.one_ingot=1 ingot
+daytoolstation.button.ingots=%s ingots
+daytoolstation.button.then_percent=%s, then %s%%
+daytoolstation.button.then_ammo=%s, then %s ammo
+daytoolstation.button.not_worth_it=Less is missing than one ingot restores
+
+# Something other than an ingot is in the slot, like leather or flint
+daytoolstation.button.einzeln.info.piece=One piece per slot, as before
+daytoolstation.button.ganze_barren.info.piece=Every piece is fully used
+daytoolstation.button.voll.info.piece=The last one maybe only in part
+daytoolstation.button.one_ingot.piece=1 piece
+daytoolstation.button.ingots.piece=%s pieces
+daytoolstation.button.not_worth_it.piece=Less is missing than one piece restores

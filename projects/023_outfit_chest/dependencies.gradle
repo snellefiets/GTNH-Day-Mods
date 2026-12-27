@@ -1,0 +1,40 @@
+/*
+ * Dependencies of this mod.
+ *
+ *   implementation               for building and in runClient. For everything the mod cannot
+ *                                work without (plus required-after:... in @Mod)
+ *   compileOnly                  for building only. For optional mods the pack may lack
+ *   runtimeOnlyNonPublishable    in the test game only (runClient), e.g. NotEnoughItems
+ *
+ * Always take versions from the manifest of the pack version you build for, never "the
+ * latest". The examples below are for GTNH 2.9.3:
+ * https://raw.githubusercontent.com/GTNewHorizons/DreamAssemblerXXL/HEAD/releases/manifests/2.9.3.json
+ *
+ * ":dev" is the jar with readable names. If a mod only offers the regular jar, wrap it in
+ * rfg.deobf("group:name:version"). Do not use "gradlew updateDependencies" here: it fetches
+ * the latest versions, not those of the pack.
+ */
+dependencies {
+    // Draws the model from blockstates/
+    implementation("com.github.GTNewHorizons:GTNHLib:0.11.60:dev")
+
+    // The Iron Chest in the recipe
+    compileOnly("com.github.GTNewHorizons:ironchest:6.1.13:dev") { transitive = false }
+
+    // Everything below adds slots to the player and may be missing
+    compileOnly("com.github.GTNewHorizons:TinkersConstruct:1.14.126-GTNH:dev") { transitive = false }
+    compileOnly("com.github.GTNewHorizons:Mantle:0.5.4:dev") { transitive = false }
+    compileOnly("com.github.GTNewHorizons:Baubles-Expanded:2.2.30-GTNH:dev") { transitive = false }
+    compileOnly("com.github.GTNewHorizons:Galacticraft:3.4.41-GTNH:dev") { transitive = false }
+    compileOnly("com.github.GTNewHorizons:AdventureBackpack2:1.4.30-GTNH:dev") { transitive = false }
+    compileOnly("com.github.GTNewHorizons:CosmeticArmorReworked:1.0.7-GTNH:dev") { transitive = false }
+
+    // For @Nullable
+    compileOnly("org.jetbrains:annotations:25.0.0")
+
+    testImplementation(platform("org.junit:junit-bom:5.14.1"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+configurations.compileClasspath.resolutionStrategy.force("com.github.GTNewHorizons:GTNHLib:0.11.60")

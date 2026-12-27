@@ -1,0 +1,49 @@
+{
+  "order": 160,
+  "quests": [
+    {
+      "id": "outfit_chest",
+      "name": "Out of Office Outfit",
+      "icon": {
+        "item": "dayoutfitchest:outfit_chest"
+      },
+      "text": [
+        "Your grave puts everything back exactly where it was. You just have to die first. The Outfit Chest does it without the dying.",
+        "Put an Iron Chest on an Iron Rod and the rod on an Iron Plate, with a screwdriver and a hammer next to the chest. Then place it where you change clothes.",
+        "[note]Store Everything[/note] undresses you completely: inventory, armor, backpack, gloves, belts, rings and whatever else you wear.",
+        "[note]Take Everything[/note] puts every single piece back in its old slot. If the slot is taken, it goes into your inventory, and what does not fit stays in the chest.",
+        "Build a second one and you have two outfits."
+      ],
+      "optional": [
+        {
+          "item": "IronChest:BlockIronChest",
+          "count": 1
+        },
+        {
+          "item": "gregtech:gt.metaitem.01",
+          "meta": 23032,
+          "count": 1,
+          "ore": "stickIron"
+        },
+        {
+          "item": "gregtech:gt.metaitem.01",
+          "meta": 17032,
+          "count": 1,
+          "ore": "plateIron"
+        }
+      ],
+      "items": [
+        {
+          "item": "dayoutfitchest:outfit_chest",
+          "count": 1
+        }
+      ],
+      "rewards": [
+        {
+          "item": "dreamcraft:CoinAdventure",
+          "count": 10
+        }
+      ]
+    }
+  ]
+}

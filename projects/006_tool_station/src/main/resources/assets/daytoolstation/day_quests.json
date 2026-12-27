@@ -1,0 +1,20 @@
+{
+  "order": 90,
+  "quests": [
+    {
+      "id": "tool_station",
+      "name": "Good as New",
+      "icon": { "item": "TConstruct:ToolStationBlock" },
+      "text": [
+        "Repairing a tool ingot by ingot takes forever. The Tool Station and the Tool Forge have three buttons for that.",
+        "Put your tool and the ingots into the slots yourself, nothing is taken from your chests. Then pick a button.",
+        "Single uses one ingot per slot, as before. Whole ingots takes as many as are fully used. Full repairs the tool completely, even if the last ingot is only partly needed. Hover over a button to see what it costs.",
+        "Repair something with Full, then tick the box."
+      ],
+      "checkbox": true,
+      "rewards": [
+        { "item": "dreamcraft:CoinTechnicianI", "count": 5 }
+      ]
+    }
+  ]
+}

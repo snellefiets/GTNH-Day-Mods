@@ -1,0 +1,28 @@
+{
+  "order": 10,
+  "quests": [
+    {
+      "id": "light_ball",
+      "name": "Light in the Dark",
+      "icon": { "item": "daylightball:light_ball" },
+      "text": [
+        "What is down that shaft? Throw a Light Ball and see.",
+        "Right-click throws it where you look. It glows in flight, on the ground, under water and in your hand. It stays where it lands until you walk over it and pick it up again.",
+        "[note]Note: The light is only for your eyes, monsters still spawn in it. Dynamic Lights must be on in the video settings.[/note]",
+        "[warn]Warning: Lava and fire destroy it.[/warn]"
+      ],
+      "optional": [
+        { "item": "minecraft:glass", "count": 3, "ore": "blockGlass" },
+        { "item": "minecraft:slime_ball", "count": 3, "ore": "slimeball" },
+        { "item": "gregtech:gt.metaitem.01", "meta": 2534, "count": 3, "ore": "dustTricalciumPhosphate" },
+        { "item": "minecraft:redstone_torch", "count": 3 }
+      ],
+      "items": [
+        { "item": "daylightball:light_ball", "count": 3 }
+      ],
+      "rewards": [
+        { "item": "dreamcraft:CoinAdventure", "count": 10 }
+      ]
+    }
+  ]
+}

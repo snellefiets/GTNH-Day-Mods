@@ -1,0 +1,5 @@
+# Day Light Ball, English. One line per key: tile.daylightball.example.name=Example
+
+item.daylightball.light_ball.name=Light Ball
+item.daylightball.light_ball.tooltip.1=Right-click to throw it
+item.daylightball.light_ball.tooltip.2=It glows until you pick it up again

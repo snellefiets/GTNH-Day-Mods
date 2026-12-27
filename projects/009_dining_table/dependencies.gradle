@@ -1,0 +1,37 @@
+/*
+ * Dependencies of this mod.
+ *
+ *   implementation               for building and in runClient. For everything the mod cannot
+ *                                work without (plus required-after:... in @Mod)
+ *   compileOnly                  for building only. For optional mods the pack may lack
+ *   runtimeOnlyNonPublishable    in the test game only (runClient), e.g. NotEnoughItems
+ *
+ * Always take versions from the manifest of the pack version you build for, never "the
+ * latest". The ones below are for GTNH 2.9.3:
+ * https://raw.githubusercontent.com/GTNewHorizons/DreamAssemblerXXL/HEAD/releases/manifests/2.9.3.json
+ *
+ * ":dev" is the jar with readable names. If a mod only offers the regular jar, wrap it in
+ * rfg.deobf("group:name:version"). Do not use "gradlew updateDependencies" here: it fetches
+ * the latest versions, not those of the pack.
+ */
+dependencies {
+    // What counts as food, and what it gives right now
+    implementation("com.github.GTNewHorizons:AppleCore:3.3.13:dev")
+
+    // Block models as JSON
+    implementation("com.github.GTNewHorizons:GTNHLib:0.11.60:dev")
+
+    // History of the last meals. Optional, only one class uses it
+    compileOnly("com.github.GTNewHorizons:SpiceOfLife:2.2.13-carrot:dev") { transitive = false }
+
+    // @Nullable, only when compiling
+    compileOnly("org.jetbrains:annotations:25.0.0")
+
+    // Automatic tests, they run with every build
+    testImplementation(platform("org.junit:junit-bom:5.14.1"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+// AppleCore pulls in older versions than the pack has. Compile against the ones of the pack
+configurations.compileClasspath.resolutionStrategy.force("com.github.GTNewHorizons:GTNHLib:0.11.60")

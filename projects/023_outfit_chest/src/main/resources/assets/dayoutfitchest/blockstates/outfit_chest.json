@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "dayoutfitchest:block/outfit_chest"
+    },
+    "facing=west": {
+      "model": "dayoutfitchest:block/outfit_chest",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "dayoutfitchest:block/outfit_chest",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "dayoutfitchest:block/outfit_chest",
+      "y": 270
+    }
+  }
+}

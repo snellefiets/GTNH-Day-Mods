@@ -1,0 +1,34 @@
+/*
+ * Dependencies of this mod.
+ *
+ *   implementation               for building and in runClient. For everything the mod cannot
+ *                                work without (plus required-after:... in @Mod)
+ *   compileOnly                  for building only. For optional mods the pack may lack
+ *   runtimeOnlyNonPublishable    in the test game only (runClient), e.g. NotEnoughItems
+ *
+ * Always take versions from the manifest of the pack version you build for, never "the
+ * latest". The examples below are for GTNH 2.9.3:
+ * https://raw.githubusercontent.com/GTNewHorizons/DreamAssemblerXXL/HEAD/releases/manifests/2.9.3.json
+ *
+ * ":dev" is the jar with readable names. If a mod only offers the regular jar, wrap it in
+ * rfg.deobf("group:name:version"). Do not use "gradlew updateDependencies" here: it fetches
+ * the latest versions, not those of the pack.
+ */
+dependencies {
+    // Tool Station, Tool Forge and the list of repair rules
+    implementation("com.github.GTNewHorizons:TinkersConstruct:1.14.126-GTNH:dev")
+
+    // Draws buttons on a foreign window and handles clicks on them. Without it there are no buttons
+    compileOnly("com.github.GTNewHorizons:NotEnoughItems:2.8.178-GTNH:dev")
+
+    // Only the @Nullable marker
+    compileOnly("org.jetbrains:annotations:25.0.0")
+
+    // Automatic tests, they run with every build
+    testImplementation(platform("org.junit:junit-bom:5.14.1"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+// Tinkers' Construct pulls in an older NEI than the pack has. Compile against the one of the pack
+configurations.compileClasspath.resolutionStrategy.force("com.github.GTNewHorizons:NotEnoughItems:2.8.178-GTNH")

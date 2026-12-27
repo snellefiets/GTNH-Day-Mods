@@ -1,0 +1,25 @@
+{
+  "order": 40,
+  "quests": [
+    {
+      "id": "dining_table",
+      "name": "Dinner Is Served",
+      "icon": { "item": "daydiningtable:dining_table" },
+      "text": [
+        "Eat the same food over and over, and it fills you less and less. The Dining Table keeps track of that for you.",
+        "Put in as many different foods as you have and press Eat. You eat one after the other, always what you had least often lately, and nothing goes to waste."
+      ],
+      "optional": [
+        { "item": "minecraft:wooden_slab", "count": 3, "ore": "slabWood" },
+        { "item": "minecraft:stick", "count": 4, "ore": "stickWood" },
+        { "item": "minecraft:chest" }
+      ],
+      "items": [
+        { "item": "daydiningtable:dining_table" }
+      ],
+      "rewards": [
+        { "item": "dreamcraft:CoinCook", "count": 15 }
+      ]
+    }
+  ]
+}

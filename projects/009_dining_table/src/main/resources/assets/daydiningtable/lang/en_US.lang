@@ -1,0 +1,9 @@
+tile.daydiningtable.dining_table.name=Dining Table
+daydiningtable.eat=Eat
+daydiningtable.stop=Stop
+daydiningtable.eating=Eating: %s
+daydiningtable.eaten=Eaten:
+daydiningtable.full=You are full
+daydiningtable.empty=Put some food in
+daydiningtable.nothing_helps=Nothing left that helps
+daydiningtable.too_big=The rest would be wasted

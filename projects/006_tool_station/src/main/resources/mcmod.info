@@ -1,0 +1,21 @@
+{
+  "modListVersion": 2,
+  "modList": [{
+    "modid": "${modId}",
+    "name": "${modName}",
+    "description": "Tool Station and Tool Forge repair a tool in one go instead of ingot by ingot: three buttons in the existing window choose between a single ingot, as many as are fully used, and completely full. The same buttons refill ammunition and repair traveller's gear. It is only about repairing, so no new blocks and no cheaper repair, and Tinkers' Construct itself stays unchanged.",
+    "version": "${modVersion}",
+    "mcversion": "${minecraftVersion}",
+    "url": "",
+    "updateUrl": "",
+    "authorList": ["Snellefiets"],
+    "credits": "",
+    "logoFile": "",
+    "screenshots": [],
+    "parent": "",
+    "requiredMods": [],
+    "dependencies": [],
+    "dependants": [],
+    "useDependencyInformation": false
+  }]
+}
