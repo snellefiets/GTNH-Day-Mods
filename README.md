@@ -11,11 +11,13 @@ This is a hobby project. It is not part of GTNH and not made or endorsed by the 
 | Mod | Version | What it does | Needs |
 |---|---|---|---|
 | [Day Dining Table](projects/009_dining_table/docs/README.md) | 0.1.4 | A table that feeds you at the push of a button, always with the food you had least often lately | |
+| [Day Hoppy](projects/010_hopper_plus/docs/README.md) | 0.2.4 | A hopper that works in any direction, even upwards, and pulls from the block you place it on | |
 | [Day IO Plug](projects/003_io_plug/docs/README.md) | 0.4.0 | Connects any machine with an inventory or tank to pipes, even the Bricked Blast Furnace and the Coke Oven | Day Lib |
+| [Day Lift](projects/001_lift/docs/README.md) | 0.6.0 | A steam-powered elevator on rails: ride it up walls and around corners, or call it with a button | Day Lib |
 | [Day Light Ball](projects/005_light_ball/docs/README.md) | 0.1.9 | A throwable light: see into dark caves, shafts and lakes without placing a torch | |
 | [Day Outfit Chest](projects/023_outfit_chest/docs/README.md) | 0.1.2 | Stores everything you carry and wear with one click, and puts every piece back into its old slot with another | |
 | [Day Tool Station](projects/006_tool_station/docs/README.md) | 0.1.7 | Repairs Tinkers' Construct tools in one go: three buttons in the Tool Station take as many ingots as you want | |
-| [Day Lib](projects/000_lib/docs/README.md) | 0.11.0 | Shared library for my GTNH Day mods. Install it when one of them asks for it | |
+| [Day Lib](projects/000_lib/docs/README.md) | 0.12.0 | Shared library for my GTNH Day mods. Install it when one of them asks for it | |
 
 ## Installing
 
