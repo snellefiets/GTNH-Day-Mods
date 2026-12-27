@@ -1,0 +1,7 @@
+# LF everywhere, so that Windows and Linux see the same files
+* text=auto eol=lf
+*.bat text eol=crlf
+
+*.jar binary
+*.png binary
+*.ogg binary

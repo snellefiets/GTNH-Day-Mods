@@ -1,0 +1,33 @@
+# Day IO Plug, English. One line per key: tile.dayioplug.example.name=Example
+tile.dayioplug.ioplug.name=IO-Plug
+
+dayioplug.window.items=Items
+dayioplug.window.fluid=Fluid
+dayioplug.window.input=Input
+dayioplug.window.output=Output
+dayioplug.window.slot=Slot
+dayioplug.window.tank=Tank
+dayioplug.window.all=All
+dayioplug.window.all_slots=All %s slots
+dayioplug.window.all_single=1 slot
+dayioplug.window.tank_by_machine=Tank: chosen by the machine
+dayioplug.window.no_machine=No machine
+dayioplug.window.checking=Checking the machine
+dayioplug.window.empty=empty
+dayioplug.window.contents_items=%s x %s
+dayioplug.window.contents_fluid=%s L %s
+dayioplug.window.furnace=Furnace %s
+dayioplug.window.furnace_side=to the %s
+dayioplug.window.furnace_above=above
+dayioplug.window.furnace_below=below
+
+dayioplug.direction.north=north
+dayioplug.direction.south=south
+dayioplug.direction.west=west
+dayioplug.direction.east=east
+
+dayioplug.waila.slot=%s, %s, Slot %s
+dayioplug.waila.all=%s, %s, All
+dayioplug.waila.tank=%s, %s, Tank %s
+dayioplug.waila.no_number=%s, %s
+dayioplug.waila.furnace=Furnace %s, %s

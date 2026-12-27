@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "gregtech:blocks/iconsets/MACHINE_BRONZEBRICKS_SIDE",
+    "down": "gregtech:blocks/iconsets/MACHINE_BRONZEBRICKS_BOTTOM",
+    "up": "gregtech:blocks/iconsets/MACHINE_BRONZEBRICKS_TOP",
+    "north": "gregtech:blocks/iconsets/MACHINE_BRONZEBRICKS_SIDE",
+    "south": "gregtech:blocks/iconsets/MACHINE_BRONZEBRICKS_SIDE",
+    "west": "gregtech:blocks/iconsets/MACHINE_BRONZEBRICKS_SIDE",
+    "east": "gregtech:blocks/iconsets/MACHINE_BRONZEBRICKS_SIDE"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "order": 50,
+  "quests": [
+    {
+      "id": "io_plug",
+      "name": "Plug It In",
+      "icon": { "item": "dayioplug:ioplug" },
+      "text": [
+        "Some machines refuse pipes, above all the Bricked Blast Furnace and the Coke Oven. The IO-Plug connects them anyway.",
+        "Sneak and place it on the machine. On those two, any brick of the outer wall will do. Right-click it to choose items or fluid, input or output, and the slot. A wrench turns the hole to another side.",
+        "Three are enough for steel: iron into slot 1, coal into slot 3, and one on Output with All for steel and ashes. Each input needs its own pipe. On a Coke Oven, a plug on Fluid drains the creosote."
+      ],
+      "optional": [
+        { "item": "daylib:eisenkasten", "count": 3 },
+        { "item": "gregtech:gt.metaitem.01", "meta": 27032, "count": 6, "ore": "screwAnyIron" },
+        { "item": "gregtech:gt.metaitem.01", "meta": 23032, "count": 3, "ore": "stickAnyIron" },
+        { "item": "gregtech:gt.metaitem.01", "meta": 17032, "count": 3, "ore": "plateAnyIron" }
+      ],
+      "items": [
+        { "item": "dayioplug:ioplug", "count": 3 }
+      ],
+      "rewards": [
+        { "item": "dreamcraft:CoinTechnicianI", "count": 15 },
+        { "item": "enhancedlootbags:lootbag", "meta": 2 }
+      ]
+    }
+  ]
+}

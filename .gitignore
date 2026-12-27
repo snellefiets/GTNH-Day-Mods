@@ -1,0 +1,17 @@
+# Gradle and the test game, per mod
+.gradle/
+/projects/*/build/
+/projects/*/run/
+/projects/*/bin/
+/projects/*/out/
+/projects/*/logs/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+
+*.log

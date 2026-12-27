@@ -1,0 +1,31 @@
+# Day Lib, English. One line per key: tile.daylib.example.name=Example
+tile.daylib.dampfaggregat.name=Steam Power Unit
+tile.daylib.dampfaggregat.touch=Place it next to a device, any side will do
+tile.daylib.dampfaggregat.hint=Needs a free block in front of the vent
+tile.daylib.eisenkasten.name=Iron Hull
+item.daylib.bronzeknopf.name=Bronze Button
+daylib.powerunit.level=%s / %s L
+daylib.powerunit.steam=Steam: %s / %s L
+daylib.powerunit.on=On
+daylib.powerunit.off_redstone=Off (Redstone)
+daylib.powerunit.vent_blocked=Vent blocked
+daylib.powerunit.vent_hint=Use a wrench to turn it to a free block
+
+# Tickbreak, every 20 minutes of play
+daylib.tickbreak.name=Tickbreak
+daylib.tickbreak.countdown=%s until the next %s.
+daylib.tickbreak.announce=Tickbreak in %s seconds!
+daylib.tickbreak.command.usage=/tickbreak now | list | <seconds until the next Tickbreak>
+daylib.tickbreak.command.entry=%s %s: %s
+daylib.tickbreak.command.set=The next Tickbreak is in %s seconds.
+daylib.tickbreak.command.no_task=No mod needs a Tickbreak, so nothing is counted.
+
+# Mod Options
+config.daylib.tickbreak=Tickbreak
+config.daylib.tickbreak.windowseconds=Tickbreak: shortest time the window stays, in seconds
+config.daylib.tickbreak.showcountdown=Tickbreak: countdown at the top left
+config.daylib.tickbreak.announce=Tickbreak: warning in the chat 30 seconds before
+config.daylib.powerunit=Steam Power Unit
+config.daylib.powerunit.tankliters=Steam Power Unit: steam when full, in liters
+config.daylib.powerunit.ventliters=Steam Power Unit: liters used before it vents
+config.daylib.powerunit.ventdamage=Steam Power Unit: damage from the vent

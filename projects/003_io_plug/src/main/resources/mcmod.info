@@ -1,0 +1,21 @@
+{
+  "modListVersion": 2,
+  "modList": [{
+    "modid": "${modId}",
+    "name": "${modName}",
+    "description": "Connects any machine with an inventory or tank to pipes, above all the Bricked Blast Furnace, but also chests and every other processing machine: put a plug on the outside and choose whether it moves items or fluid, is input or output and which slot it serves. It is only about the connection, so no pipes of its own, and the machines themselves stay unchanged.",
+    "version": "${modVersion}",
+    "mcversion": "${minecraftVersion}",
+    "url": "",
+    "updateUrl": "",
+    "authorList": ["Dnny"],
+    "credits": "",
+    "logoFile": "",
+    "screenshots": [],
+    "parent": "",
+    "requiredMods": [],
+    "dependencies": [],
+    "dependants": [],
+    "useDependencyInformation": false
+  }]
+}

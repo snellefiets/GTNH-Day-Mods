@@ -1,0 +1,23 @@
+{
+  "multipart": [
+    { "apply": { "model": "daylib:block/power_unit_casing" } },
+    { "when": { "gauge": "down" }, "apply": { "model": "daylib:block/power_unit_gauge", "x": 90 } },
+    { "when": { "gauge": "up" }, "apply": { "model": "daylib:block/power_unit_gauge", "x": 270 } },
+    { "when": { "gauge": "north" }, "apply": { "model": "daylib:block/power_unit_gauge" } },
+    { "when": { "gauge": "south" }, "apply": { "model": "daylib:block/power_unit_gauge", "y": 180 } },
+    { "when": { "gauge": "west" }, "apply": { "model": "daylib:block/power_unit_gauge", "y": 270 } },
+    { "when": { "gauge": "east" }, "apply": { "model": "daylib:block/power_unit_gauge", "y": 90 } },
+    { "when": { "vent": "down" }, "apply": { "model": "daylib:block/power_unit_vent", "x": 90 } },
+    { "when": { "vent": "up" }, "apply": { "model": "daylib:block/power_unit_vent", "x": 270 } },
+    { "when": { "vent": "north" }, "apply": { "model": "daylib:block/power_unit_vent" } },
+    { "when": { "vent": "south" }, "apply": { "model": "daylib:block/power_unit_vent", "y": 180 } },
+    { "when": { "vent": "west" }, "apply": { "model": "daylib:block/power_unit_vent", "y": 270 } },
+    { "when": { "vent": "east" }, "apply": { "model": "daylib:block/power_unit_vent", "y": 90 } },
+    { "when": { "gauge": "up|north|south|west|east", "vent": "up|north|south|west|east" }, "apply": { "model": "daylib:block/power_unit_inlet", "x": 90 } },
+    { "when": { "gauge": "down|north|south|west|east", "vent": "down|north|south|west|east" }, "apply": { "model": "daylib:block/power_unit_inlet", "x": 270 } },
+    { "when": { "gauge": "down|up|south|west|east", "vent": "down|up|south|west|east" }, "apply": { "model": "daylib:block/power_unit_inlet" } },
+    { "when": { "gauge": "down|up|north|west|east", "vent": "down|up|north|west|east" }, "apply": { "model": "daylib:block/power_unit_inlet", "y": 180 } },
+    { "when": { "gauge": "down|up|north|south|east", "vent": "down|up|north|south|east" }, "apply": { "model": "daylib:block/power_unit_inlet", "y": 270 } },
+    { "when": { "gauge": "down|up|north|south|west", "vent": "down|up|north|south|west" }, "apply": { "model": "daylib:block/power_unit_inlet", "y": 90 } }
+  ]
+}

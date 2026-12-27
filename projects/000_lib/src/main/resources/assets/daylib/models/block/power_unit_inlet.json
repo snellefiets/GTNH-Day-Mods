@@ -1,0 +1,6 @@
+{
+  "parent": "daylib:block/power_unit_face",
+  "textures": {
+    "face": "daylib:blocks/power_unit_inlet"
+  }
+}
