@@ -10,7 +10,11 @@ This is a hobby project. It is not part of GTNH and not made or endorsed by the 
 
 | Mod | Version | What it does | Needs |
 |---|---|---|---|
+| [Day Dining Table](projects/009_dining_table/docs/README.md) | 0.1.4 | A table that feeds you at the push of a button, always with the food you had least often lately | |
 | [Day IO Plug](projects/003_io_plug/docs/README.md) | 0.4.0 | Connects any machine with an inventory or tank to pipes, even the Bricked Blast Furnace and the Coke Oven | Day Lib |
+| [Day Light Ball](projects/005_light_ball/docs/README.md) | 0.1.9 | A throwable light: see into dark caves, shafts and lakes without placing a torch | |
+| [Day Outfit Chest](projects/023_outfit_chest/docs/README.md) | 0.1.2 | Stores everything you carry and wear with one click, and puts every piece back into its old slot with another | |
+| [Day Tool Station](projects/006_tool_station/docs/README.md) | 0.1.7 | Repairs Tinkers' Construct tools in one go: three buttons in the Tool Station take as many ingots as you want | |
 | [Day Lib](projects/000_lib/docs/README.md) | 0.11.0 | Shared library for my GTNH Day mods. Install it when one of them asks for it | |
 
 ## Installing
@@ -27,15 +31,14 @@ Make a backup of your world first. If you remove a mod later, its blocks and ite
 
 You need a JDK 17 or newer. The first build downloads Gradle, Minecraft, Forge and GregTech, so it takes a while.
 
-Build Day Lib first, because the other mods are built against its jar:
+Build a mod in its own folder:
 
 ```bash
-cd projects/000_lib
-./gradlew build
-
-cd ../003_io_plug
+cd projects/005_light_ball
 ./gradlew build
 ```
+
+If the table says that a mod needs Day Lib, build `projects/000_lib` first, because the mod is built against its jar.
 
 On Windows, use `.\gradlew` instead of `./gradlew`. The finished jar is in `build/libs` of each mod. Take the one without
 `-dev` or `-sources` in its name.
