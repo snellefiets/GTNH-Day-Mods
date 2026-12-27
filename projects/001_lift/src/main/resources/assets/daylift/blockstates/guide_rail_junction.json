@@ -1,0 +1,9 @@
+{
+  "variants": {
+    "shape=0": { "model": "daylift:block/guide_rail_junction", "y": 180 },
+    "shape=1": { "model": "daylift:block/guide_rail_junction", "y": 270 },
+    "shape=2": { "model": "daylift:block/guide_rail_junction" },
+    "shape=3": { "model": "daylift:block/guide_rail_junction", "y": 90 },
+    "shape=4": { "model": "daylift:block/guide_rail_junction", "x": 270 }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "multipart": [
+    { "when": { "shape": "0" }, "apply": { "model": "daylift:block/guide_rail_with_button", "y": 180 } },
+    { "when": { "shape": "1" }, "apply": { "model": "daylift:block/guide_rail_with_button", "y": 270 } },
+    { "when": { "shape": "2" }, "apply": { "model": "daylift:block/guide_rail_with_button" } },
+    { "when": { "shape": "3" }, "apply": { "model": "daylift:block/guide_rail_with_button", "y": 90 } },
+    { "when": { "shape": "4" }, "apply": { "model": "daylift:block/horizontal_guide_rail_with_button", "x": 270, "y": 270 } },
+    { "when": { "shape": "5" }, "apply": { "model": "daylift:block/horizontal_guide_rail_with_button", "x": 270 } },
+    { "when": { "shape": "12" }, "apply": { "model": "daylift:block/horizontal_guide_rail_with_button", "y": 180 } },
+    { "when": { "shape": "13" }, "apply": { "model": "daylift:block/horizontal_guide_rail_with_button", "y": 270 } },
+    { "when": { "shape": "14" }, "apply": { "model": "daylift:block/horizontal_guide_rail_with_button" } },
+    { "when": { "shape": "15" }, "apply": { "model": "daylift:block/horizontal_guide_rail_with_button", "y": 90 } },
+    { "when": { "shape": "0", "called": "true" }, "apply": { "model": "daylift:block/button_lit", "y": 180 } },
+    { "when": { "shape": "1", "called": "true" }, "apply": { "model": "daylift:block/button_lit", "y": 270 } },
+    { "when": { "shape": "2", "called": "true" }, "apply": { "model": "daylift:block/button_lit" } },
+    { "when": { "shape": "3", "called": "true" }, "apply": { "model": "daylift:block/button_lit", "y": 90 } },
+    { "when": { "shape": "4", "called": "true" }, "apply": { "model": "daylift:block/button_lit", "x": 270, "y": 270 } },
+    { "when": { "shape": "5", "called": "true" }, "apply": { "model": "daylift:block/button_lit", "x": 270 } },
+    { "when": { "shape": "12", "called": "true" }, "apply": { "model": "daylift:block/button_lit", "y": 180 } },
+    { "when": { "shape": "13", "called": "true" }, "apply": { "model": "daylift:block/button_lit", "y": 270 } },
+    { "when": { "shape": "14", "called": "true" }, "apply": { "model": "daylift:block/button_lit" } },
+    { "when": { "shape": "15", "called": "true" }, "apply": { "model": "daylift:block/button_lit", "y": 90 } }
+  ]
+}

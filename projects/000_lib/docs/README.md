@@ -1,6 +1,6 @@
 # Day Lib
 
-> Shared library for my GTNH Day mods. Install it when one of them asks for it.
+> Shared library for my GregTech: New Horizons (GTNH) mods. Install it when one of them asks for it.
 
 You are probably here because one of my mods asked for this one. Day Lib holds the parts and items that several of them
 share, so each mod can stay small. Put it into your `mods` folder next to them and you are done, there is nothing to set up.
@@ -17,4 +17,4 @@ This mod contains the following items:
 - **Bronze Button**
 
 ---
-Version 0.11.0 · GTNH 2.9.3 · tested in singleplayer · [Changelog](CHANGELOG.md)
+Version 0.12.0 · GTNH 2.9.3 · tested in singleplayer · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/day-lib) · [Changelog](CHANGELOG.md)

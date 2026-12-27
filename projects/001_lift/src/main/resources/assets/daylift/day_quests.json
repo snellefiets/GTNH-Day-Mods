@@ -1,0 +1,58 @@
+{
+  "order": 60,
+  "quests": [
+    {
+      "id": "lift",
+      "name": "Going Up",
+      "icon": { "item": "daylift:plattform" },
+      "text": [
+        "A real elevator: a platform that drives along Guide Rails and runs on steam.",
+        "Run Guide Rails up a wall and use one with a button at every floor, in the first block above the ground. Keep 2 blocks clear in front of the rails.",
+        "The Steam Power Unit drives it. Attach one to any rail, just not where the platform drives, give it steam and keep the block at its vent free. Then right-click a rail with the Lift Platform to hang it there.",
+        "Right-click the platform to get on, drive with W and S, get off with Shift. A button calls it to your floor.",
+        "[note]Note: Something missing? Look at a button, it tells you what.[/note]"
+      ],
+      "optional": [
+        { "item": "gregtech:gt.blockmachines", "meta": 2 },
+        { "item": "gregtech:gt.metaitem.02", "meta": 20032, "count": 2, "ore": "gearGtSmallAnyIron" },
+        { "item": "Railcraft:part.rail", "count": 8 },
+        { "item": "minecraft:stone", "count": 8 },
+        { "item": "daylib:bronzeknopf", "count": 2 },
+        { "item": "gregtech:gt.metaitem.01", "meta": 17032, "count": 3, "ore": "plateAnyIron" },
+        { "item": "gregtech:gt.metaitem.01", "meta": 27032, "count": 20, "ore": "screwAnyIron" }
+      ],
+      "items": [
+        { "item": "daylib:dampfaggregat" },
+        { "item": "daylift:fuehrungsschiene", "count": 6 },
+        { "item": "daylift:schiene_mit_knopf", "count": 2 },
+        { "item": "daylift:plattform" }
+      ],
+      "rewards": [
+        { "item": "dreamcraft:CoinTechnicianI", "count": 15 },
+        { "item": "enhancedlootbags:lootbag", "meta": 2 }
+      ]
+    },
+    {
+      "id": "lift_corners",
+      "name": "Around the Corner",
+      "icon": { "item": "daylift:guide_rail_corner" },
+      "after": "lift",
+      "text": [
+        "The track does not have to go straight up. Guide Rails also run along a wall and across the floor, and there you drive with A and D too.",
+        "A Junction connects rails on all four sides. An Outer Edge leads around the outside of an edge, an Inner Edge through an inside corner. Right-click the track with an edge, it turns by itself.",
+        "[note]Note: Every 64 rails need one Steam Power Unit.[/note]"
+      ],
+      "optional": [
+        { "item": "daylift:fuehrungsschiene", "count": 5 }
+      ],
+      "items": [
+        { "item": "daylift:guide_rail_junction" },
+        { "item": "daylift:guide_rail_corner" },
+        { "item": "daylift:guide_rail_inner_edge" }
+      ],
+      "rewards": [
+        { "item": "dreamcraft:CoinTechnicianI", "count": 10 }
+      ]
+    }
+  ]
+}

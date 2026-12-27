@@ -1,0 +1,38 @@
+/*
+ * Dependencies of this mod.
+ *
+ *   implementation               for building and in runClient. For everything the mod cannot
+ *                                work without (plus required-after:... in @Mod)
+ *   compileOnly                  for building only. For optional mods the pack may lack
+ *   runtimeOnlyNonPublishable    in the test game only (runClient), e.g. NotEnoughItems
+ *
+ * Always take versions from the manifest of the pack version you build for, never "the
+ * latest". The examples below are for GTNH 2.9.3:
+ * https://raw.githubusercontent.com/GTNewHorizons/DreamAssemblerXXL/HEAD/releases/manifests/2.9.3.json
+ *
+ * ":dev" is the jar with readable names. If a mod only offers the regular jar, wrap it in
+ * rfg.deobf("group:name:version"). Do not use "gradlew updateDependencies" here: it fetches
+ * the latest versions, not those of the pack.
+ */
+dependencies {
+    // GregTech: wrench and recipe. Brings in NEI and everything else it needs itself
+    implementation("com.github.GTNewHorizons:GT5-Unofficial:5.09.54.279:dev")
+
+    // Config and the page under Mod Options
+    implementation("com.github.GTNewHorizons:GTNHLib:0.11.60:dev")
+
+    // GregTech was built with slightly older versions. What counts here are the ones in the pack
+    constraints {
+        implementation("com.github.GTNewHorizons:ModularUI2:2.3.99-1.7.10")
+        implementation("com.github.GTNewHorizons:StructureLib:1.4.47")
+        implementation("com.github.GTNewHorizons:waila:1.19.37")
+    }
+
+    // Automatic tests, they run with every build
+    testImplementation(platform("org.junit:junit-bom:5.14.1"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+// Compile against the GTNHLib of the pack, even if ModularUI2 pulls in a newer one
+configurations.compileClasspath.resolutionStrategy.force("com.github.GTNewHorizons:GTNHLib:0.11.60")

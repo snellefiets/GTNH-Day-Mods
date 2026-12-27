@@ -1,7 +1,9 @@
 package com.snellefiets.daylib.api;
 
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import gregtech.api.GregTechAPI;
@@ -14,7 +16,8 @@ import gregtech.api.util.GTUtility;
  * For blocks that a wrench turns like the machines of GregTech.
  * <p>
  * The wrench of GregTech turns them on its own, through {@code rotateBlock}. Those of other mods do not, for them
- * {@code onBlockActivated} has to call {@link #turn}.
+ * {@code onBlockActivated} has to call {@link #turn}. A block without {@link ITurnable} turns itself, between
+ * {@link #wearDown} and {@link #playSound}.
  */
 public final class Wrench {
 
@@ -25,8 +28,12 @@ public final class Wrench {
     private Wrench() {}
 
     /** Is it a wrench of any mod? */
+    public static boolean isWrench(ItemStack stack) {
+        return GTUtility.isStackInList(stack, GregTechAPI.sWrenchList);
+    }
+
     public static boolean isHeldBy(EntityPlayer player) {
-        return GTUtility.isStackInList(player.getCurrentEquippedItem(), GregTechAPI.sWrenchList);
+        return isWrench(player.getCurrentEquippedItem());
     }
 
     /** Does the block go there, and is it not there already? */
@@ -42,18 +49,22 @@ public final class Wrench {
      * @param target from {@link GTUtility#determineWrenchingSide}
      */
     public static <T extends TileEntity & ITurnable> void turn(T block, EntityPlayer player, ForgeDirection target) {
-        if (!canTurn(block, target) || !GTModHandler
-            .damageOrDechargeItem(player.getCurrentEquippedItem(), DAMAGE_PER_TURN, EU_PER_TURN, player)) {
-            return;
-        }
+        if (!canTurn(block, target) || !wearDown(player)) return;
         block.setFrontFacing(target);
-        GTUtility.sendSoundToPlayers(
-            block.getWorldObj(),
-            SoundResource.GTCEU_OP_WRENCH,
-            1.0F,
-            1.0F,
-            block.xCoord + 0.5,
-            block.yCoord + 0.5,
-            block.zCoord + 0.5);
+        playSound(block.getWorldObj(), block.xCoord, block.yCoord, block.zCoord);
+    }
+
+    /**
+     * Wears the wrench in the hand down by one turn. In creative mode that costs nothing. Only call it on the server.
+     *
+     * @return false if an electric one is empty. Then nothing may turn
+     */
+    public static boolean wearDown(EntityPlayer player) {
+        return GTModHandler.damageOrDechargeItem(player.getCurrentEquippedItem(), DAMAGE_PER_TURN, EU_PER_TURN, player);
+    }
+
+    /** Everyone near this block hears the wrench. Only call it on the server. */
+    public static void playSound(World world, int x, int y, int z) {
+        GTUtility.sendSoundToPlayers(world, SoundResource.GTCEU_OP_WRENCH, 1.0F, 1.0F, x + 0.5, y + 0.5, z + 0.5);
     }
 }

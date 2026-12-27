@@ -1,0 +1,26 @@
+{
+  "order": 20,
+  "quests": [
+    {
+      "id": "hoppy",
+      "name": "Any Way You Like",
+      "icon": { "item": "dayhopperplus:hopper_plus" },
+      "text": [
+        "A hopper only pulls from above. Hoppy pulls from whatever you place it on and passes items out on the opposite side, even upwards.",
+        "Sneak and place one on top of a chest. Sneak again and put a second chest above it, and the first one empties into the second.",
+        "Right-click a side with a wrench to move the output there. Pick the input side to swap both, and Hoppy fills the chest instead of emptying it.",
+        "[note]Note: It has a single slot, up to five in the Mod Options. Crafting it with a wrench turns it back into a normal hopper.[/note]"
+      ],
+      "optional": [
+        { "item": "minecraft:hopper" },
+        { "item": "gregtech:gt.metatool.01", "meta": 16, "ore": "craftingToolWrench" }
+      ],
+      "items": [
+        { "item": "dayhopperplus:hopper_plus" }
+      ],
+      "rewards": [
+        { "item": "dreamcraft:CoinTechnicianI", "count": 10 }
+      ]
+    }
+  ]
+}

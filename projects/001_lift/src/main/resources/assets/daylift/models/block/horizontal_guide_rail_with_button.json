@@ -1,0 +1,6 @@
+{
+  "parent": "daylift:block/guide_rail",
+  "textures": {
+    "front": "daylift:blocks/guide_rail_horizontal_button"
+  }
+}

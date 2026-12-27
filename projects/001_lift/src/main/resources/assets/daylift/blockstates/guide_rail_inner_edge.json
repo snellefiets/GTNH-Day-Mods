@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "shape=0": { "model": "daylift:block/guide_rail_inner_edge" },
+    "shape=1": { "model": "daylift:block/guide_rail_inner_edge" },
+    "shape=2": { "model": "daylift:block/guide_rail_inner_edge" },
+    "shape=3": { "model": "daylift:block/guide_rail_inner_edge" },
+    "shape=4": { "model": "daylift:block/guide_rail_inner_edge" },
+    "shape=5": { "model": "daylift:block/guide_rail_inner_edge" },
+    "shape=6": { "model": "daylift:block/guide_rail_inner_edge" },
+    "shape=7": { "model": "daylift:block/guide_rail_inner_edge" }
+  }
+}

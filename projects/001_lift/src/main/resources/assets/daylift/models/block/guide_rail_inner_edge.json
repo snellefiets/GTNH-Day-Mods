@@ -1,0 +1,32 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "particle": "blocks/stone",
+    "stone": "blocks/stone",
+    "line": "daylift:blocks/inner_edge"
+  },
+  "elements": [
+    {
+      "from": [ 0, 0, 0 ],
+      "to": [ 16, 16, 16 ],
+      "faces": {
+        "down": { "texture": "#stone", "cullface": "down" },
+        "up": { "texture": "#stone", "cullface": "up" },
+        "north": { "texture": "#stone", "cullface": "north" },
+        "south": { "texture": "#stone", "cullface": "south" },
+        "west": { "texture": "#stone", "cullface": "west" },
+        "east": { "texture": "#stone", "cullface": "east" }
+      }
+    },
+    {
+      "from": [ 0, 0, 0 ],
+      "to": [ 16, 16, 16 ],
+      "faces": {
+        "north": { "texture": "#line", "cullface": "north" },
+        "south": { "texture": "#line", "cullface": "south" },
+        "west": { "texture": "#line", "cullface": "west" },
+        "east": { "texture": "#line", "cullface": "east" }
+      }
+    }
+  ]
+}

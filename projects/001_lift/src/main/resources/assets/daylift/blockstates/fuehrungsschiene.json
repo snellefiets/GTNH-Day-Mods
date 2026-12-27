@@ -1,0 +1,14 @@
+{
+  "variants": {
+    "shape=0": { "model": "daylift:block/guide_rail", "y": 180 },
+    "shape=1": { "model": "daylift:block/guide_rail", "y": 270 },
+    "shape=2": { "model": "daylift:block/guide_rail" },
+    "shape=3": { "model": "daylift:block/guide_rail", "y": 90 },
+    "shape=4": { "model": "daylift:block/horizontal_guide_rail", "x": 270, "y": 270 },
+    "shape=5": { "model": "daylift:block/horizontal_guide_rail", "x": 270 },
+    "shape=12": { "model": "daylift:block/horizontal_guide_rail", "y": 180 },
+    "shape=13": { "model": "daylift:block/horizontal_guide_rail", "y": 270 },
+    "shape=14": { "model": "daylift:block/horizontal_guide_rail" },
+    "shape=15": { "model": "daylift:block/horizontal_guide_rail", "y": 90 }
+  }
+}
