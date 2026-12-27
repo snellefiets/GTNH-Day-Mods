@@ -11,7 +11,7 @@ This is a hobby project. It is not part of GTNH and not made or endorsed by the 
 | Mod | Version | What it does | Needs |
 |---|---|---|---|
 | [Day IO Plug](projects/003_io_plug/docs/README.md) | 0.4.0 | Connects any machine with an inventory or tank to pipes, even the Bricked Blast Furnace and the Coke Oven | Day Lib |
-| [Day Lib](projects/000_lib) | 0.11.0 | Shared library with blocks and items that several mods use | |
+| [Day Lib](projects/000_lib/docs/README.md) | 0.11.0 | Shared library for my GTNH Day mods. Install it when one of them asks for it | |
 
 ## Installing
 
