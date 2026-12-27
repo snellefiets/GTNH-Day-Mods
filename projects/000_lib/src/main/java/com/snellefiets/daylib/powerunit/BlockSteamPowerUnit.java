@@ -16,13 +16,12 @@ import com.gtnewhorizon.structurelib.structure.ICustomBlockSetting;
 import com.snellefiets.daylib.DayLib;
 import com.snellefiets.daylib.DayLibBlocks;
 import com.snellefiets.daylib.api.MachineBlock;
+import com.snellefiets.daylib.api.Wrench;
 import com.snellefiets.daylib.client.PowerUnitModel;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import gregtech.api.GregTechAPI;
 import gregtech.api.enums.SoundResource;
-import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTUtility;
 
 /**
@@ -108,18 +107,13 @@ public class BlockSteamPowerUnit extends MachineBlock
     @Override
     public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float hitX,
         float hitY, float hitZ) {
-        ItemStack held = player.getCurrentEquippedItem();
-        if (world.isRemote) return true;
-        if (!GTUtility.isStackInList(held, GregTechAPI.sWrenchList)) {
+        if (world.isRemote || !(world.getTileEntity(x, y, z) instanceof TileSteamPowerUnit unit)) return true;
+        if (Wrench.isHeldBy(player)) {
+            ForgeDirection clicked = ForgeDirection.getOrientation(side);
+            Wrench.turn(unit, player, GTUtility.determineWrenchingSide(clicked, hitX, hitY, hitZ));
+        } else {
             GuiFactories.tileEntity()
                 .open(player, x, y, z);
-            return true;
-        }
-        ForgeDirection target = GTUtility.determineWrenchingSide(ForgeDirection.getOrientation(side), hitX, hitY, hitZ);
-        if (world.getTileEntity(x, y, z) instanceof TileSteamPowerUnit unit && unit.canTurn(target)
-            && GTModHandler.damageOrDechargeItem(held, 1, 1000, player)) {
-            unit.setFrontFacing(target);
-            GTUtility.sendSoundToPlayers(world, SoundResource.GTCEU_OP_WRENCH, 1.0F, 1.0F, x + 0.5, y + 0.5, z + 0.5);
         }
         return true;
     }
@@ -132,7 +126,7 @@ public class BlockSteamPowerUnit extends MachineBlock
     /** Turns the vent to this side. */
     @Override
     public boolean rotateBlock(World world, int x, int y, int z, ForgeDirection target) {
-        if (!(world.getTileEntity(x, y, z) instanceof TileSteamPowerUnit unit) || !unit.canTurn(target)) {
+        if (!(world.getTileEntity(x, y, z) instanceof TileSteamPowerUnit unit) || !Wrench.canTurn(unit, target)) {
             return false;
         }
         unit.setFrontFacing(target);

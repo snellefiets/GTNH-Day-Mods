@@ -7,8 +7,10 @@ import net.minecraft.network.PacketBuffer;
 import net.minecraftforge.fluids.FluidStack;
 
 import com.cleanroommc.modularui.network.NetworkUtils;
+import com.snellefiets.dayioplug.device.Content;
 import com.snellefiets.dayioplug.device.Device;
 import com.snellefiets.dayioplug.device.FurnaceDevice;
+import com.snellefiets.dayioplug.device.Mode;
 import com.snellefiets.dayioplug.plug.PlugSettings;
 import com.snellefiets.dayioplug.plug.TileIoPlug;
 
@@ -21,33 +23,31 @@ final class WindowState {
     /** Until the server has answered. */
     static final WindowState EMPTY = new WindowState();
 
-    /**
-     * The player can choose between these furnaces, each with the position of its center seen from the brick: x, y, z.
-     */
+    /** The furnaces to choose from, each with the position of its center seen from the brick: x, y, z. */
     int[][] furnaces = {};
     /** The chosen one from 1, 0 = it is no longer there. */
     int furnace;
 
-    /** False means: no device, everything below is 0 then. */
+    /** Without a device everything below stays empty. */
     boolean hasDevice;
     /** The client reads the name from this block. */
     int x;
     int y;
     int z;
 
-    // What works on the device
-    boolean items;
-    boolean fluids;
-    boolean input;
-    boolean output;
+    // What works on the device. Input and Output for the content that is set
+    boolean hasItems;
+    boolean hasFluid;
+    boolean hasInput;
+    boolean hasOutput;
 
     // What is set
     boolean isNew;
-    boolean isFluid;
-    boolean isOutput;
+    Content content = Content.ITEMS;
+    Mode mode = Mode.INPUT;
     int number;
 
-    /** This many numbers can be chosen. */
+    /** How many numbers there are to choose from. */
     int count;
     /** "All" works as well instead of a number. */
     boolean canUseAll;
@@ -83,37 +83,41 @@ final class WindowState {
         state.z = device.z;
 
         state.isNew = settings.isNew();
-        state.isFluid = settings.fluid();
-        state.isOutput = settings.output();
+        state.content = settings.content();
+        state.mode = settings.mode();
         state.all = settings.all();
         state.number = state.all ? 0 : settings.number(device);
-
-        state.items = device.count(false, false) + device.count(false, true) > 0;
-        state.fluids = device.count(true, false) + device.count(true, true) > 0;
-        state.input = device.count(state.isFluid, false) > 0;
-        state.output = device.count(state.isFluid, true) > 0;
-        state.count = state.deviceChoosesTank() ? 0 : device.count(state.isFluid, state.isOutput);
-        state.canUseAll = !state.isFluid && device.canUseAll(state.isOutput);
-        state.isBeingChecked = device.count(false, false) == 0 && device.isBeingChecked();
-        if (state.all) return state;
-
-        if (state.isFluid) {
-            FluidStack contents = device.fluidContents(state.isOutput, settings.index());
-            state.fluid = contents == null || contents.amount <= 0 ? null : contents.copy();
-        } else {
-            ItemStack contents = device.contents(settings.index());
-            if (contents != null && contents.stackSize > 0) {
-                state.item = contents.copy();
-                state.item.stackSize = 1;
-                state.itemCount = contents.stackSize;
-            }
-        }
+        state.addChoice(device);
+        if (!state.all) state.addContents(device, settings.index());
         return state;
+    }
+
+    private void addChoice(Device device) {
+        hasItems = device.has(Content.ITEMS);
+        hasFluid = device.has(Content.FLUID);
+        hasInput = device.count(content, Mode.INPUT) > 0;
+        hasOutput = device.count(content, Mode.OUTPUT) > 0;
+        count = deviceChoosesTank() ? 0 : device.count(content, mode);
+        canUseAll = content == Content.ITEMS && device.canUseAll(mode);
+        isBeingChecked = device.count(Content.ITEMS, Mode.INPUT) == 0 && device.isBeingChecked();
+    }
+
+    private void addContents(Device device, int index) {
+        if (content == Content.FLUID) {
+            FluidStack contents = device.fluidContents(mode, index);
+            fluid = contents == null || contents.amount <= 0 ? null : contents.copy();
+            return;
+        }
+        ItemStack contents = device.contents(index);
+        if (contents == null || contents.stackSize <= 0) return;
+        item = contents.copy();
+        item.stackSize = 1;
+        itemCount = contents.stackSize;
     }
 
     /** There are no numbers for Fluid Input, the device decides there. */
     boolean deviceChoosesTank() {
-        return isFluid && !isOutput;
+        return content == Content.FLUID && mode == Mode.INPUT;
     }
 
     static WindowState read(PacketBuffer buffer) {
@@ -127,13 +131,13 @@ final class WindowState {
         state.x = buffer.readInt();
         state.y = buffer.readInt();
         state.z = buffer.readInt();
-        state.items = buffer.readBoolean();
-        state.fluids = buffer.readBoolean();
-        state.input = buffer.readBoolean();
-        state.output = buffer.readBoolean();
+        state.hasItems = buffer.readBoolean();
+        state.hasFluid = buffer.readBoolean();
+        state.hasInput = buffer.readBoolean();
+        state.hasOutput = buffer.readBoolean();
         state.isNew = buffer.readBoolean();
-        state.isFluid = buffer.readBoolean();
-        state.isOutput = buffer.readBoolean();
+        state.content = NetworkUtils.readEnumValue(buffer, Content.class);
+        state.mode = NetworkUtils.readEnumValue(buffer, Mode.class);
         state.number = buffer.readInt();
         state.count = buffer.readInt();
         state.canUseAll = buffer.readBoolean();
@@ -155,13 +159,13 @@ final class WindowState {
         buffer.writeInt(x);
         buffer.writeInt(y);
         buffer.writeInt(z);
-        buffer.writeBoolean(items);
-        buffer.writeBoolean(fluids);
-        buffer.writeBoolean(input);
-        buffer.writeBoolean(output);
+        buffer.writeBoolean(hasItems);
+        buffer.writeBoolean(hasFluid);
+        buffer.writeBoolean(hasInput);
+        buffer.writeBoolean(hasOutput);
         buffer.writeBoolean(isNew);
-        buffer.writeBoolean(isFluid);
-        buffer.writeBoolean(isOutput);
+        NetworkUtils.writeEnumValue(buffer, content);
+        NetworkUtils.writeEnumValue(buffer, mode);
         buffer.writeInt(number);
         buffer.writeInt(count);
         buffer.writeBoolean(canUseAll);
@@ -178,8 +182,8 @@ final class WindowState {
     }
 
     private Object[] values() {
-        return new Object[] { furnaces, furnace, hasDevice, x, y, z, items, fluids, input, output, isNew, isFluid,
-            isOutput, number, count, canUseAll, all, isBeingChecked, itemCount, fluid == null ? null : fluid.getFluid(),
-            fluid == null ? 0 : fluid.amount };
+        return new Object[] { furnaces, furnace, hasDevice, x, y, z, hasItems, hasFluid, hasInput, hasOutput, isNew,
+            content, mode, number, count, canUseAll, all, isBeingChecked, itemCount,
+            fluid == null ? null : fluid.getFluid(), fluid == null ? 0 : fluid.amount };
     }
 }

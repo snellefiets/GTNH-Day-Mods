@@ -5,7 +5,6 @@ import java.util.Arrays;
 import net.minecraft.block.Block;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
@@ -18,12 +17,10 @@ import com.snellefiets.dayioplug.DayIoPlugBlocks;
 import com.snellefiets.daylib.DayLib;
 import com.snellefiets.daylib.DayLibBlocks;
 import com.snellefiets.daylib.api.MachineBlock;
+import com.snellefiets.daylib.api.Wrench;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
-import gregtech.api.GregTechAPI;
-import gregtech.api.enums.SoundResource;
-import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTUtility;
 
 /**
@@ -73,18 +70,13 @@ public class BlockIoPlug extends MachineBlock {
     @Override
     public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float hitX,
         float hitY, float hitZ) {
-        if (world.isRemote) return true;
-        ItemStack held = player.getCurrentEquippedItem();
-        if (!GTUtility.isStackInList(held, GregTechAPI.sWrenchList)) {
+        if (world.isRemote || !(world.getTileEntity(x, y, z) instanceof TileIoPlug plug)) return true;
+        if (Wrench.isHeldBy(player)) {
+            ForgeDirection clicked = ForgeDirection.getOrientation(side);
+            Wrench.turn(plug, player, GTUtility.determineWrenchingSide(clicked, hitX, hitY, hitZ));
+        } else {
             GuiFactories.tileEntity()
                 .open(player, x, y, z);
-            return true;
-        }
-        ForgeDirection target = GTUtility.determineWrenchingSide(ForgeDirection.getOrientation(side), hitX, hitY, hitZ);
-        if (world.getTileEntity(x, y, z) instanceof TileIoPlug plug && plug.canTurn(target)
-            && GTModHandler.damageOrDechargeItem(held, 1, 1000, player)) {
-            plug.setFrontFacing(target);
-            GTUtility.sendSoundToPlayers(world, SoundResource.GTCEU_OP_WRENCH, 1.0F, 1.0F, x + 0.5, y + 0.5, z + 0.5);
         }
         return true;
     }
@@ -100,7 +92,7 @@ public class BlockIoPlug extends MachineBlock {
     /** Turns the hole to this side. GregTech also asks on the client, but it is only turned on the server. */
     @Override
     public boolean rotateBlock(World world, int x, int y, int z, ForgeDirection target) {
-        if (!(world.getTileEntity(x, y, z) instanceof TileIoPlug plug) || !plug.canTurn(target)) return false;
+        if (!(world.getTileEntity(x, y, z) instanceof TileIoPlug plug) || !Wrench.canTurn(plug, target)) return false;
         if (!world.isRemote) plug.setFrontFacing(target);
         return true;
     }

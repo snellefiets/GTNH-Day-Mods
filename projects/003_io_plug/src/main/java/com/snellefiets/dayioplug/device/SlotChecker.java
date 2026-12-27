@@ -65,5 +65,6 @@ public final class SlotChecker {
         FINDINGS.clear();
         THOROUGH.clear();
         PENDING.clear();
+        CrashGuard.clear();
     }
 }

@@ -2,7 +2,9 @@ package com.snellefiets.dayioplug.plug;
 
 import net.minecraft.nbt.NBTTagCompound;
 
+import com.snellefiets.dayioplug.device.Content;
 import com.snellefiets.dayioplug.device.Device;
+import com.snellefiets.dayioplug.device.Mode;
 
 /**
  * What is set on a plug. It remembers the index in the device and not just the number from the window. So it keeps
@@ -10,16 +12,19 @@ import com.snellefiets.dayioplug.device.Device;
  */
 public final class PlugSettings {
 
-    private static final String NBT_KIND = "Art";
-    private static final String NBT_DIRECTION = "Richtung";
+    private static final String NBT_CONTENT = "Art";
+    private static final String NBT_MODE = "Richtung";
     private static final String NBT_NUMBER = "Nummer";
     private static final String NBT_SLOT = "Slot";
     private static final String NBT_DEVICE = "Geraet";
     private static final String NBT_FURNACE = "Ofen";
     private static final String NBT_ALL = "Alle";
+    /** Items and Input are 0. */
+    private static final byte FLUID_IN_SAVE = 1;
+    private static final byte OUTPUT_IN_SAVE = 1;
 
-    private boolean fluid;
-    private boolean output;
+    private Content content = Content.ITEMS;
+    private Mode mode = Mode.INPUT;
     /** From 1 as in the window, 0 = never set. */
     private int number;
     /** The slot or tank in the device, -1 = it does not exist there. */
@@ -34,12 +39,12 @@ public final class PlugSettings {
      */
     private int[] furnace;
 
-    public boolean fluid() {
-        return fluid;
+    public Content content() {
+        return content;
     }
 
-    public boolean output() {
-        return output;
+    public Mode mode() {
+        return mode;
     }
 
     public int index() {
@@ -48,7 +53,7 @@ public final class PlugSettings {
 
     /** All slots at once? That does not exist for fluids. */
     public boolean all() {
-        return all && !fluid;
+        return all && content == Content.ITEMS;
     }
 
     public String type() {
@@ -66,7 +71,7 @@ public final class PlugSettings {
 
     /** The number under which the window shows the index now, 0 = no longer there. */
     public int number(Device device) {
-        return device != null && index >= 0 && matches(device) ? device.number(fluid, output, index) : number;
+        return device != null && index >= 0 && matches(device) ? device.number(content, mode, index) : number;
     }
 
     boolean matches(Device device) {
@@ -75,7 +80,7 @@ public final class PlugSettings {
 
     /** Does this device have what is set here? */
     boolean worksOn(Device device) {
-        return matches(device) && (all() ? device.canUseAll(output) : index >= 0);
+        return matches(device) && (all() ? device.canUseAll(mode) : index >= 0);
     }
 
     /**
@@ -90,15 +95,15 @@ public final class PlugSettings {
     /** The first thing that works on this device. */
     private boolean chooseDefault(Device device) {
         // Maybe the check still finds an input, then Output would be the wrong choice
-        if (device.count(false, false) == 0 && device.isBeingChecked()) return false;
-        return choose(device, false, false, 1) || choose(device, false, true, 1)
-            || choose(device, true, false, 1)
-            || choose(device, true, true, 1);
+        if (device.count(Content.ITEMS, Mode.INPUT) == 0 && device.isBeingChecked()) return false;
+        return choose(device, Content.ITEMS, Mode.INPUT, 1) || choose(device, Content.ITEMS, Mode.OUTPUT, 1)
+            || choose(device, Content.FLUID, Mode.INPUT, 1)
+            || choose(device, Content.FLUID, Mode.OUTPUT, 1);
     }
 
-    /** The device was replaced: same kind, direction and number. */
+    /** The device was replaced: same content, mode and number. */
     private boolean carryOver(Device device) {
-        int newIndex = device.index(fluid, output, number);
+        int newIndex = device.index(content, mode, number);
         if (newIndex < 0 && device.isBeingChecked()) return false;
         index = newIndex;
         remember(device);
@@ -110,46 +115,52 @@ public final class PlugSettings {
         furnace = device.furnacePosition();
     }
 
-    /** Kind, direction and number stay. */
+    /** Content, mode and number stay. */
     void chooseFurnace(Device chosen) {
         furnace = chosen.furnacePosition();
     }
 
-    boolean chooseKind(Device device, boolean newFluid) {
-        return choose(device, newFluid, device.count(newFluid, output) > 0 ? output : !output, number);
+    /** If the device has nothing for the current mode, the other one applies. */
+    boolean chooseContent(Device device, Content newContent) {
+        return choose(device, newContent, mode, number) || choose(device, newContent, other(mode), number);
     }
 
-    boolean chooseDirection(Device device, boolean newOutput) {
-        return choose(device, fluid, newOutput, number);
+    private static Mode other(Mode mode) {
+        return mode == Mode.INPUT ? Mode.OUTPUT : Mode.INPUT;
+    }
+
+    boolean chooseMode(Device device, Mode newMode) {
+        return choose(device, content, newMode, number);
     }
 
     boolean chooseNumber(Device device, int newNumber) {
-        if (!choose(device, fluid, output, newNumber)) return false;
+        if (!choose(device, content, mode, newNumber)) return false;
         all = false;
         return true;
     }
 
     boolean chooseAll(Device device) {
-        if (fluid || !device.canUseAll(output) || !choose(device, false, output, number)) return false;
+        if (content == Content.FLUID || !device.canUseAll(mode)) return false;
+        if (!choose(device, Content.ITEMS, mode, number)) return false;
         all = true;
         return true;
     }
 
     /** If this number does not exist there, 1 applies. If "All" does not work there, the number applies again. */
-    private boolean choose(Device device, boolean newFluid, boolean newOutput, int newNumber) {
-        if (device.count(newFluid, newOutput) == 0) return false;
-        fluid = newFluid;
-        output = newOutput;
-        number = device.index(fluid, output, newNumber) < 0 ? 1 : newNumber;
-        index = device.index(fluid, output, number);
-        if (!fluid && !device.canUseAll(output)) all = false;
+    private boolean choose(Device device, Content newContent, Mode newMode, int newNumber) {
+        if (device.count(newContent, newMode) == 0) return false;
+        content = newContent;
+        mode = newMode;
+        number = device.index(content, mode, newNumber) < 0 ? 1 : newNumber;
+        index = device.index(content, mode, number);
+        if (content == Content.ITEMS && !device.canUseAll(mode)) all = false;
         remember(device);
         return true;
     }
 
     void read(NBTTagCompound nbt) {
-        fluid = nbt.getByte(NBT_KIND) == 1;
-        output = nbt.getByte(NBT_DIRECTION) == 1;
+        content = nbt.getByte(NBT_CONTENT) == FLUID_IN_SAVE ? Content.FLUID : Content.ITEMS;
+        mode = nbt.getByte(NBT_MODE) == OUTPUT_IN_SAVE ? Mode.OUTPUT : Mode.INPUT;
         number = nbt.getInteger(NBT_NUMBER);
         index = nbt.getInteger(NBT_SLOT);
         all = nbt.getBoolean(NBT_ALL);
@@ -158,8 +169,8 @@ public final class PlugSettings {
     }
 
     void write(NBTTagCompound nbt) {
-        nbt.setByte(NBT_KIND, (byte) (fluid ? 1 : 0));
-        nbt.setByte(NBT_DIRECTION, (byte) (output ? 1 : 0));
+        nbt.setByte(NBT_CONTENT, content == Content.FLUID ? FLUID_IN_SAVE : 0);
+        nbt.setByte(NBT_MODE, mode == Mode.OUTPUT ? OUTPUT_IN_SAVE : 0);
         nbt.setInteger(NBT_NUMBER, number);
         nbt.setInteger(NBT_SLOT, index);
         nbt.setBoolean(NBT_ALL, all);

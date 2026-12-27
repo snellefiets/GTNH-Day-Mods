@@ -25,7 +25,7 @@ public abstract class Device {
         this.type = type;
     }
 
-    /** This tells the plug whether a device of the same kind is still there. It is in the save of every plug. */
+    /** Tells the plug whether a device of the same kind is still there. It is in the save of every plug. */
     public final String type() {
         return type;
     }
@@ -49,11 +49,11 @@ public abstract class Device {
      * Does "All" work here? For Output wherever something comes out. For Input only in a storage, otherwise every raw
      * material would end up in every slot.
      */
-    public final boolean canUseAll(boolean output) {
-        return output ? slots().count(true) > 0 : isStorage();
+    public final boolean canUseAll(Mode mode) {
+        return mode == Mode.OUTPUT ? slots().count(Mode.OUTPUT) > 0 : isStorage();
     }
 
-    /** The way into the slots, null = has none. */
+    /** null = the device has no slots. */
     public abstract IInventory inventory();
 
     /** What is in the slot? The stack of the device, not a copy. */
@@ -77,8 +77,8 @@ public abstract class Device {
     protected abstract FluidStack inputContents();
 
     /** What is in this tank? Do not change it, it may be the real contents. */
-    public final FluidStack fluidContents(boolean output, int index) {
-        if (!output) return inputContents();
+    public final FluidStack fluidContents(Mode mode, int index) {
+        if (mode == Mode.INPUT) return inputContents();
         FluidTankInfo[] tanks = outputTanks();
         return index < 0 || index >= tanks.length ? null : tanks[index].fluid;
     }
@@ -99,7 +99,7 @@ public abstract class Device {
 
     /** Takes at most this many L out of this tank. */
     public final FluidStack take(int index, int amount, boolean doIt) {
-        FluidStack contents = fluidContents(true, index);
+        FluidStack contents = fluidContents(Mode.OUTPUT, index);
         int liters = contents == null ? 0 : Math.min(amount, contents.amount);
         return liters <= 0 ? null : take(new FluidStack(contents, liters), doIt);
     }
@@ -116,22 +116,26 @@ public abstract class Device {
         return false;
     }
 
-    /** This many numbers exist. For Fluid Input exactly one, there the device chooses the tank. */
-    public final int count(boolean fluid, boolean output) {
-        if (!fluid) return slots().count(output);
-        if (output) return outputTanks().length;
+    public final boolean has(Content content) {
+        return count(content, Mode.INPUT) > 0 || count(content, Mode.OUTPUT) > 0;
+    }
+
+    /** How many numbers there are to choose from. Only one for Fluid Input, there the device chooses the tank. */
+    public final int count(Content content, Mode mode) {
+        if (content == Content.ITEMS) return slots().count(mode);
+        if (mode == Mode.OUTPUT) return outputTanks().length;
         return acceptsFluid() ? 1 : 0;
     }
 
     /** The index for a number, -1 = it does not exist here. */
-    public final int index(boolean fluid, boolean output, int number) {
-        if (!fluid) return slots().slot(output, number);
-        return number < 1 || number > count(true, output) ? -1 : number - 1;
+    public final int index(Content content, Mode mode, int number) {
+        if (content == Content.ITEMS) return slots().slot(mode, number);
+        return number < 1 || number > count(Content.FLUID, mode) ? -1 : number - 1;
     }
 
     /** The number for an index, 0 = cannot be chosen. */
-    public final int number(boolean fluid, boolean output, int index) {
-        if (!fluid) return slots().number(output, index);
-        return index < 0 || index >= count(true, output) ? 0 : index + 1;
+    public final int number(Content content, Mode mode, int index) {
+        if (content == Content.ITEMS) return slots().number(mode, index);
+        return index < 0 || index >= count(Content.FLUID, mode) ? 0 : index + 1;
     }
 }

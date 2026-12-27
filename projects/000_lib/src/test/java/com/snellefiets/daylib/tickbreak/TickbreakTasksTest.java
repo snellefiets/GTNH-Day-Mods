@@ -24,8 +24,10 @@ class TickbreakTasksTest {
 
     private String order() {
         StringBuilder text = new StringBuilder();
-        for (TickbreakTasks.Entry entry : list) text.append(entry.task.text())
-            .append(' ');
+        for (TickbreakTasks.Entry entry : list) {
+            text.append(entry.task.text())
+                .append(' ');
+        }
         return text.toString()
             .trim();
     }

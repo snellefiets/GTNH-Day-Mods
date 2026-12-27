@@ -1,6 +1,7 @@
 package com.snellefiets.dayioplug.pipe;
 
 import com.enderio.core.common.util.FluidUtil;
+import com.snellefiets.dayioplug.device.Content;
 import com.snellefiets.dayioplug.plug.TileIoPlug;
 
 /**
@@ -14,6 +15,6 @@ public final class EnderConnection {
     public static void register() {
         FluidUtil.fluidReceptors.add(
             tank -> !(tank instanceof TileIoPlug plug) || plug.settings()
-                .fluid());
+                .content() == Content.FLUID);
     }
 }

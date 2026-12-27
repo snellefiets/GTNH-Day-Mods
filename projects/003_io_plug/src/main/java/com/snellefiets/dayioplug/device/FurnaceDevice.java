@@ -36,7 +36,7 @@ public final class FurnaceDevice extends Device {
     private final int dy;
     private final int dz;
 
-    /** The controller as last seen. null = gone or not loaded. */
+    /** The controller when it was last looked up. null = gone or not loaded. */
     private IGregTechTileEntity controller;
 
     /** @param position of the controller, seen from the plug. It tells the plug which furnace was its own */
@@ -68,10 +68,14 @@ public final class FurnaceDevice extends Device {
         return new int[] { -front.offsetX - dx, -dy, -front.offsetZ - dz };
     }
 
-    /** Does the brick belong to this furnace? The furnace may be unfinished. */
-    boolean hasBrick() {
+    /** The controller may have been removed or turned since the last time. */
+    void lookUpController() {
         controller = world.blockExists(x, y, z) && world.getTileEntity(x, y, z) instanceof IGregTechTileEntity tile
             && FurnacePlan.of(tile.getMetaTileEntity()) == plan ? tile : null;
+    }
+
+    /** Does the brick belong to this furnace, as last looked up? The furnace may be unfinished. */
+    boolean hasBrick() {
         if (controller == null || !plan.contains(controller.getFrontFacing(), dx, dy, dz)) return false;
         boolean atController = dx == 0 && dy == 0 && dz == 0;
         return atController
@@ -81,6 +85,7 @@ public final class FurnaceDevice extends Device {
     /** The furnace itself keeps track of whether its wall is complete. */
     @Override
     public boolean isStillThere() {
+        lookUpController();
         return hasBrick() && isComplete() && isFullyLoaded() && slotsMatch();
     }
 

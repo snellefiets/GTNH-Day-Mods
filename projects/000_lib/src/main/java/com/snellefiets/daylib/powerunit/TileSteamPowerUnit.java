@@ -39,19 +39,9 @@ import gregtech.api.util.GTUtility;
 public class TileSteamPowerUnit extends TileEntity
     implements IFluidHandler, IPowerUnit, ITurnable, IGuiHolder<PosGuiData> {
 
-    /** This many L of steam make 1 EU, as everywhere in GregTech. */
-    private static final int LITERS_PER_EU = 2;
-
-    private static final String NBT_STEAM = "Dampf";
-    private static final String NBT_VENTED = "Ablass";
-    private static final String NBT_VENT = "Abzug";
-    private static final String NBT_GAUGE = "Anzeige";
     private static final FluidTankInfo[] NO_TANK = {};
 
-    /** In L. */
-    private int steam;
-    /** In L, used up since the last hiss. */
-    private int vented;
+    private final SteamTank tank = new SteamTank(() -> DayLibConfig.tankLiters, () -> DayLibConfig.ventLiters);
     /** Null until someone has set the sides. The rule for the projector applies then. */
     private PowerUnitSides sides;
     private boolean unloaded;
@@ -71,17 +61,19 @@ public class TileSteamPowerUnit extends TileEntity
     @Override
     public int fill(ForgeDirection side, FluidStack inflow, boolean doIt) {
         if (inflow == null || !canFill(side, inflow.getFluid())) return 0;
-        int amount = Math.min(inflow.amount, DayLibConfig.tankLiters - steam);
-        if (amount <= 0) return 0;
-        if (doIt) setSteam(steam + amount);
+        int amount = tank.roomFor(inflow.amount);
+        if (amount > 0 && doIt) {
+            tank.add(amount);
+            markForSaving();
+        }
         return amount;
     }
 
     @Override
     public FluidTankInfo[] getTankInfo(ForgeDirection side) {
         if (!isInlet(side)) return NO_TANK;
-        FluidStack contents = steam > 0 ? Materials.Steam.getGas(steam) : null;
-        return new FluidTankInfo[] { new FluidTankInfo(contents, DayLibConfig.tankLiters) };
+        FluidStack contents = steam() > 0 ? Materials.Steam.getGas(steam()) : null;
+        return new FluidTankInfo[] { new FluidTankInfo(contents, tank.capacity()) };
     }
 
     // Nothing ever comes out through pipes
@@ -105,17 +97,16 @@ public class TileSteamPowerUnit extends TileEntity
 
     @Override
     public long availableEU() {
-        return idleReason() == IdleReason.NONE ? steam / LITERS_PER_EU : 0;
+        return idleReason() == IdleReason.NONE ? tank.availableEU() : 0;
     }
 
     @Override
     public boolean drawEU(long amount) {
         if (amount < 0 || amount > availableEU()) return false;
-        int liters = (int) amount * LITERS_PER_EU;
-        setSteam(steam - liters);
-        vented += liters;
-        if (vented >= DayLibConfig.ventLiters) {
-            vented %= DayLibConfig.ventLiters;
+        tank.draw(amount);
+        markForSaving();
+        if (tank.isHissDue()) {
+            tank.hiss();
             releaseSteam();
         }
         return true;
@@ -131,10 +122,10 @@ public class TileSteamPowerUnit extends TileEntity
         if (!isPresent()) return IdleReason.EMPTY;
         if (hasRedstone()) return IdleReason.REDSTONE;
         if (isVentBlocked()) return IdleReason.VENT_BLOCKED;
-        return steam < LITERS_PER_EU ? IdleReason.EMPTY : IdleReason.NONE;
+        return tank.availableEU() == 0 ? IdleReason.EMPTY : IdleReason.NONE;
     }
 
-    @Override
+    /** The side it was placed against. */
     public ForgeDirection mountSide() {
         return BlockSteamPowerUnit.mountSide(getBlockMetadata());
     }
@@ -164,10 +155,6 @@ public class TileSteamPowerUnit extends TileEntity
     /** @param player the horizontal side the player is standing on */
     void placedBy(ForgeDirection player) {
         setSides(PowerUnitSides.whenPlaced(mountSide(), player));
-    }
-
-    boolean canTurn(ForgeDirection target) {
-        return isValidFacing(target) && target != vent();
     }
 
     private void setSides(PowerUnitSides changed) {
@@ -233,11 +220,10 @@ public class TileSteamPowerUnit extends TileEntity
 
     /** In L. */
     public int steam() {
-        return steam;
+        return tank.steam();
     }
 
-    private void setSteam(int liters) {
-        steam = liters;
+    private void markForSaving() {
         worldObj.markTileEntityChunkModified(xCoord, yCoord, zCoord, this);
     }
 
@@ -255,45 +241,28 @@ public class TileSteamPowerUnit extends TileEntity
     @Override
     public void readFromNBT(NBTTagCompound nbt) {
         super.readFromNBT(nbt);
-        // If the tank was made smaller in the config, the rest is lost
-        steam = Math.max(0, Math.min(nbt.getInteger(NBT_STEAM), DayLibConfig.tankLiters));
-        vented = nbt.getInteger(NBT_VENTED);
-        readSides(nbt);
+        tank.readFromNBT(nbt);
+        sides = PowerUnitSides.readFromNBT(nbt);
     }
 
     @Override
     public void writeToNBT(NBTTagCompound nbt) {
         super.writeToNBT(nbt);
-        nbt.setInteger(NBT_STEAM, steam);
-        nbt.setInteger(NBT_VENTED, vented);
-        writeSides(nbt);
-    }
-
-    private void readSides(NBTTagCompound nbt) {
-        // Without this entry the unit was placed before vents existed
-        sides = nbt.hasKey(NBT_VENT)
-            ? new PowerUnitSides(
-                ForgeDirection.getOrientation(nbt.getByte(NBT_VENT)),
-                ForgeDirection.getOrientation(nbt.getByte(NBT_GAUGE)))
-            : null;
-    }
-
-    private void writeSides(NBTTagCompound nbt) {
-        nbt.setByte(NBT_VENT, (byte) vent().ordinal());
-        nbt.setByte(NBT_GAUGE, (byte) gauge().ordinal());
+        tank.writeToNBT(nbt);
+        sides().writeToNBT(nbt);
     }
 
     /** The client only needs the sides, to draw them. The window and WAILA fetch the steam level themselves. */
     @Override
     public Packet getDescriptionPacket() {
         NBTTagCompound nbt = new NBTTagCompound();
-        writeSides(nbt);
+        sides().writeToNBT(nbt);
         return new S35PacketUpdateTileEntity(xCoord, yCoord, zCoord, 0, nbt);
     }
 
     @Override
     public void onDataPacket(NetworkManager network, S35PacketUpdateTileEntity packet) {
-        readSides(packet.func_148857_g());
+        sides = PowerUnitSides.readFromNBT(packet.func_148857_g());
         worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
     }
 

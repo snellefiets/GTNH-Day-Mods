@@ -19,7 +19,9 @@ import com.gtnewhorizon.gtnhlib.capability.CapabilityProvider;
 import com.gtnewhorizon.gtnhlib.capability.item.ItemIO;
 import com.snellefiets.dayioplug.DayIoPlug;
 import com.snellefiets.dayioplug.DayIoPlugBlocks;
+import com.snellefiets.dayioplug.device.Content;
 import com.snellefiets.dayioplug.device.Device;
+import com.snellefiets.dayioplug.device.Mode;
 
 import buildcraft.api.transport.IPipeConnection;
 import buildcraft.api.transport.IPipeTile;
@@ -37,6 +39,7 @@ public abstract class Passage extends TileEntity
 
     static final String BUILDCRAFT = "BuildCraft|Transport";
 
+    private static final int FULL_STACK = 64;
     private static final int[] ONE_SLOT = { 0 };
     private static final int[] NO_SLOT = {};
     private static final FluidTankInfo[] NO_TANK = {};
@@ -76,11 +79,11 @@ public abstract class Passage extends TileEntity
     /**
      * Passes a question on to the device.
      *
-     * @param fluid    the plug has to be set like this for it
+     * @param content  the plug has to be set to this for it
      * @param fallback the answer if it is not, if there is no device or if the slot does not exist there
      */
-    private <T> T ask(boolean fluid, T fallback, Function<Device, T> question) {
-        if (isAsking || worldObj == null || worldObj.isRemote || settings.fluid() != fluid) return fallback;
+    private <T> T ask(Content content, T fallback, Function<Device, T> question) {
+        if (isAsking || worldObj == null || worldObj.isRemote || settings.content() != content) return fallback;
         Device device = device();
         if (device == null || !settings.worksOn(device)) return fallback;
         isAsking = true;
@@ -101,21 +104,21 @@ public abstract class Passage extends TileEntity
 
     /** @param slot at the hole */
     private <T> T atSlot(int slot, T fallback, SlotQuestion<T> question) {
-        return ask(false, fallback, device -> {
-            int index = settings.all() ? device.index(false, settings.output(), slot + 1) : settings.index();
+        return ask(Content.ITEMS, fallback, device -> {
+            int index = settings.all() ? device.index(Content.ITEMS, settings.mode(), slot + 1) : settings.index();
             return index < 0 ? fallback : question.ask(device, index);
         });
     }
 
     @Override
     public int getSizeInventory() {
-        return settings.all() ? ask(false, ONE_SLOT.length, device -> device.count(false, settings.output()))
-            : ONE_SLOT.length;
+        if (!settings.all()) return ONE_SLOT.length;
+        return ask(Content.ITEMS, ONE_SLOT.length, device -> device.count(Content.ITEMS, settings.mode()));
     }
 
     @Override
     public int[] getAccessibleSlotsFromSide(int side) {
-        if (settings.fluid() || side != hole().ordinal()) return NO_SLOT;
+        if (settings.content() == Content.FLUID || side != hole().ordinal()) return NO_SLOT;
         int count = getSizeInventory();
         if (allSlots.length != count) {
             allSlots = IntStream.range(0, count)
@@ -126,7 +129,7 @@ public abstract class Passage extends TileEntity
 
     @Override
     public boolean isItemValidForSlot(int slot, ItemStack stack) {
-        if (settings.output() || stack == null) return false;
+        if (settings.mode() == Mode.OUTPUT || stack == null) return false;
         return atSlot(
             slot,
             false,
@@ -153,8 +156,8 @@ public abstract class Passage extends TileEntity
             stack.getMaxStackSize(),
             device.inventory()
                 .getInventoryStackLimit());
-        for (int number = 1; number <= device.count(false, false); number++) {
-            ItemStack contents = device.contents(device.index(false, false, number));
+        for (int number = 1; number <= device.count(Content.ITEMS, Mode.INPUT); number++) {
+            ItemStack contents = device.contents(device.index(Content.ITEMS, Mode.INPUT, number));
             if (contents != null && contents.stackSize < full && isSame(contents, stack)) return true;
         }
         return false;
@@ -171,7 +174,7 @@ public abstract class Passage extends TileEntity
 
     @Override
     public boolean canExtractItem(int slot, ItemStack stack, int side) {
-        return side == hole().ordinal() && settings.output()
+        return side == hole().ordinal() && settings.mode() == Mode.OUTPUT
             && stack != null
             && atSlot(slot, false, (device, index) -> device.canExtract(index, stack));
     }
@@ -235,7 +238,7 @@ public abstract class Passage extends TileEntity
     public void markDirty() {
         searchedItem = null;
         writeBack();
-        ask(false, null, device -> {
+        ask(Content.ITEMS, null, device -> {
             device.inventory()
                 .markDirty();
             return null;
@@ -250,8 +253,8 @@ public abstract class Passage extends TileEntity
     @Override
     public int getInventoryStackLimit() {
         return ask(
-            false,
-            64,
+            Content.ITEMS,
+            FULL_STACK,
             device -> device.inventory()
                 .getInventoryStackLimit());
     }
@@ -286,14 +289,17 @@ public abstract class Passage extends TileEntity
     // endregion
     // region Fluid
 
-    private boolean isTank(ForgeDirection side, boolean output) {
-        return settings.fluid() && settings.output() == output && side == hole();
+    private boolean isTank(ForgeDirection side, Mode mode) {
+        return settings.content() == Content.FLUID && settings.mode() == mode && side == hole();
     }
 
     @Override
     public FluidTankInfo[] getTankInfo(ForgeDirection side) {
-        if (!settings.fluid() || side != hole()) return NO_TANK;
-        FluidTankInfo[] tanks = ask(true, NO_TANK, settings.output() ? this::selectedTank : Device::allTanks);
+        if (settings.content() != Content.FLUID || side != hole()) return NO_TANK;
+        FluidTankInfo[] tanks = ask(
+            Content.FLUID,
+            NO_TANK,
+            settings.mode() == Mode.OUTPUT ? this::selectedTank : Device::allTanks);
         return tanks.length == 0 ? EMPTY_TANK : tanks;
     }
 
@@ -305,18 +311,18 @@ public abstract class Passage extends TileEntity
 
     @Override
     public boolean canFill(ForgeDirection side, Fluid fluid) {
-        return isTank(side, false);
+        return isTank(side, Mode.INPUT);
     }
 
     @Override
     public int fill(ForgeDirection side, FluidStack inflow, boolean doIt) {
-        if (inflow == null || !isTank(side, false)) return 0;
-        return ask(true, 0, device -> device.fill(inflow, doIt));
+        if (inflow == null || !isTank(side, Mode.INPUT)) return 0;
+        return ask(Content.FLUID, 0, device -> device.fill(inflow, doIt));
     }
 
     @Override
     public boolean canDrain(ForgeDirection side, Fluid fluid) {
-        return isTank(side, true);
+        return isTank(side, Mode.OUTPUT);
     }
 
     @Override
@@ -327,8 +333,8 @@ public abstract class Passage extends TileEntity
 
     @Override
     public FluidStack drain(ForgeDirection side, int amount, boolean doIt) {
-        if (!isTank(side, true)) return null;
-        return ask(true, null, device -> device.take(settings.index(), amount, doIt));
+        if (!isTank(side, Mode.OUTPUT)) return null;
+        return ask(Content.FLUID, null, device -> device.take(settings.index(), amount, doIt));
     }
 
     // endregion
@@ -345,7 +351,8 @@ public abstract class Passage extends TileEntity
     @Override
     @Optional.Method(modid = BUILDCRAFT)
     public ConnectOverride overridePipeConnection(IPipeTile.PipeType pipe, ForgeDirection side) {
-        IPipeTile.PipeType matching = settings.fluid() ? IPipeTile.PipeType.FLUID : IPipeTile.PipeType.ITEM;
+        IPipeTile.PipeType matching = settings.content() == Content.FLUID ? IPipeTile.PipeType.FLUID
+            : IPipeTile.PipeType.ITEM;
         return side == hole() && pipe == matching ? ConnectOverride.DEFAULT : ConnectOverride.DISCONNECT;
     }
 

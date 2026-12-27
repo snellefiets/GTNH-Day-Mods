@@ -21,10 +21,12 @@ import com.cleanroommc.modularui.screen.UISettings;
 import com.cleanroommc.modularui.value.sync.PanelSyncManager;
 import com.snellefiets.dayioplug.DayIoPlug;
 import com.snellefiets.dayioplug.DayIoPlugConfig;
+import com.snellefiets.dayioplug.device.Content;
 import com.snellefiets.dayioplug.device.Device;
 import com.snellefiets.dayioplug.device.DeviceFinder;
 import com.snellefiets.dayioplug.device.FurnaceDevice;
 import com.snellefiets.dayioplug.device.FurnaceFinder;
+import com.snellefiets.dayioplug.device.Mode;
 import com.snellefiets.dayioplug.pipe.FluidOutput;
 import com.snellefiets.dayioplug.pipe.ItemOutput;
 import com.snellefiets.dayioplug.pipe.PipeGuard;
@@ -85,6 +87,8 @@ public class TileIoPlug extends Passage implements IGuiHolder<PosGuiData>, IMach
         int x = xCoord + back.offsetX;
         int y = yCoord + back.offsetY;
         int z = zCoord + back.offsetZ;
+        // Two plugs back to back would pass every question on to each other
+        if (worldObj.blockExists(x, y, z) && worldObj.getTileEntity(x, y, z) instanceof TileIoPlug) return null;
         Device neighbor = DeviceFinder.find(worldObj, x, y, z, settings.type());
         if (neighbor != null) return neighbor;
         List<FurnaceDevice> furnaces = furnaces();
@@ -105,10 +109,9 @@ public class TileIoPlug extends Passage implements IGuiHolder<PosGuiData>, IMach
     private int number(List<FurnaceDevice> furnaces) {
         if (settings.furnace() == null) return furnaces.isEmpty() ? 0 : 1;
         for (int i = 0; i < furnaces.size(); i++) {
-            if (Arrays.equals(
-                furnaces.get(i)
-                    .furnacePosition(),
-                settings.furnace())) return i + 1;
+            int[] position = furnaces.get(i)
+                .furnacePosition();
+            if (Arrays.equals(position, settings.furnace())) return i + 1;
         }
         return 0;
     }
@@ -145,10 +148,6 @@ public class TileIoPlug extends Passage implements IGuiHolder<PosGuiData>, IMach
     /** The machine is on this side. */
     public ForgeDirection machineSide() {
         return machine == null ? hole().getOpposite() : machine;
-    }
-
-    boolean canTurn(ForgeDirection target) {
-        return isValidFacing(target) && target != hole();
     }
 
     // ITurnable: this tells GregTech to draw its grid while the wrench is held
@@ -222,7 +221,7 @@ public class TileIoPlug extends Passage implements IGuiHolder<PosGuiData>, IMach
             ticksUntilCheck = CHECK_TICKS;
             check();
         }
-        if (settings.output() && isDue(DayIoPlugConfig.Transport.outputTicks)) pushOutput();
+        if (settings.mode() == Mode.OUTPUT && isDue(DayIoPlugConfig.Transport.outputTicks)) pushOutput();
     }
 
     private void check() {
@@ -240,7 +239,7 @@ public class TileIoPlug extends Passage implements IGuiHolder<PosGuiData>, IMach
     /** If a foreign device crashes here, it should not take the whole world down on every start. */
     private void pushOutput() {
         try {
-            if (settings.fluid()) FluidOutput.push(this);
+            if (settings.content() == Content.FLUID) FluidOutput.push(this);
             else ItemOutput.push(this);
         } catch (RuntimeException | LinkageError | StackOverflowError error) {
             if (!errorReported) {
@@ -257,14 +256,14 @@ public class TileIoPlug extends Passage implements IGuiHolder<PosGuiData>, IMach
         return settings;
     }
 
-    public void chooseKind(boolean fluid) {
-        boolean before = settings.fluid();
-        choose(found -> settings.chooseKind(found, fluid));
-        if (settings.fluid() != before) PipeGuard.connect(this);
+    public void chooseContent(Content content) {
+        Content before = settings.content();
+        choose(found -> settings.chooseContent(found, content));
+        if (settings.content() != before) PipeGuard.connect(this);
     }
 
-    public void chooseDirection(boolean output) {
-        choose(found -> settings.chooseDirection(found, output));
+    public void chooseMode(Mode mode) {
+        choose(found -> settings.chooseMode(found, mode));
     }
 
     public void chooseNumber(int number) {

@@ -10,7 +10,9 @@ public interface ITickbreakWork {
     int done();
 
     /**
-     * Does a part of the work, less than 20 ms if possible, so that the bar moves smoothly.
+     * Does a part of the work, less than 20 ms if possible, so that the bar moves smoothly. It is called until it says
+     * that everything is done, and the game stands still until then. So it has to say so at some point, even if
+     * something goes wrong. A task that works for 30 seconds is named in the log, but never stopped.
      *
      * @return whether everything is done
      */

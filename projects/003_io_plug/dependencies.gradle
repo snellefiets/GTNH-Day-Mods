@@ -14,12 +14,12 @@
  * rfg.deobf("group:name:version"). Do not use "gradlew updateDependencies" here: it fetches
  * the latest versions, not those of the pack.
  */
-// Day Lib from this repo. publish.py builds it first, its version is only in its own gradle.properties
+// Day Lib from this repo, it has to be built first. Its version is only in its own gradle.properties
 def daylib = new Properties()
 file("../000_lib/gradle.properties").withInputStream { daylib.load(it) }
 
 dependencies {
-    // Iron casing and the rule for breaking blocks
+    // Iron casing, wrench, pipes and the rule for breaking blocks
     implementation(files("../000_lib/build/libs/daylib-${daylib.modVersion}-dev.jar"))
 
     // GregTech: recipes, pipes, machines. Brings in IC2, StructureLib, ModularUI2, NEI, WAILA, BuildCraft and EnderIO

@@ -3,7 +3,9 @@ package com.snellefiets.dayioplug.pipe;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import com.snellefiets.dayioplug.device.Content;
 import com.snellefiets.dayioplug.plug.TileIoPlug;
+import com.snellefiets.daylib.api.FluidConnection;
 
 import gregtech.api.interfaces.metatileentity.IConnectable;
 import gregtech.api.interfaces.metatileentity.IMetaTileEntity;
@@ -22,8 +24,7 @@ public final class PipeGuard {
     /** Disconnects every item pipe that is not at the hole, and when set to "Fluid" also the one at the hole. */
     public static void disconnect(TileIoPlug plug) {
         for (ForgeDirection side : ForgeDirection.VALID_DIRECTIONS) {
-            if (side == plug.hole() && !plug.settings()
-                .fluid()) continue;
+            if (side == plug.hole() && !movesFluid(plug)) continue;
             MTEItemPipe pipe = itemPipe(plug, side);
             if (pipe != null && pipe.isConnectedAtSide(side.getOpposite())) pipe.disconnect(side.getOpposite());
         }
@@ -32,8 +33,7 @@ public final class PipeGuard {
     /** Connects the pipe at the hole, so that nobody has to grab a wrench after changing the setting. */
     public static void connect(TileIoPlug plug) {
         ForgeDirection hole = plug.hole();
-        IConnectable pipe = plug.settings()
-            .fluid() ? fluidPipe(plug, hole) : itemPipe(plug, hole);
+        IConnectable pipe = movesFluid(plug) ? fluidPipe(plug, hole) : itemPipe(plug, hole);
         if (pipe != null) pipe.connect(hole.getOpposite());
     }
 
@@ -45,6 +45,11 @@ public final class PipeGuard {
         }
     }
 
+    private static boolean movesFluid(TileIoPlug plug) {
+        return plug.settings()
+            .content() == Content.FLUID;
+    }
+
     /** The item pipe from GregTech on this side, null = there is none. */
     static MTEItemPipe itemPipe(TileIoPlug plug, ForgeDirection side) {
         return machine(plug, side) instanceof MTEItemPipe pipe ? pipe : null;
@@ -52,7 +57,7 @@ public final class PipeGuard {
 
     /** The fluid pipe from GregTech on this side, null = there is none. */
     static MTEFluidPipe fluidPipe(TileIoPlug plug, ForgeDirection side) {
-        return machine(plug, side) instanceof MTEFluidPipe pipe ? pipe : null;
+        return FluidConnection.pipe(plug.getWorldObj(), plug.xCoord, plug.yCoord, plug.zCoord, side);
     }
 
     /** Never loads a chunk. */

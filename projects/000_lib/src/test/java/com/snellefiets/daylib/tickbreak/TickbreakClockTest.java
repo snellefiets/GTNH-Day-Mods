@@ -35,6 +35,14 @@ class TickbreakClockTest {
     }
 
     @Test
+    void secondsAreRoundedUp() {
+        assertEquals(0, TickbreakClock.toSeconds(0));
+        assertEquals(1, TickbreakClock.toSeconds(1));
+        assertEquals(1, TickbreakClock.toSeconds(20));
+        assertEquals(2, TickbreakClock.toSeconds(21));
+    }
+
+    @Test
     void setTo35SecondsItWarnsAfterFive() {
         clock.set(35 * 20);
         assertEquals(5 * 20, ticksUntil(Due.WARNING));

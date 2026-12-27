@@ -18,7 +18,6 @@ import com.snellefiets.daylib.tickbreak.network.TickbreakNetwork;
 public final class TickbreakCommand extends CommandBase {
 
     private static final int OPERATOR = 2;
-    private static final int TICKS_PER_SECOND = 20;
     private static final String TEXT = "daylib.tickbreak.command.";
 
     @Override
@@ -50,16 +49,18 @@ public final class TickbreakCommand extends CommandBase {
             return;
         }
         if (args[0].equals("list")) {
-            for (TickbreakTasks.Entry entry : TickbreakTasks.all()) sender.addChatMessage(
-                new ChatComponentTranslation(
-                    TEXT + "entry",
-                    entry.priority,
-                    entry.modId,
-                    new ChatComponentTranslation(entry.task.text())));
+            for (TickbreakTasks.Entry entry : TickbreakTasks.all()) {
+                sender.addChatMessage(
+                    new ChatComponentTranslation(
+                        TEXT + "entry",
+                        entry.priority,
+                        entry.modId,
+                        new ChatComponentTranslation(entry.task.text())));
+            }
             return;
         }
-        int seconds = parseIntBounded(sender, args[0], 1, Tickbreak.LENGTH / TICKS_PER_SECOND);
-        clock.set(seconds * TICKS_PER_SECOND);
+        int seconds = parseIntBounded(sender, args[0], 1, Tickbreak.LENGTH / TickbreakClock.TICKS_PER_SECOND);
+        clock.set(seconds * TickbreakClock.TICKS_PER_SECOND);
         TickbreakNetwork.sendCountdown(clock.ticksLeft());
         sender.addChatMessage(new ChatComponentTranslation(TEXT + "set", seconds));
     }

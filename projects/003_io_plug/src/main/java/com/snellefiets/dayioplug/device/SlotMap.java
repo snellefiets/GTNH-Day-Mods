@@ -42,8 +42,9 @@ public final class SlotMap {
     static SlotMap classify(BitSet reachable, BitSet insertable, BitSet extractable, boolean dependsOnContents) {
         BitSet output = without(extractable, insertable);
         // As long as nothing has ever come out, the silent slots are the only ones that can be an output
-        if (dependsOnContents || extractable.isEmpty() && !insertable.isEmpty())
+        if (dependsOnContents || extractable.isEmpty() && !insertable.isEmpty()) {
             output.or(silent(reachable, insertable, extractable));
+        }
         if (output.isEmpty()) output = dependsOnContents ? reachable : extractable;
         return new SlotMap(insertable, output);
     }
@@ -73,26 +74,26 @@ public final class SlotMap {
                 .count() <= 1;
     }
 
-    public int count(boolean output) {
-        return list(output).length;
+    public int count(Mode mode) {
+        return list(mode).length;
     }
 
     /** The slot for a number, -1 = it does not exist here. */
-    public int slot(boolean output, int number) {
-        int[] list = list(output);
+    public int slot(Mode mode, int number) {
+        int[] list = list(mode);
         return number < 1 || number > list.length ? -1 : list[number - 1];
     }
 
     /** The number for a slot, 0 = cannot be chosen. */
-    public int number(boolean output, int slot) {
-        int[] list = list(output);
+    public int number(Mode mode, int slot) {
+        int[] list = list(mode);
         for (int i = 0; i < list.length; i++) {
             if (list[i] == slot) return i + 1;
         }
         return 0;
     }
 
-    private int[] list(boolean wantOutput) {
-        return wantOutput ? output : input;
+    private int[] list(Mode mode) {
+        return mode == Mode.OUTPUT ? output : input;
     }
 }

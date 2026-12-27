@@ -50,7 +50,6 @@ final class SlotPicker extends Widget<SlotPicker> implements Interactable {
         this.onClick = onClick;
     }
 
-    /** This many rows are visible. */
     static int visibleRows(int count) {
         return Math.min(rows(count), ROWS);
     }
@@ -86,10 +85,16 @@ final class SlotPicker extends Widget<SlotPicker> implements Interactable {
                 BUTTON,
                 BUTTON,
                 text,
-                text.length() < 3 ? 1.0F : text.length() == 3 ? 0.75F : 0.5F,
+                textScale(text),
                 number == hovered);
         }
         if (rows(buttons) > ROWS) drawBar(rows(buttons));
+    }
+
+    /** Long numbers have to shrink to fit on the button. */
+    private static float textScale(String number) {
+        if (number.length() < 3) return 1.0F;
+        return number.length() == 3 ? 0.75F : 0.5F;
     }
 
     /** Shows at the right edge that there is more further down. */

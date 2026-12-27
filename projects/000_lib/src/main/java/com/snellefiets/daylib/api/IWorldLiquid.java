@@ -4,8 +4,7 @@ import net.minecraft.world.World;
 
 /**
  * The contract for the mod that handles liquid in the world. It registers through {@link WorldLiquid#register}.
- * Everyone
- * else only calls {@link WorldLiquid}.
+ * Everyone else only calls {@link WorldLiquid}.
  * <ul>
  * <li>Calls come only on the server and only with at least 1 step.</li>
  * <li>{@link #isSupported} has said yes before. The other four need not check it again.</li>

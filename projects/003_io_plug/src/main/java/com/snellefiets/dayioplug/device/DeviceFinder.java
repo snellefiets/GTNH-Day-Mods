@@ -6,8 +6,6 @@ import net.minecraft.tileentity.TileEntityChest;
 import net.minecraft.world.World;
 import net.minecraftforge.fluids.IFluidHandler;
 
-import com.snellefiets.dayioplug.plug.TileIoPlug;
-
 import gregtech.api.interfaces.metatileentity.IMetaTileEntity;
 import gregtech.api.interfaces.tileentity.IGregTechTileEntity;
 
@@ -23,7 +21,7 @@ public final class DeviceFinder {
     public static Device find(World world, int x, int y, int z, String lastType) {
         if (!world.blockExists(x, y, z)) return null;
         TileEntity tile = world.getTileEntity(x, y, z);
-        if (tile == null || tile.isInvalid() || tile instanceof TileIoPlug) return null;
+        if (tile == null || tile.isInvalid()) return null;
         if (!(tile instanceof IInventory) && !(tile instanceof IFluidHandler)) return null;
 
         if (tile instanceof TileEntityChest chest) return chest(chest, lastType);

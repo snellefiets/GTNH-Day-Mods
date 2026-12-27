@@ -2,6 +2,7 @@ package com.snellefiets.daylib.tickbreak.client;
 
 import net.minecraft.client.Minecraft;
 
+import com.snellefiets.daylib.tickbreak.TickbreakClock;
 import com.snellefiets.daylib.tickbreak.TickbreakConfig;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -11,7 +12,6 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 public final class CountdownView {
 
     private static final int UNKNOWN = -1;
-    private static final int TICKS_PER_SECOND = 20;
 
     private final Minecraft mc = Minecraft.getMinecraft();
     private int ticksLeft = UNKNOWN;
@@ -27,7 +27,7 @@ public final class CountdownView {
 
     /** For example "12:34" or "0:07". */
     String time() {
-        int seconds = (ticksLeft + TICKS_PER_SECOND - 1) / TICKS_PER_SECOND;
+        int seconds = TickbreakClock.toSeconds(ticksLeft);
         return String.format("%d:%02d", seconds / 60, seconds % 60);
     }
 

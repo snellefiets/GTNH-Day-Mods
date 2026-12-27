@@ -1,7 +1,6 @@
 package com.snellefiets.daylib.api;
 
 import net.minecraft.util.ChunkCoordinates;
-import net.minecraftforge.common.util.ForgeDirection;
 
 /**
  * A power source that a device draws energy from. Everything is counted in EU, no matter what the unit runs on. The
@@ -21,12 +20,6 @@ public interface IPowerUnit {
     PowerUnitTier tier();
 
     IdleReason idleReason();
-
-    /**
-     * The side it was placed against. Says nothing about which device it drives, any side may touch one. Only here
-     * because Day Lift up to 0.4.0 calls it.
-     */
-    ForgeDirection mountSide();
 
     /** The block in front of the vent. It has to be free, otherwise the reason is VENT_BLOCKED. */
     ChunkCoordinates ventPos();

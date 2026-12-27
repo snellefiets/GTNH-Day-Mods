@@ -171,6 +171,35 @@ class TickbreakRunTest {
     }
 
     @Test
+    void longWorkIsReportedOnceAndGoesOn() {
+        try (LogWatch warnings = new LogWatch()) {
+            run(hold, new Task("slow", 9000), new Task("b", 1));
+            assertEquals(
+                Arrays.asList(
+                    "The Tickbreak task of slow has been working for 30 seconds and is not finished yet, 3000 of 9000 done"),
+                warnings.messages);
+        }
+        assertTrue(log.contains("finished slow"));
+        assertTrue(log.contains("finished b"));
+    }
+
+    @Test
+    void longWorkIsReportedWithoutWindowToo() {
+        try (LogWatch warnings = new LogWatch()) {
+            run(null, new Task("slow", 9000));
+            assertEquals(1, warnings.messages.size());
+        }
+    }
+
+    @Test
+    void severalShortTasksAreNotReported() {
+        try (LogWatch warnings = new LogWatch()) {
+            run(hold, new Task("a", 2000), new Task("b", 2000));
+            assertEquals(new ArrayList<String>(), warnings.messages);
+        }
+    }
+
+    @Test
     void theGameGoesOnEvenAfterAnError() {
         Task task = new Task("a", 1) {
 

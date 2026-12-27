@@ -7,12 +7,11 @@ import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLInterModComms;
-import cpw.mods.fml.common.event.FMLLoadCompleteEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStoppedEvent;
 
-/** Runs on client and server. */
+/** The same on client and server, the mod has nothing to set up that only one of them needs. */
 public class CommonProxy {
 
     /** Read the config, then register blocks, items and tile entities. */
@@ -37,9 +36,6 @@ public class CommonProxy {
     public void postInit(FMLPostInitializationEvent event) {
         DayIoPlugRecipes.register();
     }
-
-    /** Only for what has to run after all other mods. */
-    public void loadComplete(FMLLoadCompleteEvent event) {}
 
     /** Nothing from this world may get into the next one. */
     public void serverStopped(FMLServerStoppedEvent event) {

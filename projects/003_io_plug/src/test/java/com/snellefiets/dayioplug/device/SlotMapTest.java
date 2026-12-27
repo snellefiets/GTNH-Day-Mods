@@ -26,9 +26,9 @@ class SlotMapTest {
         BitSet all = new BitSet();
         all.set(0, 27);
         SlotMap chest = SlotMap.classify(all, all, all, false);
-        assertEquals(27, chest.count(false));
-        assertEquals(27, chest.count(true));
-        assertEquals(26, chest.slot(true, 27));
+        assertEquals(27, chest.count(Mode.INPUT));
+        assertEquals(27, chest.count(Mode.OUTPUT));
+        assertEquals(26, chest.slot(Mode.OUTPUT, 27));
     }
 
     @Test
@@ -144,21 +144,21 @@ class SlotMapTest {
     @Test
     void numbersAndSlotsMatch() {
         SlotMap map = SlotMap.fixed(5, 2, 7, 1);
-        assertEquals(5, map.slot(false, 1));
-        assertEquals(2, map.number(false, 6));
-        assertEquals(-1, map.slot(false, 0));
-        assertEquals(-1, map.slot(false, 3));
-        assertEquals(0, map.number(true, 5));
+        assertEquals(5, map.slot(Mode.INPUT, 1));
+        assertEquals(2, map.number(Mode.INPUT, 6));
+        assertEquals(-1, map.slot(Mode.INPUT, 0));
+        assertEquals(-1, map.slot(Mode.INPUT, 3));
+        assertEquals(0, map.number(Mode.OUTPUT, 5));
     }
 
     private static void check(SlotMap map, int[] input, int[] output) {
-        assertArrayEquals(input, numbers(map, false), "Input");
-        assertArrayEquals(output, numbers(map, true), "Output");
+        assertArrayEquals(input, numbers(map, Mode.INPUT), "Input");
+        assertArrayEquals(output, numbers(map, Mode.OUTPUT), "Output");
     }
 
-    private static int[] numbers(SlotMap map, boolean output) {
-        int[] slots = new int[map.count(output)];
-        for (int i = 0; i < slots.length; i++) slots[i] = map.slot(output, i + 1);
+    private static int[] numbers(SlotMap map, Mode mode) {
+        int[] slots = new int[map.count(mode)];
+        for (int i = 0; i < slots.length; i++) slots[i] = map.slot(mode, i + 1);
         return slots;
     }
 

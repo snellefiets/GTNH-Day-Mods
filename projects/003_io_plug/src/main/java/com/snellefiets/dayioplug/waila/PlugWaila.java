@@ -9,6 +9,8 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
+import com.snellefiets.dayioplug.device.Content;
+import com.snellefiets.dayioplug.device.Mode;
 import com.snellefiets.dayioplug.plug.PlugSettings;
 import com.snellefiets.dayioplug.plug.TileIoPlug;
 
@@ -40,8 +42,8 @@ public class PlugWaila implements IWailaDataProvider {
         int y, int z) {
         if (tile instanceof TileIoPlug plug) {
             PlugSettings settings = plug.settings();
-            nbt.setBoolean(FLUID, settings.fluid());
-            nbt.setBoolean(OUTPUT, settings.output());
+            nbt.setBoolean(FLUID, settings.content() == Content.FLUID);
+            nbt.setBoolean(OUTPUT, settings.mode() == Mode.OUTPUT);
             nbt.setInteger(NUMBER, settings.number(plug.device()));
             nbt.setBoolean(ALL, settings.all());
             nbt.setInteger(
@@ -62,9 +64,8 @@ public class PlugWaila implements IWailaDataProvider {
         if (nbt.getInteger(NUMBER) == 0 && !all) return lines;
         boolean fluid = nbt.getBoolean(FLUID);
         boolean output = nbt.getBoolean(OUTPUT);
-        String form = all ? "all" : !fluid ? "slot" : output ? "tank" : "no_number";
         String line = StatCollector.translateToLocalFormatted(
-            "dayioplug.waila." + form,
+            "dayioplug.waila." + lineKey(all, fluid, output),
             StatCollector.translateToLocal("dayioplug.window." + (fluid ? "fluid" : "items")),
             StatCollector.translateToLocal("dayioplug.window." + (output ? "output" : "input")),
             nbt.getInteger(NUMBER));
@@ -72,6 +73,12 @@ public class PlugWaila implements IWailaDataProvider {
         lines.add(
             furnace == 0 ? line : StatCollector.translateToLocalFormatted("dayioplug.waila.furnace", furnace, line));
         return lines;
+    }
+
+    private static String lineKey(boolean all, boolean fluid, boolean output) {
+        if (all) return "all";
+        if (!fluid) return "slot";
+        return output ? "tank" : "no_number";
     }
 
     @Override

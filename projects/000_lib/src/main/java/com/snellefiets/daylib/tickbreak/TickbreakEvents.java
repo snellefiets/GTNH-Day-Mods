@@ -27,7 +27,9 @@ public final class TickbreakEvents {
     @SubscribeEvent
     public void onServerTick(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || TickbreakTasks.all()
-            .isEmpty()) return;
+            .isEmpty()) {
+            return;
+        }
         MinecraftServer server = MinecraftServer.getServer();
         if (server.getCurrentPlayerCount() == 0) return;
 
@@ -45,7 +47,9 @@ public final class TickbreakEvents {
     @SubscribeEvent
     public void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
         if (TickbreakTasks.all()
-            .isEmpty() || !(event.player instanceof EntityPlayerMP player)) return;
+            .isEmpty() || !(event.player instanceof EntityPlayerMP player)) {
+            return;
+        }
         TickbreakNetwork.CHANNEL
             .sendTo(new CountdownMessage(TickbreakData.of(MinecraftServer.getServer()).clock.ticksLeft()), player);
     }

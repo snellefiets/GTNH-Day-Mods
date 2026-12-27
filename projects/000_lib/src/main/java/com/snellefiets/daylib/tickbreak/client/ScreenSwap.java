@@ -64,8 +64,9 @@ final class ScreenSwap {
 
     private void fitToWindow(GuiScreen old) {
         ScaledResolution size = size();
-        if (old.width != size.getScaledWidth() || old.height != size.getScaledHeight())
+        if (old.width != size.getScaledWidth() || old.height != size.getScaledHeight()) {
             old.setWorldAndResolution(mc, size.getScaledWidth(), size.getScaledHeight());
+        }
     }
 
     private ScaledResolution size() {

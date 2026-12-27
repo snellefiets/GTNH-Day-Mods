@@ -2,8 +2,10 @@ package com.snellefiets.daylib.powerunit;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import org.junit.jupiter.api.Test;
@@ -62,6 +64,32 @@ class PowerUnitSidesTest {
                 }
             }
         }
+    }
+
+    @Test
+    void savedAndLoadedTheSidesAreTheSame() {
+        for (ForgeDirection vent : ALL) {
+            for (ForgeDirection gauge : ALL) {
+                NBTTagCompound nbt = new NBTTagCompound();
+                new PowerUnitSides(vent, gauge).writeToNBT(nbt);
+                PowerUnitSides loaded = PowerUnitSides.readFromNBT(nbt);
+                assertEquals(vent, loaded.vent);
+                assertEquals(gauge, loaded.gauge);
+            }
+        }
+    }
+
+    @Test
+    void namesInTheSaveFileStayTheSame() {
+        NBTTagCompound nbt = new NBTTagCompound();
+        new PowerUnitSides(ForgeDirection.UP, ForgeDirection.NORTH).writeToNBT(nbt);
+        assertEquals(ForgeDirection.UP.ordinal(), nbt.getByte("Abzug"));
+        assertEquals(ForgeDirection.NORTH.ordinal(), nbt.getByte("Anzeige"));
+    }
+
+    @Test
+    void unitFromBeforeVentsExistedHasNoSides() {
+        assertNull(PowerUnitSides.readFromNBT(new NBTTagCompound()));
     }
 
     private static void check(PowerUnitSides sides) {

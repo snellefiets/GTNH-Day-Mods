@@ -12,6 +12,8 @@ public final class TickbreakClock {
         TICKBREAK
     }
 
+    static final int TICKS_PER_SECOND = 20;
+
     private int ticksLeft = Tickbreak.LENGTH;
     /** The tasks were already asked before this Tickbreak. */
     private boolean asked;
@@ -58,7 +60,12 @@ public final class TickbreakClock {
     }
 
     int secondsLeft() {
-        return (ticksLeft + 19) / 20;
+        return toSeconds(ticksLeft);
+    }
+
+    /** Rounded up, so that a countdown only shows 0 once it is over. */
+    public static int toSeconds(int ticks) {
+        return (ticks + TICKS_PER_SECOND - 1) / TICKS_PER_SECOND;
     }
 
     /** At least one task said that it has work. */

@@ -1,20 +1,12 @@
 package com.snellefiets.dayioplug.window;
 
-import static com.gtnewhorizon.gtnhlib.util.numberformatting.NumberFormatUtil.formatNumber;
-
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
 import java.util.function.BooleanSupplier;
+import java.util.function.DoubleSupplier;
 
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumChatFormatting;
-import net.minecraft.util.MovingObjectPosition;
-import net.minecraft.util.StatCollector;
-import net.minecraft.util.Vec3;
-import net.minecraft.world.World;
 
+import com.cleanroommc.modularui.api.ISyncedAction;
 import com.cleanroommc.modularui.api.drawable.IDrawable;
 import com.cleanroommc.modularui.api.drawable.IKey;
 import com.cleanroommc.modularui.drawable.DynamicDrawable;
@@ -31,7 +23,9 @@ import com.cleanroommc.modularui.widgets.ScrollingTextWidget;
 import com.cleanroommc.modularui.widgets.TextWidget;
 import com.snellefiets.dayioplug.DayIoPlug;
 import com.snellefiets.dayioplug.DayIoPlugBlocks;
+import com.snellefiets.dayioplug.device.Content;
 import com.snellefiets.dayioplug.device.Device;
+import com.snellefiets.dayioplug.device.Mode;
 import com.snellefiets.dayioplug.plug.TileIoPlug;
 
 /**
@@ -60,8 +54,16 @@ public final class PlugWindow {
     private static final int ALL_WIDTH = 32;
     private static final int ALL_HEIGHT = 15;
 
-    private static final int FIRST_ROW = 34;
+    // The rows from top to bottom
+    private static final int TITLE_Y = 8;
+    private static final int NAME_Y = 20;
+    private static final int FURNACES_Y = 34;
+    private static final int CONTENT_Y = 34;
+    private static final int MODE_Y = 55;
+    private static final int ALL_Y = 77;
+    private static final int LABEL_Y = 82;
     private static final int NUMBERS_Y = 94;
+
     private static final int DISPLAY_HEIGHT = 20;
     private static final int LINE_HEIGHT = 9;
 
@@ -69,7 +71,6 @@ public final class PlugWindow {
     private static final int MUTED_COLOR = 0xFF525961;
     private static final int DISPLAY_TEXT_COLOR = 0xFFF8FAFB;
 
-    private static final String TEXT = DayIoPlug.MOD_ID + ".window.";
     private static final UITexture FRAME = box("window");
     private static final UITexture DISPLAY = box("display");
 
@@ -78,6 +79,7 @@ public final class PlugWindow {
 
     // Only on the client, put together anew with every new state
     private WindowState state = WindowState.EMPTY;
+    private WindowTexts texts = new WindowTexts(state);
     private String name = "";
     private String contents = "";
     private IDrawable picture = IDrawable.EMPTY;
@@ -91,12 +93,17 @@ public final class PlugWindow {
             .equals(WindowState::isSame)
             .copyImmutable()
             .build();
-        sync.syncValue("state", value)
-            .registerSyncedAction("kind", false, true, buffer -> plug.chooseKind(buffer.readBoolean()))
-            .registerSyncedAction("direction", false, true, buffer -> plug.chooseDirection(buffer.readBoolean()))
-            .registerSyncedAction("number", false, true, buffer -> plug.chooseNumber(buffer.readInt()))
-            .registerSyncedAction("all", false, true, buffer -> plug.chooseAll())
-            .registerSyncedAction("furnace", false, true, buffer -> plug.chooseFurnace(buffer.readInt()));
+        sync.syncValue("state", value);
+        onServer("content", buffer -> plug.chooseContent(buffer.readBoolean() ? Content.FLUID : Content.ITEMS));
+        onServer("mode", buffer -> plug.chooseMode(buffer.readBoolean() ? Mode.OUTPUT : Mode.INPUT));
+        onServer("number", buffer -> plug.chooseNumber(buffer.readInt()));
+        onServer("all", buffer -> plug.chooseAll());
+        onServer("furnace", buffer -> plug.chooseFurnace(buffer.readInt()));
+    }
+
+    /** What a click triggers. The client only sends it, only the server carries it out. */
+    private void onServer(String name, ISyncedAction action) {
+        sync.registerSyncedAction(name, false, true, action);
     }
 
     public static ModularPanel build(TileIoPlug plug, EntityPlayer player, PanelSyncManager sync) {
@@ -121,58 +128,78 @@ public final class PlugWindow {
     private ModularPanel build() {
         ModularPanel panel = new ModularPanel(DayIoPlug.MOD_ID + ":" + DayIoPlugBlocks.IOPLUG).width(WIDTH)
             .height(() -> offset() + HEIGHT + rows() * SlotPicker.BUTTON, Unit.Measure.PIXEL)
-            .background(FRAME)
-            .child(
-                line(
-                    IKey.lang("tile." + DayIoPlug.MOD_ID + "." + DayIoPlugBlocks.IOPLUG + ".name")
-                        .style(EnumChatFormatting.BOLD)).top(8))
-            .child(
-                new ScrollingTextWidget(IKey.dynamic(() -> name)).color(MUTED_COLOR)
-                    .shadow(false)
-                    .textAlign(Alignment.CenterLeft)
-                    .pos(MARGIN + 1, 20)
-                    .size(INNER_WIDTH - 2, LINE_HEIGHT))
-            .child(
-                button("items", MARGIN, FIRST_ROW, () -> state.items, () -> !state.isFluid, () -> send("kind", false)))
-            .child(button("fluid", RIGHT, FIRST_ROW, () -> state.fluids, () -> state.isFluid, () -> send("kind", true)))
-            .child(
-                button("input", MARGIN, 55, () -> state.input, () -> !state.isOutput, () -> send("direction", false)))
-            .child(button("output", RIGHT, 55, () -> state.output, () -> state.isOutput, () -> send("direction", true)))
-            .child(line(IKey.dynamic(this::aboveTheNumbers)).top(() -> offset() + 82, Unit.Measure.PIXEL))
-            .child(
-                new TextButton(
-                    () -> text("all"),
-                    () -> state.all ? TextButton.State.SELECTED : TextButton.State.SELECTABLE,
-                    () -> sync.callSyncedAction("all", buffer -> {})).setEnabledIf(button -> state.canUseAll)
-                        .left(MARGIN + INNER_WIDTH - ALL_WIDTH)
-                        .top(() -> offset() + 77, Unit.Measure.PIXEL)
-                        .size(ALL_WIDTH, ALL_HEIGHT))
-            .child(
-                new SlotPicker(() -> state.count, () -> state.number, number -> send("number", number)).left(MARGIN)
-                    .top(() -> offset() + NUMBERS_Y, Unit.Measure.PIXEL)
-                    .width(INNER_WIDTH)
-                    .height(() -> rows() * SlotPicker.BUTTON, Unit.Measure.PIXEL))
-            .child(
-                new Widget<>().background(DISPLAY)
-                    .left(MARGIN)
-                    .bottom(MARGIN)
-                    .size(INNER_WIDTH, DISPLAY_HEIGHT))
-            .child(
-                new Widget<>().overlay(new DynamicDrawable(() -> picture))
-                    .left(MARGIN + 2)
-                    .bottom(MARGIN + 2)
-                    .size(16))
-            .child(
-                new ScrollingTextWidget(IKey.dynamic(() -> contents)).color(DISPLAY_TEXT_COLOR)
-                    .shadow(true)
-                    .textAlign(Alignment.CenterLeft)
-                    .left(() -> MARGIN + indent(), Unit.Measure.PIXEL)
-                    .bottom(MARGIN + 5)
-                    .width(() -> INNER_WIDTH - indent() - 3, Unit.Measure.PIXEL)
-                    .height(LINE_HEIGHT));
-        for (int number = 1; number <= MAX_FURNACES; number++) panel.child(furnaceButton(number));
+            .background(FRAME);
+        addHeader(panel);
+        addContentAndMode(panel);
+        addSlots(panel);
+        addDisplay(panel);
         if (sync.isClient()) value.setChangeListener(() -> newState(panel));
         return panel;
+    }
+
+    private void addHeader(ModularPanel panel) {
+        String title = "tile." + DayIoPlug.MOD_ID + "." + DayIoPlugBlocks.IOPLUG + ".name";
+        panel.child(
+            line(
+                IKey.lang(title)
+                    .style(EnumChatFormatting.BOLD)).top(TITLE_Y));
+        panel.child(
+            new ScrollingTextWidget(IKey.dynamic(() -> name)).color(MUTED_COLOR)
+                .shadow(false)
+                .textAlign(Alignment.CenterLeft)
+                .pos(MARGIN + 1, NAME_Y)
+                .size(INNER_WIDTH - 2, LINE_HEIGHT));
+        for (int number = 1; number <= MAX_FURNACES; number++) panel.child(furnaceButton(number));
+    }
+
+    private void addContentAndMode(ModularPanel panel) {
+        panel.child(contentButton("items", Content.ITEMS, () -> state.hasItems).left(MARGIN));
+        panel.child(contentButton("fluid", Content.FLUID, () -> state.hasFluid).left(RIGHT));
+        panel.child(modeButton("input", Mode.INPUT, () -> state.hasInput).left(MARGIN));
+        panel.child(modeButton("output", Mode.OUTPUT, () -> state.hasOutput).left(RIGHT));
+    }
+
+    private void addSlots(ModularPanel panel) {
+        panel.child(line(IKey.dynamic(() -> texts.aboveTheNumbers())).top(below(LABEL_Y), Unit.Measure.PIXEL));
+        panel.child(
+            new TextButton(
+                () -> WindowTexts.text("all"),
+                () -> state.all ? TextButton.State.SELECTED : TextButton.State.SELECTABLE,
+                () -> sync.callSyncedAction("all")).setEnabledIf(button -> state.canUseAll)
+                    .left(MARGIN + INNER_WIDTH - ALL_WIDTH)
+                    .top(below(ALL_Y), Unit.Measure.PIXEL)
+                    .size(ALL_WIDTH, ALL_HEIGHT));
+        panel.child(
+            new SlotPicker(() -> state.count, () -> state.number, number -> send("number", number)).left(MARGIN)
+                .top(below(NUMBERS_Y), Unit.Measure.PIXEL)
+                .width(INNER_WIDTH)
+                .height(() -> rows() * SlotPicker.BUTTON, Unit.Measure.PIXEL));
+    }
+
+    private void addDisplay(ModularPanel panel) {
+        panel.child(
+            new Widget<>().background(DISPLAY)
+                .left(MARGIN)
+                .bottom(MARGIN)
+                .size(INNER_WIDTH, DISPLAY_HEIGHT));
+        panel.child(
+            new Widget<>().overlay(new DynamicDrawable(() -> picture))
+                .left(MARGIN + 2)
+                .bottom(MARGIN + 2)
+                .size(16));
+        panel.child(
+            new ScrollingTextWidget(IKey.dynamic(() -> contents)).color(DISPLAY_TEXT_COLOR)
+                .shadow(true)
+                .textAlign(Alignment.CenterLeft)
+                .left(() -> MARGIN + indent(), Unit.Measure.PIXEL)
+                .bottom(MARGIN + 5)
+                .width(() -> INNER_WIDTH - indent() - 3, Unit.Measure.PIXEL)
+                .height(LINE_HEIGHT));
+    }
+
+    /** Where this row is right now. The row with the furnaces pushes it down. */
+    private DoubleSupplier below(int y) {
+        return () -> offset() + y;
     }
 
     private int offset() {
@@ -195,28 +222,39 @@ public final class PlugWindow {
             .left(MARGIN + 1);
     }
 
-    private TextButton button(String key, int x, int y, BooleanSupplier available, BooleanSupplier isOn,
-        Runnable onClick) {
-        return new TextButton(() -> text(key), () -> {
-            if (!available.getAsBoolean()) return TextButton.State.LOCKED;
-            return isOn.getAsBoolean() && !state.isNew ? TextButton.State.SELECTED : TextButton.State.SELECTABLE;
-        }, onClick).left(x)
-            .top(() -> offset() + y, Unit.Measure.PIXEL)
-            .size(BUTTON_WIDTH, BUTTON_HEIGHT);
+    private TextButton contentButton(String key, Content content, BooleanSupplier isThere) {
+        return new TextButton(
+            () -> WindowTexts.text(key),
+            () -> buttonState(isThere.getAsBoolean(), state.content == content),
+            () -> send("content", content == Content.FLUID)).top(below(CONTENT_Y), Unit.Measure.PIXEL)
+                .size(BUTTON_WIDTH, BUTTON_HEIGHT);
+    }
+
+    private TextButton modeButton(String key, Mode mode, BooleanSupplier isThere) {
+        return new TextButton(
+            () -> WindowTexts.text(key),
+            () -> buttonState(isThere.getAsBoolean(), state.mode == mode),
+            () -> send("mode", mode == Mode.OUTPUT)).top(below(MODE_Y), Unit.Measure.PIXEL)
+                .size(BUTTON_WIDTH, BUTTON_HEIGHT);
+    }
+
+    private TextButton.State buttonState(boolean isThere, boolean isSet) {
+        if (!isThere) return TextButton.State.LOCKED;
+        return isSet && !state.isNew ? TextButton.State.SELECTED : TextButton.State.SELECTABLE;
     }
 
     /** All furnaces share one row. Only as many buttons are visible as there are furnaces. */
     private TextButton furnaceButton(int number) {
         return new TextButton(
-            () -> state.furnaces.length > 2 ? Integer.toString(number) : text("furnace", number),
+            () -> state.furnaces.length > 2 ? Integer.toString(number) : WindowTexts.text("furnace", number),
             () -> number == state.furnace ? TextButton.State.SELECTED : TextButton.State.SELECTABLE,
             () -> send("furnace", number)).setEnabledIf(button -> number <= state.furnaces.length)
                 .tooltipAutoUpdate(true)
                 .tooltipDynamic(
-                    tooltip -> tooltip.addLine(IKey.str(text("furnace", number)))
-                        .addLine(IKey.str(furnacePosition(number))))
+                    tooltip -> tooltip.addLine(IKey.str(WindowTexts.text("furnace", number)))
+                        .addLine(IKey.str(texts.furnacePosition(number))))
                 .left(() -> furnaceLeft(number), Unit.Measure.PIXEL)
-                .top(FIRST_ROW)
+                .top(FURNACES_Y)
                 .width(() -> furnaceLeft(number + 1) - furnaceLeft(number) - GAP, Unit.Measure.PIXEL)
                 .height(BUTTON_HEIGHT);
     }
@@ -233,86 +271,17 @@ public final class PlugWindow {
         sync.callSyncedAction(action, buffer -> buffer.writeInt(number));
     }
 
-    // region Texts on the client
-
     private void newState(ModularPanel panel) {
         state = value.getValue();
-        EntityPlayer player = sync.getPlayer();
-        name = state.hasDevice ? deviceName(player) : text("no_machine");
-        picture = state.item != null ? new ItemDrawable(state.item)
-            : state.fluid != null ? new FluidDrawable(state.fluid) : IDrawable.EMPTY;
-        contents = contentsText();
+        texts = new WindowTexts(state);
+        name = texts.deviceName(sync.getPlayer());
+        contents = texts.contents();
+        picture = picture();
         panel.scheduleResize();
     }
 
-    /** Like WAILA: the client reads the name from the block itself, only then the language is right on a server. */
-    private String deviceName(EntityPlayer player) {
-        World world = player.worldObj;
-        int x = state.x;
-        int y = state.y;
-        int z = state.z;
-        try {
-            Vec3 center = Vec3.createVectorHelper(x + 0.5, y + 0.5, z + 0.5);
-            ItemStack stack = world.getBlock(x, y, z)
-                .getPickBlock(new MovingObjectPosition(x, y, z, 1, center), world, x, y, z, player);
-            if (stack != null && stack.getItem() != null) return stack.getDisplayName();
-        } catch (RuntimeException | LinkageError error) {
-            DayIoPlug.LOG.debug("No item for the block at {}, {}, {}", x, y, z, error);
-        }
-        return world.getBlock(x, y, z)
-            .getLocalizedName();
+    private IDrawable picture() {
+        if (state.item != null) return new ItemDrawable(state.item);
+        return state.fluid != null ? new FluidDrawable(state.fluid) : IDrawable.EMPTY;
     }
-
-    /** Where is this furnace, seen from the brick? Only what sets it apart from the others is named. */
-    private String furnacePosition(int number) {
-        if (number > state.furnaces.length) return "";
-        int[] center = state.furnaces[number - 1];
-        List<String> directions = new ArrayList<>();
-        if (differs(2)) directions.add(direction(center[2], "north", "south"));
-        if (differs(0)) directions.add(direction(center[0], "west", "east"));
-        directions.removeIf(String::isEmpty);
-        if (directions.isEmpty() && center[1] != 0) return text(center[1] > 0 ? "furnace_above" : "furnace_below");
-        return String.join(", ", directions);
-    }
-
-    /** Do the furnaces differ in this direction? A single one is described by every direction. */
-    private boolean differs(int axis) {
-        return state.furnaces.length == 1 || Arrays.stream(state.furnaces)
-            .mapToInt(center -> center[axis])
-            .distinct()
-            .count() > 1;
-    }
-
-    private static String direction(int distance, String before, String after) {
-        if (distance == 0) return "";
-        String key = DayIoPlug.MOD_ID + ".direction." + (distance < 0 ? before : after);
-        return text("furnace_side", StatCollector.translateToLocal(key));
-    }
-
-    private String aboveTheNumbers() {
-        if (state.deviceChoosesTank()) return text("tank_by_machine");
-        return text(state.isFluid ? "tank" : "slot");
-    }
-
-    private String contentsText() {
-        if (!state.hasDevice) return "";
-        if (state.all) {
-            if (!state.canUseAll) return "";
-            return state.count == 1 ? text("all_single") : text("all_slots", formatNumber(state.count));
-        }
-        if (state.item != null)
-            return text("contents_items", formatNumber(state.itemCount), state.item.getDisplayName());
-        if (state.fluid != null) {
-            return text("contents_fluid", formatNumber(state.fluid.amount), state.fluid.getLocalizedName());
-        }
-        if (state.isBeingChecked) return text("checking");
-        boolean selected = state.number > 0 && state.number <= state.count;
-        return state.deviceChoosesTank() || selected ? text("empty") : "";
-    }
-
-    private static String text(String key, Object... values) {
-        return StatCollector.translateToLocalFormatted(TEXT + key, values);
-    }
-
-    // endregion
 }

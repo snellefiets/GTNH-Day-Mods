@@ -16,9 +16,8 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
- * Hangs one more line below those of InGame Info XML, in memory only. Its files stay as they are. This class may only
- * be
- * loaded if that mod is there.
+ * Hangs one more line below those of InGame Info XML, in memory only. Its files stay as they are. This class may
+ * only be loaded if that mod is there.
  */
 public final class CountdownLine {
 

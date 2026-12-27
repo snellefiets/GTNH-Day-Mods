@@ -21,8 +21,7 @@ import com.snellefiets.daylib.DayLibConfig;
 
 /**
  * The window of the Steam Power Unit: name, steam level and state on the left, the pressure gauge at the right edge.
- * The
- * server builds it as well and sends the four values while it is open.
+ * The server builds it as well and sends the four values while it is open.
  */
 final class PowerUnitWindow {
 

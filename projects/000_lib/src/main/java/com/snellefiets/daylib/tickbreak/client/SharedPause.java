@@ -37,10 +37,6 @@ public final class SharedPause {
         }
     }
 
-    public boolean isWaiting() {
-        return swap.isCovering();
-    }
-
     @SubscribeEvent
     public void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.START || !swap.isCovering()) return;
@@ -64,7 +60,8 @@ public final class SharedPause {
     /** Otherwise everything that was just moving would tremble. */
     @SubscribeEvent
     public void onFrame(TickEvent.RenderTickEvent event) {
-        if (event.phase == TickEvent.Phase.START && swap.isCovering())
+        if (event.phase == TickEvent.Phase.START && swap.isCovering()) {
             GameInternals.timer(mc).renderPartialTicks = partialTicks;
+        }
     }
 }

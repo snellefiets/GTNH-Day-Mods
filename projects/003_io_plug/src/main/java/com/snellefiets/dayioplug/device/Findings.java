@@ -15,9 +15,11 @@ import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidTankInfo;
 
 /**
- * What is known about a model, see {@link NeighborDevice#model}. A yes is final and applies to all devices of this
- * model. A no applies until someone opens a window the next time: some slots only accept something once a recipe is set
- * in the device.
+ * What is known about a model of device, see {@link NeighborDevice#model}. A yes is final and applies to every device
+ * of
+ * this model. A no applies until someone opens a window the next time: some slots only accept something once a recipe
+ * is
+ * set in the device.
  */
 final class Findings {
 
@@ -58,7 +60,7 @@ final class Findings {
     private Answer fluidOut;
 
     /** @param thorough may the thorough check run as well? */
-    Findings(NeighborDevice device, boolean thorough) {
+    Findings(Questions device, boolean thorough) {
         fixed = device.fixedSlots();
         if (fixed != null) return;
         askNow(device);
@@ -68,7 +70,7 @@ final class Findings {
         if (!pending.isEmpty() && !device.neverAccepts()) samples = SampleItems.all();
     }
 
-    void askAgain(NeighborDevice device, ItemStack[] carried) {
+    void askAgain(Questions device, ItemStack[] carried) {
         if (fluidIn != Answer.YES) fluidIn = null;
         if (fluidOut != Answer.YES) fluidOut = null;
         if (fixed != null) return;
@@ -91,7 +93,7 @@ final class Findings {
     }
 
     /** Asks with the common items and with everything that is in the device right now. */
-    private void askNow(NeighborDevice device) {
+    private void askNow(Questions device) {
         reachable.or(device.reachable());
         for (int slot = reachable.nextSetBit(0); slot >= 0; slot = reachable.nextSetBit(slot + 1)) {
             ItemStack contents = device.contents(slot);
@@ -105,7 +107,7 @@ final class Findings {
     }
 
     /** Some things only fit with saved data, such as a gene sequence, and those are in no list. */
-    private void askWith(NeighborDevice device, ItemStack stack) {
+    private void askWith(Questions device, ItemStack stack) {
         if (stack == null) return;
         ItemStack single = stack.copy();
         single.stackSize = 1;
@@ -123,7 +125,7 @@ final class Findings {
     }
 
     /** If the slot only gives out what is in it but nothing foreign, the device goes by its contents. */
-    private void askExtract(NeighborDevice device, int slot, ItemStack contents) {
+    private void askExtract(Questions device, int slot, ItemStack contents) {
         boolean foreign = false;
         for (Item item : FOREIGN_ITEMS) {
             if (contents == null || contents.getItem() != item) foreign |= device.canExtract(slot, new ItemStack(item));
@@ -133,7 +135,7 @@ final class Findings {
         if (foreign || own) recordYes(extractable, slot);
     }
 
-    private static boolean acceptsCommon(NeighborDevice device, int slot, ItemStack contents) {
+    private static boolean acceptsCommon(Questions device, int slot, ItemStack contents) {
         if (contents != null) {
             ItemStack single = contents.copy();
             single.stackSize = 1;
@@ -150,7 +152,7 @@ final class Findings {
      *
      * @param deadline the end, by {@link System#nanoTime}
      */
-    void askThoroughly(NeighborDevice device, long deadline) {
+    void askThoroughly(Questions device, long deadline) {
         while (samples != null && System.nanoTime() < deadline) {
             if (pending.isEmpty() || !samples.hasNext()) {
                 pending.clear();
@@ -165,25 +167,26 @@ final class Findings {
         }
     }
 
-    private void ask(NeighborDevice device, int slot, ItemStack sample) {
+    private void ask(Questions device, int slot, ItemStack sample) {
         if (!insertable.get(slot) && device.canInsert(slot, sample)) {
             firstAccepted.put(slot, askedCount);
             recordYes(insertable, slot);
         }
         // What is in a full slot says nothing about the others, see dependsOnContents
-        if (!extractable.get(slot) && device.contents(slot) == null && device.canExtract(slot, sample))
+        if (!extractable.get(slot) && device.contents(slot) == null && device.canExtract(slot, sample)) {
             recordYes(extractable, slot);
+        }
         // Whether something would also come out of an input only counts if there is no other output
         if (insertable.get(slot) && !extractable.isEmpty()) pending.clear(slot);
     }
 
-    boolean isStorage(NeighborDevice device) {
+    boolean isStorage(Questions device) {
         if (isStorage == null) isStorage = slots().isStorage(slot -> acceptedItems(device, slot));
         return isStorage;
     }
 
     /** Two slots with the same answer accept the same things. null = cannot be told right now. */
-    private Object acceptedItems(NeighborDevice device, int slot) {
+    private Object acceptedItems(Questions device, int slot) {
         ItemStack contents = device.contents(slot);
         boolean onlyOwn = contents != null;
         List<ItemStack> common = SampleItems.common();
@@ -202,17 +205,17 @@ final class Findings {
     // endregion
     // region Fluid
 
-    boolean acceptsFluid(NeighborDevice device) {
+    boolean acceptsFluid(Questions device) {
         if (fluidIn == null && device.answersYet()) fluidIn = askInsert(device);
         return fluidIn != null && fluidIn != Answer.NO;
     }
 
-    boolean givesFluid(NeighborDevice device) {
+    boolean givesFluid(Questions device) {
         if (fluidOut == null && device.answersYet()) fluidOut = askExtract(device);
         return fluidOut != null && fluidOut != Answer.NO;
     }
 
-    private static Answer askInsert(NeighborDevice device) {
+    private static Answer askInsert(Questions device) {
         boolean full = false;
         for (FluidTankInfo tank : device.allTanks()) {
             if (tank.fluid == null) continue;
@@ -230,7 +233,7 @@ final class Findings {
         return full ? Answer.UNKNOWN : Answer.NO;
     }
 
-    private static Answer askExtract(NeighborDevice device) {
+    private static Answer askExtract(Questions device) {
         boolean empty = true;
         for (FluidTankInfo tank : device.possibleOutputTanks()) {
             FluidStack contents = tank.fluid;

@@ -57,6 +57,7 @@ public final class FurnaceFinder {
             return Collections.emptyList();
         }
         if (nearby == null) nearby = find();
+        nearby.forEach(FurnaceDevice::lookUpController);
         List<FurnaceDevice> furnaces = new ArrayList<>(nearby);
         furnaces.removeIf(furnace -> !furnace.hasBrick());
         furnaces.sort(Comparator.comparing(FurnaceDevice::center, BY_POSITION));
@@ -90,10 +91,13 @@ public final class FurnaceFinder {
 
     private FurnaceDevice furnaceAt(int furnaceX, int furnaceY, int furnaceZ) {
         if (world.getBlock(furnaceX, furnaceY, furnaceZ) != GregTechAPI.sBlockMachines
-            || !(world.getTileEntity(furnaceX, furnaceY, furnaceZ) instanceof IGregTechTileEntity tile)) return null;
-        FurnacePlan plan = FurnacePlan.of(tile.getMetaTileEntity());
-        if (plan == null || plan == FurnacePlan.BLAST_FURNACE && !DayIoPlugConfig.BrickedBlastFurnace.connectable)
+            || !(world.getTileEntity(furnaceX, furnaceY, furnaceZ) instanceof IGregTechTileEntity tile)) {
             return null;
+        }
+        FurnacePlan plan = FurnacePlan.of(tile.getMetaTileEntity());
+        if (plan == null || plan == FurnacePlan.BLAST_FURNACE && !DayIoPlugConfig.BrickedBlastFurnace.connectable) {
+            return null;
+        }
         int[] position = { furnaceX - plugX, furnaceY - plugY, furnaceZ - plugZ };
         return new FurnaceDevice(tile, plan, position, x, y, z);
     }
