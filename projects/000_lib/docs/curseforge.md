@@ -1,0 +1,58 @@
+# CurseForge page: Day Lib
+
+Made from the guide by a script, so both always say the same. Change the guide, not this file.
+
+## Project
+
+| Field | Value |
+|---|---|
+| Name | Day Lib |
+| Summary | Shared library for my GTNH Day mods. Install it when one of them asks for it. |
+| Main category | API and Library |
+| More categories | (open) |
+| License | MIT License |
+| Source | https://github.com/snellefiets/GTNH-Day-Mods |
+| Issues | https://github.com/snellefiets/GTNH-Day-Mods/issues |
+| Logo | (open) |
+| Pictures, in this order | (open) |
+
+## Description
+
+Paste into the description field in Markdown mode.
+
+````markdown
+You are probably here because one of my mods asked for this one. Day Lib holds the parts and items that several of them
+share, so each mod can stay small. Put it into your `mods` folder next to them and you are done, there is nothing to set up.
+Thank you for giving my mods a try, and have fun with them.
+
+You can find all of them in [GTNH Day Mods](https://github.com/snellefiets/GTNH-Day-Mods).
+
+## Items in this mod
+
+This mod contains the following items:
+
+- **Steam Power Unit**
+- **Iron Hull**
+- **Bronze Button**
+
+---
+
+Version 0.11.0 · GTNH 2.9.3 · tested in singleplayer · [Changelog](https://github.com/snellefiets/GTNH-Day-Mods/blob/main/projects/000_lib/docs/CHANGELOG.md)
+
+Written with the help of AI, checked and played by me. [How these mods are made](https://github.com/snellefiets/GTNH-Day-Mods#how-these-mods-are-made) · [Guide and source](https://github.com/snellefiets/GTNH-Day-Mods/blob/main/projects/000_lib/docs/README.md) · [Report a problem](https://github.com/snellefiets/GTNH-Day-Mods/issues)
+````
+
+## Each file
+
+| Field | Value |
+|---|---|
+| Display name | Day Lib 0.11.0 |
+| Game version | 1.7.10 |
+| Mod loader | Forge |
+| Related projects | (none) |
+
+Changelog for 0.11.0:
+
+````markdown
+- First public version.
+````
