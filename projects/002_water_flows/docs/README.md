@@ -51,4 +51,4 @@ This mod contains the following items:
 - **Mop Bucket**
 
 ---
-Version 0.10.0 · GTNH 2.9.3 · tested in singleplayer · needs [Day Lib](../../000_lib) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/day-water-flows) · [Changelog](CHANGELOG.md)
+Version 0.10.1 · GTNH 2.9.3 · tested in singleplayer · needs [Day Lib](../../000_lib) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/day-water-flows) · [Changelog](CHANGELOG.md)

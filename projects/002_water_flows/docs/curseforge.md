@@ -74,7 +74,7 @@ This mod contains the following items:
 
 ---
 
-Version 0.10.0 · GTNH 2.9.3 · tested in singleplayer · needs [Day Lib](https://www.curseforge.com/minecraft/mc-mods/day-lib) · [Changelog](https://github.com/snellefiets/GTNH-Day-Mods/blob/main/projects/002_water_flows/docs/CHANGELOG.md)
+Version 0.10.1 · GTNH 2.9.3 · tested in singleplayer · needs [Day Lib](https://www.curseforge.com/minecraft/mc-mods/day-lib) · [Changelog](https://github.com/snellefiets/GTNH-Day-Mods/blob/main/projects/002_water_flows/docs/CHANGELOG.md)
 
 Written with the help of AI, checked and played by me. [How these mods are made](https://github.com/snellefiets/GTNH-Day-Mods#how-these-mods-are-made) · [Guide and source](https://github.com/snellefiets/GTNH-Day-Mods/blob/main/projects/002_water_flows/docs/README.md) · [Report a problem](https://github.com/snellefiets/GTNH-Day-Mods/issues)
 ````
@@ -83,13 +83,14 @@ Written with the help of AI, checked and played by me. [How these mods are made]
 
 | Field | Value |
 |---|---|
-| Display name | Day Water Flows 0.10.0 |
+| Display name | Day Water Flows 0.10.1 |
 | Game version | 1.7.10 |
 | Mod loader | Forge |
 | Related projects, all as required dependency | Day Lib · Gretech 5 Unofficial GTNH (1702647) · GTNHLib (688894) |
 
-Changelog for 0.10.0:
+Changelog for 0.10.1:
 
 ````markdown
-- First public version.
+- Fixed: you could get stuck in water two blocks deep when the upper block was no more than half full. Now you swim out
+  again. The same goes for creosote and for animals.
 ````

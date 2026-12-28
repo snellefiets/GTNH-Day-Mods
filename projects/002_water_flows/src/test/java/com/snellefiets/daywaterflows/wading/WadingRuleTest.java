@@ -3,6 +3,7 @@ package com.snellefiets.daywaterflows.wading;
 import static com.snellefiets.daywaterflows.flow.IRuleWorld.FULL;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
@@ -13,15 +14,34 @@ class WadingRuleTest {
     private static final float TOLERANCE = 0.0001F;
 
     @Test
-    void upToHalfFullIsShallow() {
+    void whoStandsInUpToHalfFullWades() {
         for (int steps = 1; steps <= FULL; steps++) {
-            assertEquals(steps <= 4, WadingRule.isShallow(steps), steps + "/8");
+            for (int below = 0; below <= FULL; below++) {
+                assertEquals(steps <= 4, WadingRule.isWading(steps, below, true), steps + "/8 over " + below + "/8");
+            }
+        }
+    }
+
+    @Test
+    void whoFloatsInShallowOverDeepLiquidSwims() {
+        for (int steps = 1; steps <= 4; steps++) {
+            for (int below = 5; below <= FULL; below++) {
+                assertFalse(WadingRule.isWading(steps, below, false), steps + "/8 over " + below + "/8");
+            }
+        }
+    }
+
+    @Test
+    void whoJumpsInShallowLiquidStillWades() {
+        for (int steps = 1; steps <= 4; steps++) {
+            assertTrue(WadingRule.isWading(steps, 0, false), steps + "/8");
         }
     }
 
     @Test
     void withoutLiquidNobodyWades() {
-        assertFalse(WadingRule.isShallow(0));
+        assertFalse(WadingRule.isWading(0, FULL, true));
+        assertFalse(WadingRule.isWading(0, FULL, false));
     }
 
     @Test

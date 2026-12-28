@@ -32,7 +32,14 @@ public final class Wading {
         return entity.isInWater() && LiquidFlow.isHere(entity.worldObj)
             && !isFlying(entity)
             && !isFish(entity)
-            && WadingRule.isShallow(fullestSteps(entity));
+            && isInShallowLiquid(entity);
+    }
+
+    private static boolean isInShallowLiquid(EntityLivingBase entity) {
+        AxisAlignedBB body = touchingLiquid(entity);
+        AxisAlignedBB below = body.getOffsetBoundingBox(0, -1, 0);
+        return WadingRule
+            .isWading(fullestSteps(entity.worldObj, body), fullestSteps(entity.worldObj, below), entity.onGround);
     }
 
     private static boolean isFlying(EntityLivingBase entity) {
@@ -53,7 +60,7 @@ public final class Wading {
     public static float acceleration(EntityLivingBase entity, float onLand, boolean hasNewAi) {
         float inWater = WadingRule
             .topSpeed(hasNewAi ? WATER_ACCELERATION_NEW_AI : WATER_ACCELERATION, WadingRule.WATER_FRICTION);
-        int steps = fullestSteps(entity);
+        int steps = fullestSteps(entity.worldObj, touchingLiquid(entity));
         if (entity.onGround) {
             float walking = WadingRule.topSpeed(entity.getAIMoveSpeed(), WadingRule.GROUND_FRICTION);
             return WadingRule.acceleration(WadingRule.speed(steps, walking, inWater), WadingRule.WATER_FRICTION);
@@ -62,21 +69,24 @@ public final class Wading {
         return WadingRule.acceleration(WadingRule.speed(steps, jumping, inWater), WadingRule.AIR_FRICTION);
     }
 
-    /** The fullest block the body touches counts. Water that does not flow is always full. */
-    private static int fullestSteps(Entity entity) {
-        AxisAlignedBB body = entity.boundingBox.expand(-EDGE, -HEAD_AND_FEET - EDGE, -EDGE);
+    private static AxisAlignedBB touchingLiquid(Entity entity) {
+        return entity.boundingBox.expand(-EDGE, -HEAD_AND_FEET - EDGE, -EDGE);
+    }
+
+    /** The fullest block in the box counts. Water that does not flow is always full. */
+    private static int fullestSteps(World world, AxisAlignedBB box) {
         int fullest = 0;
-        for (int x = MathHelper.floor_double(body.minX); x <= MathHelper.floor_double(body.maxX); x++) {
-            for (int z = MathHelper.floor_double(body.minZ); z <= MathHelper.floor_double(body.maxZ); z++) {
-                fullest = Math.max(fullest, fullestSteps(entity.worldObj, x, z, body));
+        for (int x = MathHelper.floor_double(box.minX); x <= MathHelper.floor_double(box.maxX); x++) {
+            for (int z = MathHelper.floor_double(box.minZ); z <= MathHelper.floor_double(box.maxZ); z++) {
+                fullest = Math.max(fullest, fullestSteps(world, x, z, box));
             }
         }
         return fullest;
     }
 
-    private static int fullestSteps(World world, int x, int z, AxisAlignedBB body) {
+    private static int fullestSteps(World world, int x, int z, AxisAlignedBB box) {
         int fullest = 0;
-        for (int y = MathHelper.floor_double(body.minY); y <= MathHelper.floor_double(body.maxY); y++) {
+        for (int y = MathHelper.floor_double(box.minY); y <= MathHelper.floor_double(box.maxY); y++) {
             fullest = Math.max(fullest, steps(world, x, y, z));
         }
         return fullest;

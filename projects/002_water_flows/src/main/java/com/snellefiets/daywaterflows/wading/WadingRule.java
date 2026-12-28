@@ -13,8 +13,17 @@ public final class WadingRule {
 
     private WadingRule() {}
 
-    /** @param steps 0 means that there is no liquid at all */
-    public static boolean isShallow(int steps) {
+    /**
+     * Jumping needs ground. Whoever floats in shallow liquid above deep liquid has to swim on, or never gets out.
+     *
+     * @param steps      of the fullest block the body touches, 0 means that there is no liquid at all
+     * @param stepsBelow the same one block further down
+     */
+    static boolean isWading(int steps, int stepsBelow, boolean onGround) {
+        return isShallow(steps) && (onGround || !FlowingLiquid.isMoreThanHalf(stepsBelow));
+    }
+
+    private static boolean isShallow(int steps) {
         return steps > 0 && !FlowingLiquid.isMoreThanHalf(steps);
     }
 
