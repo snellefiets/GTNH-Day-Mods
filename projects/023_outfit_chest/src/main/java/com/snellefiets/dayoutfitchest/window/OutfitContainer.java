@@ -7,7 +7,6 @@ import net.minecraft.inventory.ICrafting;
 import net.minecraft.item.ItemStack;
 
 import com.snellefiets.dayoutfitchest.chest.TileOutfitChest;
-import com.snellefiets.dayoutfitchest.outfit.Outfit;
 
 /** The open window of an Outfit Chest: what is inside, and two buttons. */
 public final class OutfitContainer extends Container {
@@ -15,12 +14,6 @@ public final class OutfitContainer extends Container {
     /** Numbers of the buttons, this is how they arrive at the server. */
     public static final int STORE = 0;
     public static final int TAKE = 1;
-
-    public static final int COLUMNS = 14;
-    public static final int ROWS = Outfit.CAPACITY / COLUMNS;
-    public static final int SLOT_SIZE = 18;
-    public static final int LEFT = 8;
-    public static final int TOP = 18;
 
     private static final int HINT = 0;
 
@@ -35,9 +28,10 @@ public final class OutfitContainer extends Container {
         boolean remote = player.worldObj.isRemote;
         display = new DisplayInventory(remote);
         if (!remote) refresh();
-        for (int slot = 0; slot < Outfit.CAPACITY; slot++) {
-            addSlotToContainer(
-                new DisplaySlot(display, slot, LEFT + slot % COLUMNS * SLOT_SIZE, TOP + slot / COLUMNS * SLOT_SIZE));
+        for (Section section : Section.values()) {
+            for (int index = 0; index < section.size; index++) {
+                addSlotToContainer(new DisplaySlot(display, section, index));
+            }
         }
     }
 
@@ -51,7 +45,18 @@ public final class OutfitContainer extends Container {
     }
 
     public boolean isEmpty() {
-        return display.getStackInSlot(0) == null;
+        for (Section section : Section.values()) {
+            if (display.isUsed(section)) return false;
+        }
+        return true;
+    }
+
+    public boolean isUsed(Section section) {
+        return display.isUsed(section);
+    }
+
+    public DisplaySlot slot(Section section, int index) {
+        return (DisplaySlot) getSlot(section.cell(index));
     }
 
     /** A button in the window. Minecraft uses the message of the enchanting table for that. */
@@ -59,7 +64,8 @@ public final class OutfitContainer extends Container {
     public boolean enchantItem(EntityPlayer player, int button) {
         if (!(player instanceof EntityPlayerMP mp) || !canInteractWith(player)) return false;
         if (button == STORE) {
-            hint = chest.store(mp) ? Hint.NONE : Hint.CHEST_FULL;
+            chest.store(mp);
+            hint = Hint.NONE;
             return true;
         }
         if (button == TAKE) {

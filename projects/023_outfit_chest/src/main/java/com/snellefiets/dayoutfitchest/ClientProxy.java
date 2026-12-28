@@ -4,6 +4,8 @@ import net.minecraft.entity.player.EntityPlayer;
 
 import com.snellefiets.dayoutfitchest.chest.TileOutfitChest;
 import com.snellefiets.dayoutfitchest.client.ChestModel;
+import com.snellefiets.dayoutfitchest.client.GhostIcons;
+import com.snellefiets.dayoutfitchest.client.MannequinRenderer;
 import com.snellefiets.dayoutfitchest.client.OutfitWindow;
 import com.snellefiets.dayoutfitchest.window.OutfitContainer;
 
@@ -19,6 +21,8 @@ public class ClientProxy extends CommonProxy {
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
         ChestModel.register();
+        GhostIcons.register();
+        MannequinRenderer.register();
     }
 
     @Override

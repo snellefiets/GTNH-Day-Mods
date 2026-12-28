@@ -25,6 +25,20 @@ dependencies {
     compileOnly("com.github.GTNewHorizons:InGame-Info-XML:2.9.10:dev") { transitive = false }
     compileOnly("com.github.GTNewHorizons:LunatriusCore:1.2.1-GTNH:dev") { transitive = false }
 
+    // Claimed land, only if the mod is there
+    compileOnly("com.github.GTNewHorizons:ServerUtilities:2.5.12:dev") { transitive = false }
+
+    // These add slots to the player, and any of them may be missing
+    compileOnly("com.github.GTNewHorizons:TinkersConstruct:1.14.126-GTNH:dev") { transitive = false }
+    compileOnly("com.github.GTNewHorizons:Mantle:0.5.4:dev") { transitive = false }
+    compileOnly("com.github.GTNewHorizons:Baubles-Expanded:2.2.30-GTNH:dev") { transitive = false }
+    compileOnly("com.github.GTNewHorizons:Galacticraft:3.4.41-GTNH:dev") { transitive = false }
+    compileOnly("com.github.GTNewHorizons:AdventureBackpack2:1.4.30-GTNH:dev") { transitive = false }
+    compileOnly("com.github.GTNewHorizons:CosmeticArmorReworked:1.0.7-GTNH:dev") { transitive = false }
+
+    // For @Nullable
+    compileOnly("org.jetbrains:annotations:25.0.0")
+
     // GregTech was built with slightly older versions. What counts here are the ones in the pack
     constraints {
         implementation("com.github.GTNewHorizons:ModularUI2:2.3.99-1.7.10")

@@ -15,9 +15,11 @@ again, down to the last hotbar slot. Keep one next to the mine.
 3. **Store Everything** moves all you have into the chest.
 4. **Take Everything** puts it all back on.
 
+Inside, a wooden dummy wears your armor. Around it, everything lies where you know it from your own inventory.
+
 ![The same player after Store Everything, without armor and tools](images/undressed-next-to-outfit-chest.jpg)
 
-![Window of an Outfit Chest: the stored outfit, with Store Everything and Take Everything below](images/outfit-chest-window.png)
+![Window of an Outfit Chest: a dummy in the stored armor, with gear, inventory and knapsack around it](images/outfit-chest-window.png)
 
 ## What it stores
 
@@ -34,9 +36,9 @@ Cursed jewelry that you cannot take off stays on.
 - **Available from the Steam Age,** as soon as you can make an Iron Chest.
 - **Slot already taken?** That piece goes into your inventory instead. If the inventory is full, it waits in the chest: make
   room and click Take Everything again.
-- **All or nothing:** You cannot take out single pieces, and hoppers and pipes do not work with it.
-- **One chest per outfit.** Two in the same chest come out together: you wear the one stored last, the other goes into
-  your inventory.
+- **The window is only for looking:** You cannot pick out single pieces, and hoppers and pipes do not work with it.
+- **One outfit per chest.** Store Everything only works while the chest is empty. For a second outfit, build a second
+  chest.
 - **Breaking the chest** drops everything in it.
 
 ## Items in this mod
@@ -46,4 +48,4 @@ This mod contains the following items:
 - **Outfit Chest**
 
 ---
-Version 0.1.2 · GTNH 2.9.3 · tested in singleplayer · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/day-outfit-chest) · [Changelog](CHANGELOG.md)
+Version 0.2.1 · GTNH 2.9.3 · tested in singleplayer · needs [Day Lib](../../000_lib) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/day-outfit-chest) · [Changelog](CHANGELOG.md)

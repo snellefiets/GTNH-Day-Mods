@@ -3,7 +3,6 @@ package com.snellefiets.dayoutfitchest;
 import net.minecraft.entity.player.EntityPlayer;
 
 import com.snellefiets.dayoutfitchest.chest.TileOutfitChest;
-import com.snellefiets.dayoutfitchest.outfit.Places;
 import com.snellefiets.dayoutfitchest.window.WindowHandler;
 
 import cpw.mods.fml.common.event.FMLInitializationEvent;
@@ -25,10 +24,9 @@ public class CommonProxy {
         NetworkRegistry.INSTANCE.registerGuiHandler(DayOutfitChest.instance, new WindowHandler());
     }
 
-    /** Recipe and slots of the other mods. From here on all of them are ready. */
+    /** Recipe. From here on the items of all other mods are ready. */
     public void postInit(FMLPostInitializationEvent event) {
         DayOutfitChestRecipes.register();
-        Places.register();
     }
 
     /** Only the player's side has a window. */

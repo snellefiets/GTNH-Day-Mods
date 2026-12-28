@@ -9,10 +9,10 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 
+import com.snellefiets.daylib.api.CarriedThings;
+import com.snellefiets.daylib.body.GuardedPlace;
 import com.snellefiets.dayoutfitchest.outfit.Dressing;
-import com.snellefiets.dayoutfitchest.outfit.GuardedPlace;
 import com.snellefiets.dayoutfitchest.outfit.Outfit;
-import com.snellefiets.dayoutfitchest.outfit.Places;
 
 /**
  * The outfit in the chest. On purpose no IInventory: a hopper or pipe would take things out one by one, and then nobody
@@ -34,11 +34,10 @@ public class TileOutfitChest extends TileEntity {
         return false;
     }
 
-    /** Returns false if the player had to keep something. */
-    public boolean store(EntityPlayerMP player) {
-        List<GuardedPlace> places = Places.of(player);
+    public void store(EntityPlayerMP player) {
+        List<GuardedPlace> places = CarriedThings.places(player);
         try {
-            return new Dressing(outfit, places).store();
+            new Dressing(outfit, places).store();
         } finally {
             finish(player, places);
         }
@@ -46,7 +45,7 @@ public class TileOutfitChest extends TileEntity {
 
     /** Returns false if something had to stay in the chest. */
     public boolean take(EntityPlayerMP player) {
-        List<GuardedPlace> places = Places.of(player);
+        List<GuardedPlace> places = CarriedThings.places(player);
         try {
             return new Dressing(outfit, places).take(player.inventory.mainInventory);
         } finally {

@@ -4,6 +4,8 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 
+import com.snellefiets.daylib.body.Place;
+
 /** Slots without a player. It can fail at every single step, just like another mod. */
 final class FakePlace extends Place {
 

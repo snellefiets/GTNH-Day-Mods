@@ -6,6 +6,7 @@ import net.minecraft.item.ItemStack;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.snellefiets.daylib.body.StoredItem;
 import com.snellefiets.dayoutfitchest.DayOutfitChestBlocks;
 import com.snellefiets.dayoutfitchest.outfit.Outfit;
 
@@ -15,7 +16,7 @@ import com.snellefiets.dayoutfitchest.outfit.Outfit;
  */
 final class DisplayInventory implements IInventory {
 
-    private final ItemStack[] shown = new ItemStack[Outfit.CAPACITY];
+    private final ItemStack[] shown = new ItemStack[Section.CELLS];
     /** Only the player's side may be written to from outside, that is how the message with the contents arrives. */
     private final boolean writable;
 
@@ -24,13 +25,17 @@ final class DisplayInventory implements IInventory {
     }
 
     void show(Outfit outfit) {
-        for (int slot = 0; slot < shown.length; slot++) {
-            shown[slot] = slot < outfit.items()
-                .size()
-                    ? outfit.items()
-                        .get(slot).stack.copy()
-                    : null;
+        StoredItem[] cells = OutfitLayout.arrange(outfit.items());
+        for (int cell = 0; cell < shown.length; cell++) {
+            shown[cell] = cells[cell] == null ? null : cells[cell].stack.copy();
         }
+    }
+
+    boolean isUsed(Section section) {
+        for (int index = 0; index < section.size; index++) {
+            if (shown[section.cell(index)] != null) return true;
+        }
+        return false;
     }
 
     @Override

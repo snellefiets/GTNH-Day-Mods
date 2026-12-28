@@ -10,23 +10,16 @@ import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 
 /**
- * Entry point of the mod. It only delegates: the proxies define what happens in which load phase. The mods behind
- * "after" give the player more slots, the chest works without them too.
+ * Entry point of the mod. It only delegates: the proxies define what happens in which load phase.
  */
 @Mod(
     modid = DayOutfitChest.MOD_ID,
     name = DayOutfitChest.MOD_NAME,
     version = Tags.VERSION,
     acceptedMinecraftVersions = "[1.7.10]",
-    dependencies = "required-after:gtnhlib;" + "required-after:IronChest;"
-        + "required-after:gregtech;"
-        + "after:TConstruct;"
-        + "after:Baubles;"
-        + "after:adventurebackpack;"
-        + "after:Backpack;"
-        + "after:GalacticraftCore;"
-        + "after:cosmeticarmorreworked;"
-        + "after:aether_legacy;")
+    dependencies = "required-after:daylib@[0.15.0,);" + "required-after:gtnhlib;"
+        + "required-after:IronChest;"
+        + "required-after:gregtech;")
 public class DayOutfitChest {
 
     /** Stored in every saved world. Never change it once the mod has been played with. */

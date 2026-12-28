@@ -4,6 +4,10 @@ import java.util.List;
 
 import net.minecraft.item.ItemStack;
 
+import com.snellefiets.daylib.body.GuardedPlace;
+import com.snellefiets.daylib.body.InventoryPacker;
+import com.snellefiets.daylib.body.StoredItem;
+
 /**
  * Moves an outfit between a player and the chest. Every item changes sides right away and on its own, so wherever this
  * is interrupted, nothing is lost and nothing exists twice.
@@ -18,24 +22,17 @@ public final class Dressing {
         this.places = places;
     }
 
-    /** Undresses the player. Returns false if the chest was too full for everything. */
-    public boolean store() {
-        int olderItems = outfit.items()
-            .size();
-        for (GuardedPlace place : places) {
-            if (!store(place, olderItems)) return false;
-        }
-        return true;
+    /** Undresses the player. A chest holds one outfit, so nothing happens as long as anything is inside. */
+    public void store() {
+        if (!outfit.isEmpty()) return;
+        for (GuardedPlace place : places) store(place);
     }
 
-    private boolean store(GuardedPlace place, int olderItems) {
+    private void store(GuardedPlace place) {
         for (int slot = 0; slot < place.slotCount(); slot++) {
             ItemStack stack = place.removable(slot);
-            if (stack == null) continue;
-            if (outfit.isFull()) return false;
-            if (place.takeOff(slot)) outfit.addBefore(olderItems, new StoredItem(place.id(), slot, stack));
+            if (stack != null && place.takeOff(slot)) outfit.add(new StoredItem(place.id(), slot, stack));
         }
-        return true;
     }
 
     /**
@@ -45,8 +42,7 @@ public final class Dressing {
     public boolean take(ItemStack[] inventory) {
         outfit.giveOut(this::putOn);
         outfit.giveOut(item -> InventoryPacker.pack(item.stack, inventory));
-        return outfit.items()
-            .isEmpty();
+        return outfit.isEmpty();
     }
 
     private boolean putOn(StoredItem item) {

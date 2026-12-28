@@ -19,6 +19,9 @@ import net.minecraft.item.ItemStack;
 
 import org.junit.jupiter.api.Test;
 
+import com.snellefiets.daylib.body.GuardedPlace;
+import com.snellefiets.daylib.body.Place;
+import com.snellefiets.daylib.body.StoredItem;
 import com.snellefiets.dayoutfitchest.outfit.FakePlace.Step;
 
 /** Undressing and dressing. Whatever another mod does, every item exists exactly once afterwards. */
@@ -75,7 +78,7 @@ class DressingTest {
         FakePlace armor = new FakePlace("armor", worn.clone());
         FakePlace rings = new FakePlace("rings", null, sword());
         ItemStack ring = rings.slots[1];
-        assertTrue(dressing(armor, rings).store());
+        dressing(armor, rings).store();
         assertArrayEquals(new ItemStack[3], armor.slots);
         assertEquals(
             3,
@@ -86,25 +89,46 @@ class DressingTest {
         assertSame(ring, rings.slots[1]);
     }
 
+    /** Its two buttons exclude each other, but a second player may click at the same time. */
     @Test
-    void newestOutfitComesFirstAndKeepsItsOrder() {
-        FakePlace armor = new FakePlace("armor", swords(2));
+    void chestWithAnOutfitTakesNoSecondOne() {
+        ItemStack[] all = swords(3);
+        FakePlace armor = new FakePlace("armor", all[0], null);
         dressing(armor).store();
-        ItemStack[] newer = swords(2);
-        armor.slots[0] = newer[0];
-        armor.slots[1] = newer[1];
+        armor.slots[0] = all[1];
+        armor.slots[1] = all[2];
         dressing(armor).store();
-        assertSame(
-            newer[0],
-            outfit.items()
-                .get(0).stack);
-        assertSame(
-            newer[1],
-            outfit.items()
-                .get(1).stack);
-        dressing(armor).take(inventory);
-        assertSame(newer[0], armor.slots[0]);
-        assertSame(newer[1], armor.slots[1]);
+        assertSame(all[1], armor.slots[0]);
+        assertSame(all[2], armor.slots[1]);
+        assertEveryItemOnce(all, armor);
+    }
+
+    @Test
+    void aLeftoverKeepsTheChestClosedUntilItIsGone() {
+        FakePlace armor = new FakePlace("armor", sword());
+        dressing(armor).store();
+        ItemStack other = armor.slots[0] = sword();
+        ItemStack[] full = swords(36);
+        assertFalse(dressing(armor).take(full));
+        dressing(armor).store();
+        assertSame(other, armor.slots[0]);
+        full[5] = null;
+        assertTrue(dressing(armor).take(full));
+        dressing(armor).store();
+        assertNull(armor.slots[0]);
+    }
+
+    /** Up to version 0.1.2 a chest took a second outfit, the newer one is at the front. */
+    @Test
+    void twoOutfitsOfAnOldWorldBothComeOut() {
+        ItemStack newer = sword();
+        outfit.add(new StoredItem("armor", 0, newer));
+        outfit.add(new StoredItem("armor", 0, sword()));
+        FakePlace armor = new FakePlace("armor", (ItemStack) null);
+        assertTrue(dressing(armor).take(inventory));
+        assertSame(newer, armor.slots[0]);
+        assertEquals(1, inventory[0].stackSize);
+        assertTrue(outfit.isEmpty());
     }
 
     @Test
@@ -152,29 +176,10 @@ class DressingTest {
     }
 
     @Test
-    void fullChestLeavesTheRestOnThePlayer() {
-        ItemStack[] worn = swords(Outfit.CAPACITY + 2);
-        FakePlace main = new FakePlace("main", worn.clone());
-        assertFalse(dressing(main).store());
-        assertEquals(
-            Outfit.CAPACITY,
-            outfit.items()
-                .size());
-        assertSame(worn[Outfit.CAPACITY], main.slots[Outfit.CAPACITY]);
-        assertEveryItemOnce(worn, main);
-    }
-
-    @Test
-    void exactlyFullChestIsNotTooFull() {
-        assertTrue(
-            dressing(new FakePlace("main", swords(Outfit.CAPACITY)), new FakePlace("empty", (ItemStack) null)).store());
-    }
-
-    @Test
     void cursedItemStaysOn() {
         FakePlace rings = new FakePlace("rings", sword());
         rings.cursed = true;
-        assertTrue(dressing(rings).store());
+        dressing(rings).store();
         assertTrue(
             outfit.items()
                 .isEmpty());
@@ -191,7 +196,7 @@ class DressingTest {
                 FakePlace broken = new FakePlace("broken", all[2], all[3], all[4]);
                 FakePlace armor = new FakePlace("armor", all[5], all[6]);
                 broken.failAt(step, 1, failure);
-                assertTrue(dressing(main, broken, armor).store());
+                dressing(main, broken, armor).store();
                 assertEveryItemOnce(all, main, broken, armor);
                 assertArrayEquals(new ItemStack[2], main.slots);
                 assertArrayEquals(new ItemStack[2], armor.slots);
@@ -229,7 +234,7 @@ class DressingTest {
         ItemStack ring = sword();
         FakePlace rings = new FakePlace("rings", ring);
         rings.failAt(Step.AFTER_SET, 0, new IllegalStateException("late"));
-        assertTrue(dressing(rings).store());
+        dressing(rings).store();
         assertSame(
             ring,
             outfit.items()

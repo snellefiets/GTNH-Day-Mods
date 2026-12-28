@@ -12,7 +12,7 @@
         "Put an Iron Chest on an Iron Rod and the rod on an Iron Plate, with a screwdriver and a hammer next to the chest. Then place it where you change clothes.",
         "[note]Store Everything[/note] undresses you completely: inventory, armor, backpack, gloves, belts, rings and whatever else you wear.",
         "[note]Take Everything[/note] puts every single piece back in its old slot. If the slot is taken, it goes into your inventory, and what does not fit stays in the chest.",
-        "Build a second one and you have two outfits."
+        "A chest holds one outfit, and the dummy inside wears its armor. Build a second chest and you have two outfits."
       ],
       "optional": [
         {

@@ -15,6 +15,8 @@ This mod contains the following items:
 - **Steam Power Unit**
 - **Iron Hull**
 - **Bronze Button**
+- **Inspection Glass**
+- **Creosote Coal**
 
 ---
-Version 0.12.0 · GTNH 2.9.3 · tested in singleplayer · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/day-lib) · [Changelog](CHANGELOG.md)
+Version 0.15.0 · GTNH 2.9.3 · tested in singleplayer · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/day-lib) · [Changelog](CHANGELOG.md)

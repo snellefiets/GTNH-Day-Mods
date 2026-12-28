@@ -15,6 +15,9 @@ import cpw.mods.fml.common.event.FMLServerStartingEvent;
  * Entry point of the mod. It only passes on, the proxies say what happens in which loading phase.
  * <p>
  * "required-after" means: the game does not start without that mod, and it is loaded first.
+ * <p>
+ * Day Fuels is not needed. But up to 0.1.2 it brings its own creosote coal, and a world with both of them could not be
+ * loaded anymore after the next update.
  */
 @Mod(
     modid = DayLib.MOD_ID,
@@ -27,7 +30,8 @@ import cpw.mods.fml.common.event.FMLServerStartingEvent;
         + "required-after:modularui2;"
         + "after:Waila;"
         + "after:dreamcraft;"
-        + "after:InGameInfoXML;")
+        + "after:InGameInfoXML;"
+        + "before:dayfuels@[0.2.0,);")
 public class DayLib {
 
     /** Part of every saved world. Never change it once a world has been played. */

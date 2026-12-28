@@ -37,9 +37,11 @@ again, down to the last hotbar slot. Keep one next to the mine.
 3. **Store Everything** moves all you have into the chest.
 4. **Take Everything** puts it all back on.
 
+Inside, a wooden dummy wears your armor. Around it, everything lies where you know it from your own inventory.
+
 ![The same player after Store Everything, without armor and tools](https://raw.githubusercontent.com/snellefiets/GTNH-Day-Mods/main/projects/023_outfit_chest/docs/images/undressed-next-to-outfit-chest.jpg)
 
-![Window of an Outfit Chest: the stored outfit, with Store Everything and Take Everything below](https://raw.githubusercontent.com/snellefiets/GTNH-Day-Mods/main/projects/023_outfit_chest/docs/images/outfit-chest-window.png)
+![Window of an Outfit Chest: a dummy in the stored armor, with gear, inventory and knapsack around it](https://raw.githubusercontent.com/snellefiets/GTNH-Day-Mods/main/projects/023_outfit_chest/docs/images/outfit-chest-window.png)
 
 ## What it stores
 
@@ -56,9 +58,9 @@ Cursed jewelry that you cannot take off stays on.
 - **Available from the Steam Age,** as soon as you can make an Iron Chest.
 - **Slot already taken?** That piece goes into your inventory instead. If the inventory is full, it waits in the chest: make
   room and click Take Everything again.
-- **All or nothing:** You cannot take out single pieces, and hoppers and pipes do not work with it.
-- **One chest per outfit.** Two in the same chest come out together: you wear the one stored last, the other goes into
-  your inventory.
+- **The window is only for looking:** You cannot pick out single pieces, and hoppers and pipes do not work with it.
+- **One outfit per chest.** Store Everything only works while the chest is empty. For a second outfit, build a second
+  chest.
 - **Breaking the chest** drops everything in it.
 
 ## Items in this mod
@@ -69,7 +71,7 @@ This mod contains the following items:
 
 ---
 
-Version 0.1.2 · GTNH 2.9.3 · tested in singleplayer · [Changelog](https://github.com/snellefiets/GTNH-Day-Mods/blob/main/projects/023_outfit_chest/docs/CHANGELOG.md)
+Version 0.2.1 · GTNH 2.9.3 · tested in singleplayer · needs [Day Lib](https://www.curseforge.com/minecraft/mc-mods/day-lib) · [Changelog](https://github.com/snellefiets/GTNH-Day-Mods/blob/main/projects/023_outfit_chest/docs/CHANGELOG.md)
 
 Written with the help of AI, checked and played by me. [How these mods are made](https://github.com/snellefiets/GTNH-Day-Mods#how-these-mods-are-made) · [Guide and source](https://github.com/snellefiets/GTNH-Day-Mods/blob/main/projects/023_outfit_chest/docs/README.md) · [Report a problem](https://github.com/snellefiets/GTNH-Day-Mods/issues)
 ````
@@ -78,13 +80,17 @@ Written with the help of AI, checked and played by me. [How these mods are made]
 
 | Field | Value |
 |---|---|
-| Display name | Day Outfit Chest 0.1.2 |
+| Display name | Day Outfit Chest 0.2.1 |
 | Game version | 1.7.10 |
 | Mod loader | Forge |
-| Related projects, all as required dependency | Gretech 5 Unofficial GTNH (1702647) · GTNHLib (688894) · Iron Chest Unofficial (1095442) |
+| Related projects, all as required dependency | Day Lib · Gretech 5 Unofficial GTNH (1702647) · GTNHLib (688894) · Iron Chest Unofficial (1095442) |
 
-Changelog for 0.1.2:
+Changelog for 0.2.1:
 
 ````markdown
-- First public version.
+- Now needs Day Lib 0.15.0 or newer. Put it into your `mods` folder together with this version.
+- The window now shows your outfit like an inventory: a wooden dummy wears the armor, with gear, backpack, accessories and
+  knapsack around it.
+- A chest holds one outfit. Store Everything only works while it is empty, Take Everything only while something is inside.
+- A golden helmet and chestplate on the front instead of the clothes hanger.
 ````

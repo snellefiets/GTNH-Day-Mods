@@ -14,20 +14,19 @@
  * rfg.deobf("group:name:version"). Do not use "gradlew updateDependencies" here: it fetches
  * the latest versions, not those of the pack.
  */
+// Day Lib from this repo. publish.py builds it first, its version is only in its own gradle.properties
+def daylib = new Properties()
+file("../000_lib/gradle.properties").withInputStream { daylib.load(it) }
+
 dependencies {
+    // Knows every slot a player has, also those of other mods
+    implementation(files("../000_lib/build/libs/daylib-${daylib.modVersion}-dev.jar"))
+
     // Draws the model from blockstates/
     implementation("com.github.GTNewHorizons:GTNHLib:0.11.60:dev")
 
     // The Iron Chest in the recipe
     compileOnly("com.github.GTNewHorizons:ironchest:6.1.13:dev") { transitive = false }
-
-    // Everything below adds slots to the player and may be missing
-    compileOnly("com.github.GTNewHorizons:TinkersConstruct:1.14.126-GTNH:dev") { transitive = false }
-    compileOnly("com.github.GTNewHorizons:Mantle:0.5.4:dev") { transitive = false }
-    compileOnly("com.github.GTNewHorizons:Baubles-Expanded:2.2.30-GTNH:dev") { transitive = false }
-    compileOnly("com.github.GTNewHorizons:Galacticraft:3.4.41-GTNH:dev") { transitive = false }
-    compileOnly("com.github.GTNewHorizons:AdventureBackpack2:1.4.30-GTNH:dev") { transitive = false }
-    compileOnly("com.github.GTNewHorizons:CosmeticArmorReworked:1.0.7-GTNH:dev") { transitive = false }
 
     // For @Nullable
     compileOnly("org.jetbrains:annotations:25.0.0")

@@ -14,6 +14,8 @@ import net.minecraft.nbt.NBTTagList;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
+import com.snellefiets.daylib.body.StoredItem;
+
 import cpw.mods.fml.common.registry.FMLControlledNamespacedRegistry;
 
 /** What a saved world remembers. The names in here must never change, chests in old worlds have them. */
@@ -54,12 +56,12 @@ class OutfitSaveTest {
     @Test
     void everyFieldSurvivesSaving() {
         Outfit saved = new Outfit();
-        saved.addBefore(0, new StoredItem("baubles", 7, pendant(3, 12, "first")));
-        saved.addBefore(0, new StoredItem("main", 0, pendant(64, 0, "second")));
+        saved.add(new StoredItem("baubles", 7, pendant(3, 12, "first")));
+        saved.add(new StoredItem("main", 0, pendant(64, 0, "second")));
         NBTTagCompound nbt = new NBTTagCompound();
         saved.write(nbt);
         Outfit loaded = new Outfit();
-        loaded.addBefore(0, new StoredItem("armor", 1, pendant(1, 1, "leftover")));
+        loaded.add(new StoredItem("armor", 1, pendant(1, 1, "leftover")));
         loaded.read(nbt);
         assertEquals(
             2,
