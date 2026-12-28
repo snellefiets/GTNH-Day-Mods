@@ -1,0 +1,21 @@
+{
+  "modListVersion": 2,
+  "modList": [{
+    "modid": "${modId}",
+    "name": "${modName}",
+    "description": "Water and creosote really flow in the Overworld: finite, in eight levels down to the lowest point they can reach, without losing anything, and existing lakes and rivers are sealed when they first load. Also adds a steam-driven fluid intake and outlet for GregTech fluid pipes and a mop bucket, and helps the GregTech pump. For now no lava and no other liquids.",
+    "version": "${modVersion}",
+    "mcversion": "${minecraftVersion}",
+    "url": "",
+    "updateUrl": "",
+    "authorList": ["Snellefiets"],
+    "credits": "",
+    "logoFile": "",
+    "screenshots": [],
+    "parent": "",
+    "requiredMods": [],
+    "dependencies": [],
+    "dependants": [],
+    "useDependencyInformation": false
+  }]
+}

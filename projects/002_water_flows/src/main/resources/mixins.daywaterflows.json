@@ -1,0 +1,32 @@
+{
+  "required": true,
+  "minVersion": "0.8.5-GTNH",
+  "package": "com.snellefiets.daywaterflows.mixin",
+  "refmap": "mixins.daywaterflows.refmap.json",
+  "target": "@env(DEFAULT)",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": [
+    "MixinBlockDynamicLiquid",
+    "MixinBlockFluidBase",
+    "MixinBlockFluidClassic",
+    "MixinBlockLiquid",
+    "MixinBlockPistonBase",
+    "MixinBlockStaticLiquid",
+    "MixinChunk",
+    "MixinChunkProviderServer",
+    "MixinEntity",
+    "MixinEntityAISwimming",
+    "MixinEntityCreature",
+    "MixinEntityLiving",
+    "MixinEntityLivingBase",
+    "MixinItemBucket",
+    "MixinWorld"
+  ],
+  "client": [
+    "MixinActiveRenderInfo"
+  ],
+  "server": [],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

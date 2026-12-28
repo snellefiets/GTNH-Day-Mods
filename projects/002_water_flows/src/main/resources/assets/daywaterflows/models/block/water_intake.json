@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "gregtech:blocks/iconsets/MACHINE_BRONZE_SIDE",
+    "down": "gregtech:blocks/iconsets/MACHINE_BRONZE_SIDE",
+    "up": "gregtech:blocks/iconsets/MACHINE_BRONZE_SIDE",
+    "north": "daywaterflows:blocks/water_intake_front",
+    "south": "gregtech:blocks/iconsets/MACHINE_BRONZE_SIDE",
+    "west": "gregtech:blocks/iconsets/MACHINE_BRONZE_SIDE",
+    "east": "gregtech:blocks/iconsets/MACHINE_BRONZE_SIDE"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "order": 70,
+  "quests": [
+    {
+      "id": "water_flows",
+      "name": "Water on the Move",
+      "icon": { "item": "daywaterflows:water_intake" },
+      "text": [
+        "A Fluid Intake sucks up water or creosote and pushes it into GregTech fluid pipes. Its opening has to touch the liquid, a wrench turns it. A Fluid Outlet at the other end lets it out again. Tanks and machines work too.",
+        "The intake runs on steam. Attach a Steam Power Unit to it, give it steam and keep the block at its vent free. Each one moves 125 L per second, and an intake takes up to four.",
+        "[note]Note: Not running? Look at the intake, it tells you why.[/note]"
+      ],
+      "optional": [
+        { "item": "gregtech:gt.blockmachines", "meta": 2 },
+        { "item": "gregtech:gt.metaitem.02", "meta": 20032, "count": 2, "ore": "gearGtSmallAnyIron" },
+        { "item": "gregtech:gt.metaitem.01", "meta": 17300, "count": 8, "ore": "plateBronze" },
+        { "item": "gregtech:gt.metaitem.01", "meta": 27032, "count": 6, "ore": "screwAnyIron" },
+        { "item": "gregtech:gt.blockmachines", "meta": 5101, "count": 2, "ore": "pipeSmallWood" },
+        { "item": "gregtech:gt.metaitem.02", "meta": 21300, "ore": "rotorBronze" },
+        { "item": "minecraft:iron_bars" }
+      ],
+      "items": [
+        { "item": "daylib:dampfaggregat" },
+        { "item": "daywaterflows:water_intake" },
+        { "item": "daywaterflows:water_outlet" }
+      ],
+      "rewards": [
+        { "item": "dreamcraft:CoinTechnicianI", "count": 15 },
+        { "item": "enhancedlootbags:lootbag", "meta": 2 }
+      ]
+    },
+    {
+      "id": "mop_bucket",
+      "name": "Every Last Drop",
+      "icon": { "item": "daywaterflows:mop_bucket" },
+      "text": [
+        "Water really flows here, and there is only so much of it. What a normal bucket leaves behind is a job for the Mop Bucket.",
+        "Right-click picks up everything in that block, as much as still fits. The number on it shows how full it is, 8 is the most. Sneak and right-click to pour everything out again, also into a tank.",
+        "[note]Note: Nothing happens? Water Flows may be switched off in this world. Look in the Mod Options under Day Water Flows.[/note]"
+      ],
+      "optional": [
+        { "item": "minecraft:stick", "ore": "stickWood" },
+        { "item": "minecraft:wool", "ore": "blockWool" },
+        { "item": "minecraft:bucket" }
+      ],
+      "items": [
+        { "item": "daywaterflows:mop_bucket" }
+      ],
+      "rewards": [
+        { "item": "dreamcraft:CoinTechnicianI", "count": 5 }
+      ]
+    },
+    {
+      "id": "water_seal",
+      "name": "Put a Cork in It",
+      "icon": { "item": "minecraft:water_bucket" },
+      "text": [
+        "Is a lake or a river running out through a hole? Stand next to it and type /water seal. That closes the leaks up to 3 chunks around you.",
+        "/water seal 8 reaches 8 chunks, that is the most. /water seal all takes care of the whole Overworld. What has already run out stays where it is.",
+        "No cheats in this world? Then press Esc and go to Mod Options, Day Water Flows, Config. Set Seal leaks first to yes, that does the whole world.",
+        "[warn]Warning: This places blocks and cannot be undone. A small gap you made in a dam on purpose gets closed, too.[/warn]",
+        "Got it? Then tick the box."
+      ],
+      "checkbox": true,
+      "rewards": [
+        { "item": "dreamcraft:CoinTechnicianI", "count": 5 }
+      ]
+    }
+  ]
+}
