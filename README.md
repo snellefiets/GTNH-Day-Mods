@@ -23,7 +23,7 @@ This is a hobby project. It is not part of GTNH and not made or endorsed by the 
 
 Built for and tested with **GTNH 2.9.3**. Everything else the mods need, such as GregTech, is already in the pack.
 
-1. Build the jars as described below.
+1. Download the jars from [CurseForge](https://www.curseforge.com/members/snellefiets/projects), or build them as described below.
 2. Put the jar of the mod you want into the `mods` folder of your instance, together with Day Lib if the table says so.
 3. Restart the game.
 
