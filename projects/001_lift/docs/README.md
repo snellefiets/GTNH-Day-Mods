@@ -51,4 +51,4 @@ This mod contains the following items:
 - **Lift Platform**
 
 ---
-Version 0.6.0 · GTNH 2.9.3 · tested in singleplayer · needs [Day Lib](../../000_lib) · [Changelog](CHANGELOG.md)
+Version 0.6.0 · GTNH 2.9.3 · tested in singleplayer · needs [Day Lib](../../000_lib) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/day-lift) · [Changelog](CHANGELOG.md)

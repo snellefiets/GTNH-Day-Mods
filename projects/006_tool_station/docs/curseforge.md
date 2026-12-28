@@ -6,14 +6,15 @@ Made from the guide by a script, so both always say the same. Change the guide, 
 
 | Field | Value |
 |---|---|
+| Page | https://www.curseforge.com/minecraft/mc-mods/day-tool-station |
 | Name | Day Tool Station |
-| Summary | Repairs Tinkers' Construct tools in one go: three buttons in the Tool Station take as many ingots as you want. |
+| Summary | For GregTech: New Horizons (GTNH): repairs Tinkers' Construct tools in one go: three buttons in the Tool Station take as many ingots as you want. |
 | Main category | Armor, Tools, and Weapons |
 | More categories | Utility & QoL |
 | License | MIT License |
 | Source | https://github.com/snellefiets/GTNH-Day-Mods |
 | Issues | https://github.com/snellefiets/GTNH-Day-Mods/issues |
-| Logo | (open) |
+| Logo | images/logo.png |
 | Pictures, in this order | full-repair.png, refill-arrows.png |
 
 ## Description
@@ -21,6 +22,8 @@ Made from the guide by a script, so both always say the same. Change the guide, 
 Paste into the description field in Markdown mode.
 
 ````markdown
+**Made for the modpack [GregTech: New Horizons](https://www.curseforge.com/minecraft/modpacks/gt-new-horizons) (GTNH), tested with version 2.9.3. It does not work in plain Minecraft.**
+
 A worn iron pickaxe can need seven ingots, but the Tool Station uses only one ingot per slot for each repair. So you put the
 pickaxe in, take it out, and start over. This mod does it in one go. Three buttons below the output slot choose how many
 ingots are used: one per slot, only those that are fully used, or enough for a complete repair. Point at a button and it
@@ -72,7 +75,7 @@ Written with the help of AI, checked and played by me. [How these mods are made]
 | Display name | Day Tool Station 0.1.7 |
 | Game version | 1.7.10 |
 | Mod loader | Forge |
-| Related projects | (none) |
+| Related projects, all as required dependency | (none) |
 
 Changelog for 0.1.7:
 

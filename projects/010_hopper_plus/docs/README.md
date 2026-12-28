@@ -43,4 +43,4 @@ This mod contains the following items:
 - **Hoppy**
 
 ---
-Version 0.2.4 · GTNH 2.9.3 · tested in singleplayer · [Changelog](CHANGELOG.md)
+Version 0.2.4 · GTNH 2.9.3 · tested in singleplayer · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/day-hoppy) · [Changelog](CHANGELOG.md)

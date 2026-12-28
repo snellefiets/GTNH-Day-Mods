@@ -6,6 +6,7 @@ Made from the guide by a script, so both always say the same. Change the guide, 
 
 | Field | Value |
 |---|---|
+| Page | https://www.curseforge.com/minecraft/mc-mods/day-lift |
 | Name | Day Lift |
 | Summary | For GregTech: New Horizons (GTNH): a steam-powered elevator on rails: ride it up walls and around corners, or call it with a button. |
 | Main category | Technology |

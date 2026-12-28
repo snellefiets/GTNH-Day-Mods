@@ -6,14 +6,15 @@ Made from the guide by a script, so both always say the same. Change the guide, 
 
 | Field | Value |
 |---|---|
+| Page | https://www.curseforge.com/minecraft/mc-mods/day-light-ball |
 | Name | Day Light Ball |
-| Summary | A throwable light: see into dark caves, shafts and lakes without placing a torch. |
+| Summary | For GregTech: New Horizons (GTNH): a throwable light: see into dark caves, shafts and lakes without placing a torch. |
 | Main category | Utility & QoL |
 | More categories | Adventure and RPG |
 | License | MIT License |
 | Source | https://github.com/snellefiets/GTNH-Day-Mods |
 | Issues | https://github.com/snellefiets/GTNH-Day-Mods/issues |
-| Logo | (open) |
+| Logo | images/logo.png |
 | Pictures, in this order | light-ball-in-flight.jpg, creeper-down-the-shaft.jpg, light-ball-under-water.jpg |
 
 ## Description
@@ -21,6 +22,8 @@ Made from the guide by a script, so both always say the same. Change the guide, 
 Paste into the description field in Markdown mode.
 
 ````markdown
+**Made for the modpack [GregTech: New Horizons](https://www.curseforge.com/minecraft/modpacks/gt-new-horizons) (GTNH), tested with version 2.9.3. It does not work in plain Minecraft.**
+
 What is down that shaft? Throw a Light Ball and see. It flies where you look, lights up the walls on its way and keeps
 glowing where it lands. Once you get there, walk over it and you have it back. It also glows in your hand and under water.
 
@@ -66,7 +69,7 @@ Written with the help of AI, checked and played by me. [How these mods are made]
 | Display name | Day Light Ball 0.1.9 |
 | Game version | 1.7.10 |
 | Mod loader | Forge |
-| Related projects | (none) |
+| Related projects, all as required dependency | Gretech 5 Unofficial GTNH (1702647) |
 
 Changelog for 0.1.9:
 

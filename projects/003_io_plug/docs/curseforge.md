@@ -6,14 +6,15 @@ Made from the guide by a script, so both always say the same. Change the guide, 
 
 | Field | Value |
 |---|---|
+| Page | https://www.curseforge.com/minecraft/mc-mods/day-io-plug |
 | Name | Day IO Plug |
-| Summary | Connects any machine with an inventory or tank to pipes, even the Bricked Blast Furnace and the Coke Oven. |
+| Summary | For GregTech: New Horizons (GTNH): connects any machine with an inventory or tank to pipes, even the Bricked Blast Furnace and the Coke Oven. |
 | Main category | Technology |
 | More categories | Energy, Fluid, and Item Transport · Automation |
 | License | MIT License |
 | Source | https://github.com/snellefiets/GTNH-Day-Mods |
 | Issues | https://github.com/snellefiets/GTNH-Day-Mods/issues |
-| Logo | (open) |
+| Logo | images/logo.png |
 | Pictures, in this order | steel-with-three-plugs.jpg, plug-window.png, coke-oven-with-creosote.jpg |
 
 ## Description
@@ -21,6 +22,8 @@ Made from the guide by a script, so both always say the same. Change the guide, 
 Paste into the description field in Markdown mode.
 
 ````markdown
+**Made for the modpack [GregTech: New Horizons](https://www.curseforge.com/minecraft/modpacks/gt-new-horizons) (GTNH), tested with version 2.9.3. It does not work in plain Minecraft.**
+
 Some machines refuse pipes, above all the Bricked Blast Furnace and the Coke Oven. The IO-Plug connects them anyway. Put one
 on the outside of a machine and choose whether it handles items or fluid, input or output, and which slot. Then attach a
 pipe to its hole. The machine itself stays as it is.
@@ -62,7 +65,7 @@ This mod contains the following items:
 
 ---
 
-Version 0.4.0 · GTNH 2.9.3 · tested in singleplayer · needs [Day Lib](https://github.com/snellefiets/GTNH-Day-Mods/tree/main/projects/000_lib) · [Changelog](https://github.com/snellefiets/GTNH-Day-Mods/blob/main/projects/003_io_plug/docs/CHANGELOG.md)
+Version 0.4.0 · GTNH 2.9.3 · tested in singleplayer · needs [Day Lib](https://www.curseforge.com/minecraft/mc-mods/day-lib) · [Changelog](https://github.com/snellefiets/GTNH-Day-Mods/blob/main/projects/003_io_plug/docs/CHANGELOG.md)
 
 Written with the help of AI, checked and played by me. [How these mods are made](https://github.com/snellefiets/GTNH-Day-Mods#how-these-mods-are-made) · [Guide and source](https://github.com/snellefiets/GTNH-Day-Mods/blob/main/projects/003_io_plug/docs/README.md) · [Report a problem](https://github.com/snellefiets/GTNH-Day-Mods/issues)
 ````
@@ -74,7 +77,7 @@ Written with the help of AI, checked and played by me. [How these mods are made]
 | Display name | Day IO Plug 0.4.0 |
 | Game version | 1.7.10 |
 | Mod loader | Forge |
-| Related projects | Day Lib (required dependency) |
+| Related projects, all as required dependency | Day Lib · Gretech 5 Unofficial GTNH (1702647) · GTNHLib (688894) · ModularUI (624243) |
 
 Changelog for 0.4.0:
 

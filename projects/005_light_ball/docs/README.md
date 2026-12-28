@@ -34,4 +34,4 @@ This mod contains the following items:
 - **Light Ball**
 
 ---
-Version 0.1.9 · GTNH 2.9.3 · tested in singleplayer, not with shader packs · needs only the pack · [Changelog](CHANGELOG.md)
+Version 0.1.9 · GTNH 2.9.3 · tested in singleplayer, not with shader packs · needs only the pack · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/day-light-ball) · [Changelog](CHANGELOG.md)

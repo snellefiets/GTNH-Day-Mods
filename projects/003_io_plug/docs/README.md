@@ -42,4 +42,4 @@ This mod contains the following items:
 - **IO-Plug**
 
 ---
-Version 0.4.0 · GTNH 2.9.3 · tested in singleplayer · needs [Day Lib](../../000_lib) · [Changelog](CHANGELOG.md)
+Version 0.4.0 · GTNH 2.9.3 · tested in singleplayer · needs [Day Lib](../../000_lib) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/day-io-plug) · [Changelog](CHANGELOG.md)

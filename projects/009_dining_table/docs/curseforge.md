@@ -6,14 +6,15 @@ Made from the guide by a script, so both always say the same. Change the guide, 
 
 | Field | Value |
 |---|---|
+| Page | https://www.curseforge.com/minecraft/mc-mods/day-dining-table |
 | Name | Day Dining Table |
-| Summary | A table that feeds you at the push of a button, always with the food you had least often lately. |
+| Summary | For GregTech: New Horizons (GTNH): a table that feeds you at the push of a button, always with the food you had least often lately. |
 | Main category | Food |
 | More categories | Utility & QoL |
 | License | MIT License |
 | Source | https://github.com/snellefiets/GTNH-Day-Mods |
 | Issues | https://github.com/snellefiets/GTNH-Day-Mods/issues |
-| Logo | (open) |
+| Logo | images/logo.png |
 | Pictures, in this order | dining-table.jpg, eating.png |
 
 ## Description
@@ -21,6 +22,8 @@ Made from the guide by a script, so both always say the same. Change the guide, 
 Paste into the description field in Markdown mode.
 
 ````markdown
+**Made for the modpack [GregTech: New Horizons](https://www.curseforge.com/minecraft/modpacks/gt-new-horizons) (GTNH), tested with version 2.9.3. It does not work in plain Minecraft.**
+
 Eat the same food over and over, and it fills you less and less. The Dining Table keeps track of that for you. Fill it with
 many different foods and press Eat: you eat one bite after another, always the food you had least often in your last 20 meals.
 It skips food that no longer helps and stops before any goes to waste.
@@ -65,7 +68,7 @@ Written with the help of AI, checked and played by me. [How these mods are made]
 | Display name | Day Dining Table 0.1.4 |
 | Game version | 1.7.10 |
 | Mod loader | Forge |
-| Related projects | (none) |
+| Related projects, all as required dependency | GTNHLib (688894) · Applecore Unofficial 1.7.10 (782158) |
 
 Changelog for 0.1.4:
 

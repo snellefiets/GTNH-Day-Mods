@@ -33,4 +33,4 @@ This mod contains the following items:
 - **Dining Table**
 
 ---
-Version 0.1.4 · GTNH 2.9.3 · tested in singleplayer · [Changelog](CHANGELOG.md)
+Version 0.1.4 · GTNH 2.9.3 · tested in singleplayer · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/day-dining-table) · [Changelog](CHANGELOG.md)

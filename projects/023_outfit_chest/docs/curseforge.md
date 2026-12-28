@@ -6,14 +6,15 @@ Made from the guide by a script, so both always say the same. Change the guide, 
 
 | Field | Value |
 |---|---|
+| Page | https://www.curseforge.com/minecraft/mc-mods/day-outfit-chest |
 | Name | Day Outfit Chest |
-| Summary | Stores everything you carry and wear with one click, and puts every piece back into its old slot with another. |
+| Summary | For GregTech: New Horizons (GTNH): stores everything you carry and wear with one click, and puts every piece back into its old slot with another. |
 | Main category | Storage |
 | More categories | Armor, Tools, and Weapons · Utility & QoL |
 | License | MIT License |
 | Source | https://github.com/snellefiets/GTNH-Day-Mods |
 | Issues | https://github.com/snellefiets/GTNH-Day-Mods/issues |
-| Logo | (open) |
+| Logo | images/logo.png |
 | Pictures, in this order | dressed-next-to-outfit-chest.jpg, undressed-next-to-outfit-chest.jpg, outfit-chest-window.png |
 
 ## Description
@@ -21,6 +22,8 @@ Made from the guide by a script, so both always say the same. Change the guide, 
 Paste into the description field in Markdown mode.
 
 ````markdown
+**Made for the modpack [GregTech: New Horizons](https://www.curseforge.com/minecraft/modpacks/gt-new-horizons) (GTNH), tested with version 2.9.3. It does not work in plain Minecraft.**
+
 Your grave puts everything back exactly where it was. You just have to die first. The Outfit Chest does it without the
 dying. One click undresses you completely: inventory, armor, backpack and every extra slot. Another click dresses you
 again, down to the last hotbar slot. Keep one next to the mine.
@@ -78,7 +81,7 @@ Written with the help of AI, checked and played by me. [How these mods are made]
 | Display name | Day Outfit Chest 0.1.2 |
 | Game version | 1.7.10 |
 | Mod loader | Forge |
-| Related projects | (none) |
+| Related projects, all as required dependency | Gretech 5 Unofficial GTNH (1702647) · GTNHLib (688894) · Iron Chest Unofficial (1095442) |
 
 Changelog for 0.1.2:
 

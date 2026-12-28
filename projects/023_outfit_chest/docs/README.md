@@ -46,4 +46,4 @@ This mod contains the following items:
 - **Outfit Chest**
 
 ---
-Version 0.1.2 · GTNH 2.9.3 · tested in singleplayer · [Changelog](CHANGELOG.md)
+Version 0.1.2 · GTNH 2.9.3 · tested in singleplayer · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/day-outfit-chest) · [Changelog](CHANGELOG.md)

@@ -40,4 +40,4 @@ Whole ingots is selected at first. After that your last choice stays, even after
 This mod adds no items.
 
 ---
-Version 0.1.7 · GTNH 2.9.3 · tested in singleplayer · [Changelog](CHANGELOG.md)
+Version 0.1.7 · GTNH 2.9.3 · tested in singleplayer · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/day-tool-station) · [Changelog](CHANGELOG.md)
