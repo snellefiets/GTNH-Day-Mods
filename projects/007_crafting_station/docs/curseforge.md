@@ -15,7 +15,7 @@ Made from the guide by a script, so both always say the same. Change the guide, 
 | Source | https://github.com/snellefiets/GTNH-Day-Mods |
 | Issues | https://github.com/snellefiets/GTNH-Day-Mods/issues |
 | Logo | images/logo.png |
-| Pictures, in this order | station-with-five-storages.jpg, five-rounds-of-creosote-balls.png |
+| Pictures, in this order | station-with-five-storages.jpg, recipe-with-plus.png, five-rounds-of-creosote-balls.png |
 
 ## Description
 
@@ -25,8 +25,8 @@ Paste into the description field in Markdown mode.
 **Made for the modpack [GregTech: New Horizons](https://www.curseforge.com/minecraft/modpacks/gt-new-horizons) (GTNH), tested with version 2.9.3. It does not work in plain Minecraft.**
 
 A Crafting Station only reaches into a single chest, so before crafting you collect the ingredients from all the others. With
-this mod it uses every chest that touches it. Shift-click the plus in NEI, and the ingredients come from all
-of them at once.
+this mod it uses every chest that touches it. Shift-click the plus of a recipe in NEI, and the ingredients come from your
+inventory and all those chests.
 
 ![Crafting Station with drawers and a barrel beside it and three chests above, two of them diagonally](https://raw.githubusercontent.com/snellefiets/GTNH-Day-Mods/main/projects/007_crafting_station/docs/images/station-with-five-storages.jpg)
 
@@ -35,24 +35,29 @@ of them at once.
 1. **Put your storage around the station:** beside, above, below or diagonally. Chests of all kinds count, even
    Forestry's Apiarist's Chest, and so do drawers and barrels.
 2. **Open the station.** With two or more chests there are tabs below the window: All shows everything in one sorted list,
-   the others show one chest each, with all its slots. Point at a tab to see where that chest stands and how full it is.
-3. **Shift-click the plus** of a recipe in NEI. It sets up as many rounds as your ingredients allow.
-4. **Right-click a tab** to make it the main chest. It gets a star and takes back what is in no other chest or no
-   longer fits there.
+   the others one chest each. Point at a tab to see where that chest stands and how full it is.
+3. **Pick a recipe in NEI and shift-click its plus.** The grid fills up from your inventory and all chests.
+4. **Right-click a tab** to make it the main chest. It gets a star and takes whatever has no place in the others.
+
+![Recipe of Creosote Balls in NEI, plus at the bottom right](https://raw.githubusercontent.com/snellefiets/GTNH-Day-Mods/main/projects/007_crafting_station/docs/images/recipe-with-plus.png)
 
 ![Window with the tab All open: five rounds of Creosote Balls in the grid, the gold chest is the main chest](https://raw.githubusercontent.com/snellefiets/GTNH-Day-Mods/main/projects/007_crafting_station/docs/images/five-rounds-of-creosote-balls.png)
 
+Here 4 buckets and 8 Wood Pulp came from the inventory, the rest from two chests.
+
 ## Feature list
 
-- **All chests around the station work together.** A recipe takes its ingredients from every one of them.
-- **A tab for each chest.** Click it to see only that chest, or All for everything.
-- **A main chest of your choice** takes back what fits nowhere else.
-- **Full buckets stack up to 16,** and so do other filled containers that normally never stack, but only in the crafting
-  grid. One shift-click sets up several rounds of Creosote Balls.
+- **Recipes from NEI fetch their own ingredients.** One shift-click takes them from your inventory and every chest, for
+  as many rounds as possible.
+- **All chests work together** in one window.
+- **A tab for each chest.**
+- **A main chest of your choice** for everything else.
+- **Full buckets stack up to 16,** and so do other filled containers that normally don't, but only in the crafting
+  grid.
 
 ## Good to know
 
-- **Available from your first Crafting Station on.**
+- **Works with your very first Crafting Station.**
 - **Only chests touching the station count.** A double chest counts if one half touches the station.
 - **Machines, furnaces and hoppers** do not count.
 - **Shift-clicking an item in your inventory** puts it into the chest of the open tab. With All open, it joins the same item
