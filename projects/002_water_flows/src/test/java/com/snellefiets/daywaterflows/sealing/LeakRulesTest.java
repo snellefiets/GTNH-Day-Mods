@@ -24,7 +24,7 @@ class LeakRulesTest {
     private static final int SETTLED = LeakSealer.SETTLED / 5;
 
     private final FlowRules flowRules = new FlowRules(2, 4, 8);
-    private final LeakRules leakRules = new LeakRules();
+    private final LeakRules leakRules = new LeakRules(8);
     private final RoomSearch roomSearch = new RoomSearch(200);
     private boolean tooWide;
 

@@ -36,5 +36,10 @@ public final class SwitchConfig {
     @Config.DefaultBoolean(true)
     public static volatile boolean mopBucket;
 
+    @Config.Comment({ "Water seeps slowly through pipes, fences, ladders and other blocks with gaps.",
+        "With false they are watertight." })
+    @Config.DefaultBoolean(true)
+    public static volatile boolean leakyBlocks;
+
     private SwitchConfig() {}
 }

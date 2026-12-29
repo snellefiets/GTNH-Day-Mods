@@ -10,7 +10,8 @@ public enum ExtraFeature {
 
     PUMP("pump_helper", () -> SwitchConfig.pumpHelper, on -> SwitchConfig.pumpHelper = on),
     PIPE_ENDS("pipe_ends", () -> SwitchConfig.pipes, on -> SwitchConfig.pipes = on),
-    MOP_BUCKET("mop_bucket", () -> SwitchConfig.mopBucket, on -> SwitchConfig.mopBucket = on);
+    MOP_BUCKET("mop_bucket", () -> SwitchConfig.mopBucket, on -> SwitchConfig.mopBucket = on),
+    LEAKY_BLOCKS("leaky_blocks", () -> SwitchConfig.leakyBlocks, on -> SwitchConfig.leakyBlocks = on);
 
     /** This is the name of its row in the menu. */
     public final String name;

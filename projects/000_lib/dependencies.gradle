@@ -36,6 +36,9 @@ dependencies {
     compileOnly("com.github.GTNewHorizons:AdventureBackpack2:1.4.30-GTNH:dev") { transitive = false }
     compileOnly("com.github.GTNewHorizons:CosmeticArmorReworked:1.0.7-GTNH:dev") { transitive = false }
 
+    // Its door has its own rules, only if the mod is there
+    compileOnly("thaumcraft:Thaumcraft:1.7.10-4.2.3.5:dev") { transitive = false }
+
     // For @Nullable
     compileOnly("org.jetbrains:annotations:25.0.0")
 

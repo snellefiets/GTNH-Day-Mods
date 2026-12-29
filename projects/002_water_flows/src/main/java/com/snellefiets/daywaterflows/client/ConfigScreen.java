@@ -11,6 +11,7 @@ import com.snellefiets.daywaterflows.DayWaterFlows;
 import com.snellefiets.daywaterflows.config.ControlTickerConfig;
 import com.snellefiets.daywaterflows.config.DisplacementConfig;
 import com.snellefiets.daywaterflows.config.FlowConfig;
+import com.snellefiets.daywaterflows.config.GapsConfig;
 import com.snellefiets.daywaterflows.config.LiquidsConfig;
 import com.snellefiets.daywaterflows.config.PerformanceConfig;
 import com.snellefiets.daywaterflows.config.PipeConfig;
@@ -49,8 +50,8 @@ public final class ConfigScreen extends GuiConfig {
         { FlowConfig.class, "dipSearch" } };
 
     /** These groups look like they do in the file. */
-    private static final Class<?>[] OTHERS = { SealingConfig.class, DisplacementConfig.class, PumpConfig.class,
-        PipeConfig.class };
+    private static final Class<?>[] OTHERS = { SealingConfig.class, GapsConfig.class, DisplacementConfig.class,
+        PumpConfig.class, PipeConfig.class };
 
     /** Forge calls this every time it is opened. So the rows always show the state of right now. */
     public ConfigScreen(GuiScreen parent) {

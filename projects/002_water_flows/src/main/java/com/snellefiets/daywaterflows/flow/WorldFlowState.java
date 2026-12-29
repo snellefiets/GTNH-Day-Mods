@@ -10,6 +10,7 @@ import net.minecraft.world.storage.MapStorage;
 import net.minecraftforge.common.util.Constants;
 
 import com.snellefiets.daywaterflows.DayWaterFlows;
+import com.snellefiets.daywaterflows.config.SwitchConfig;
 
 /** What the mod remembers about a whole world, in data/daywaterflows.dat. */
 public final class WorldFlowState extends WorldSavedData {
@@ -20,6 +21,7 @@ public final class WorldFlowState extends WorldSavedData {
     private static final String PAUSED = "Paused";
     private static final String OFF = "Off";
     private static final String RESEAL = "Reseal";
+    private static final String KNOWS_SEEPING = "KnowsSeeping";
 
     /** How often everything was to be resealed already. A chunk with a smaller number still has that ahead of it. */
     private int sealNumber;
@@ -27,6 +29,10 @@ public final class WorldFlowState extends WorldSavedData {
     private int waitsUntil;
     /** {@code null} as long as nobody has chosen here yet. */
     private volatile WorldFlowSettings settings;
+    /**
+     * Has somebody decided here since water seeps through blocks with gaps? Worlds from before that have to be asked.
+     */
+    private volatile boolean knowsSeeping;
 
     /** Minecraft calls this when loading. */
     public WorldFlowState(String name) {
@@ -69,7 +75,32 @@ public final class WorldFlowState extends WorldSavedData {
 
     /** Applies from the next tick. */
     public synchronized void choose(WorldFlowSettings chosen) {
+        // Where nobody has chosen yet, nothing was watertight before
+        knowsSeeping |= settings == null;
         settings = chosen;
+        markDirty();
+    }
+
+    /** Someone has read in the screen that water seeps now, and has chosen. */
+    public synchronized void answer(WorldFlowSettings chosen) {
+        choose(chosen);
+        allowSeeping();
+    }
+
+    // Seeping ---------------------------------------------------------------------------------
+
+    /** Is this a world from before water could seep, in which nobody has been told about it? */
+    public boolean isNewToSeeping() {
+        return SwitchConfig.leakyBlocks && settings != null && !knowsSeeping;
+    }
+
+    /** Until someone has answered, blocks with gaps stay watertight. Where nobody can be asked, nobody has to wait. */
+    boolean maySeep() {
+        return knowsSeeping || !canAsk();
+    }
+
+    synchronized void allowSeeping() {
+        knowsSeeping = true;
         markDirty();
     }
 
@@ -103,6 +134,7 @@ public final class WorldFlowState extends WorldSavedData {
     public void readFromNBT(NBTTagCompound nbt) {
         sealNumber = nbt.getInteger(SEAL_NUMBER);
         waitsUntil = nbt.getInteger(WAITS_UNTIL);
+        knowsSeeping = nbt.getBoolean(KNOWS_SEEPING);
         if (nbt.getBoolean(CHOSEN)) {
             NBTTagList names = nbt.getTagList(OFF, Constants.NBT.TAG_STRING);
             String[] off = new String[names.tagCount()];
@@ -117,6 +149,7 @@ public final class WorldFlowState extends WorldSavedData {
     public synchronized void writeToNBT(NBTTagCompound nbt) {
         nbt.setInteger(SEAL_NUMBER, sealNumber);
         nbt.setInteger(WAITS_UNTIL, waitsUntil);
+        nbt.setBoolean(KNOWS_SEEPING, knowsSeeping);
         if (settings != null) {
             NBTTagList off = new NBTTagList();
             for (String name : settings.off()) {

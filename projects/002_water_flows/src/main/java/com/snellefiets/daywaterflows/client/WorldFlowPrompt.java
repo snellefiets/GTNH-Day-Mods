@@ -24,7 +24,10 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.relauncher.ReflectionHelper;
 
-/** Asks once in every world what should flow, and also puts a button into the world selection for it. */
+/**
+ * Asks once in every world what should flow, and also puts a button into the world selection for it. Worlds from before
+ * water could seep are asked once more.
+ */
 public final class WorldFlowPrompt {
 
     /** The screen itself only counts up to 7. */
@@ -53,20 +56,26 @@ public final class WorldFlowPrompt {
             return;
         }
         WorldFlowState world = FlowSwitches.worldState();
-        if (world != null && world != asked && world.waitsForChoice()) {
+        if (world != null && world != asked && (world.waitsForChoice() || world.isNewToSeeping())) {
             asked = world;
             minecraft.displayGuiScreen(
-                WorldFlowScreen.question(
+                ask(
+                    world,
                     minecraft.getIntegratedServer()
-                        .getWorldName(),
-                    world::choose,
-                    WorldFlowPrompt::explainLater));
+                        .getWorldName()));
         }
     }
 
-    private static void explainLater() {
+    private static WorldFlowScreen ask(WorldFlowState world, String name) {
+        if (world.isNewToSeeping()) {
+            return WorldFlowScreen.news(name, world.settings(), world::answer, () -> explainLater("still_tight"));
+        }
+        return WorldFlowScreen.question(name, world::answer, () -> explainLater("stands_still"));
+    }
+
+    private static void explainLater(String text) {
         Minecraft.getMinecraft().thePlayer
-            .addChatMessage(new ChatComponentTranslation(DayWaterFlows.MOD_ID + ".world.stands_still"));
+            .addChatMessage(new ChatComponentTranslation(DayWaterFlows.MOD_ID + ".world." + text));
     }
 
     // In the world selection ------------------------------------------------------------------
@@ -124,20 +133,16 @@ public final class WorldFlowPrompt {
         Minecraft minecraft = Minecraft.getMinecraft();
         try {
             WorldFlowState state = WorldFlowFile.read(folder);
-            WorldFlowSettings current = state.settings();
             minecraft.displayGuiScreen(
-                WorldFlowScreen.beforehand(
-                    worldList,
-                    world.getDisplayName(),
-                    current == null ? WorldFlowSettings.preset() : current,
-                    chosen -> save(folder, state, chosen)));
+                WorldFlowScreen
+                    .beforehand(worldList, world.getDisplayName(), state, chosen -> save(folder, state, chosen)));
         } catch (IOException e) {
             showError(folder, e);
         }
     }
 
     private static void save(File folder, WorldFlowState state, WorldFlowSettings chosen) {
-        state.choose(chosen);
+        state.answer(chosen);
         try {
             WorldFlowFile.write(folder, state);
         } catch (IOException e) {

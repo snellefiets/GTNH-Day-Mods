@@ -8,6 +8,7 @@ import net.minecraft.world.WorldServer;
 import net.minecraft.world.chunk.Chunk;
 
 import com.snellefiets.daywaterflows.config.FlowConfig;
+import com.snellefiets.daywaterflows.config.GapsConfig;
 import com.snellefiets.daywaterflows.config.PerformanceConfig;
 import com.snellefiets.daywaterflows.config.SealingConfig;
 
@@ -32,6 +33,11 @@ public final class LiquidFlow {
     /** What of it is running at the moment. */
     public final FlowSwitches switches = new FlowSwitches();
     public final FlowRules rules = new FlowRules(FlowConfig.minDifference, FlowConfig.edgeSearch, FlowConfig.dipSearch);
+    public final SeepRules seepage = new SeepRules(
+        rules,
+        FlowConfig.minDifference,
+        GapsConfig.distance,
+        () -> GapsConfig.ticksPerStep);
     /** This is how long the mod may take, and how long it took. */
     public final TickClock clock = new TickClock(System::nanoTime, () -> PerformanceConfig.timeMicroseconds);
     public final LoadedChunks loaded = new LoadedChunks();
@@ -172,6 +178,12 @@ public final class LiquidFlow {
 
     public FlowWorld view(FlowingLiquid liquid) {
         return views[liquid.index];
+    }
+
+    /** Would this liquid flow or seep away here if it had its turn now? Moves nothing. */
+    public boolean canMove(FlowingLiquid liquid, int x, int y, int z) {
+        FlowWorld view = view(liquid);
+        return rules.canFlow(view, x, y, z) || seepage.canSeep(view, x, y, z);
     }
 
     /** {@code null} if there is none here or the chunk is not loaded. */

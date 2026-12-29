@@ -42,7 +42,7 @@ This mod contains the following items:
 
 ---
 
-Version 0.15.0 · GTNH 2.9.3 · tested in singleplayer · [Changelog](https://github.com/snellefiets/GTNH-Day-Mods/blob/main/projects/000_lib/docs/CHANGELOG.md)
+Version 0.16.0 · GTNH 2.9.3 · tested in singleplayer · [Changelog](https://github.com/snellefiets/GTNH-Day-Mods/blob/main/projects/000_lib/docs/CHANGELOG.md)
 
 Written with the help of AI, checked and played by me. [How these mods are made](https://github.com/snellefiets/GTNH-Day-Mods#how-these-mods-are-made) · [Guide and source](https://github.com/snellefiets/GTNH-Day-Mods/blob/main/projects/000_lib/docs/README.md) · [Report a problem](https://github.com/snellefiets/GTNH-Day-Mods/issues)
 ````
@@ -51,13 +51,13 @@ Written with the help of AI, checked and played by me. [How these mods are made]
 
 | Field | Value |
 |---|---|
-| Display name | Day Lib 0.15.0 |
+| Display name | Day Lib 0.16.0 |
 | Game version | 1.7.10 |
 | Mod loader | Forge |
 | Related projects, all as required dependency | Gretech 5 Unofficial GTNH (1702647) · GTNHLib (688894) · ModularUI (624243) |
 
-Changelog for 0.15.0:
+Changelog for 0.16.0:
 
 ````markdown
-- New items: Inspection Glass and Creosote Coal. They only have a recipe if you also use a mod that needs them.
+- No changes for players. Day Water Flows needs this version from 0.11.0 on.
 ````

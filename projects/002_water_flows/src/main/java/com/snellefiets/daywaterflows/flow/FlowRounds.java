@@ -33,6 +33,7 @@ public final class FlowRounds {
         int z = data.worldZ(spot);
         view.calm(x, y, z);
         flow.rules.calculate(view, x, y, z);
+        flow.seepage.seep(view, x, y, z);
     }
 
     void add(ChunkData data) {
@@ -53,6 +54,7 @@ public final class FlowRounds {
 
     /** Once per tick, before anything is calculated. */
     public void tick() {
+        flow.seepage.tick();
         for (FlowRound round : rounds) {
             round.tick();
         }

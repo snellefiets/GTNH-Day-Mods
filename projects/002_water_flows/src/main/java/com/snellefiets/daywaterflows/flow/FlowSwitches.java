@@ -16,6 +16,7 @@ public final class FlowSwitches {
 
     /** One bit per liquid, at the place of its number. */
     private int running;
+    private boolean isSeeping;
 
     FlowSwitches() {
         refresh();
@@ -36,11 +37,18 @@ public final class FlowSwitches {
                 running |= current.flows(liquid) ? 1 << liquid.index : 0;
             }
         }
+        WorldFlowState state = worldState();
+        isSeeping = SwitchConfig.leakyBlocks && state != null && state.maySeep();
         return running != before;
     }
 
     public boolean isRunning(FlowingLiquid liquid) {
         return (running & 1 << liquid.index) != 0;
+    }
+
+    /** Does water get through blocks with gaps right now? */
+    public boolean isSeeping() {
+        return isSeeping;
     }
 
     /** Also if nothing is on the list at all. */
@@ -112,6 +120,11 @@ public final class FlowSwitches {
     /** Applies to all worlds and is in the config file at once. */
     public static synchronized void set(ExtraFeature feature, boolean on) {
         feature.set(on);
+        WorldFlowState state = worldState();
+        if (feature == ExtraFeature.LEAKY_BLOCKS && on && state != null) {
+            // Whoever switches it on does not have to be asked anymore
+            state.allowSeeping();
+        }
         ConfigurationManager.save(SwitchConfig.class);
     }
 }

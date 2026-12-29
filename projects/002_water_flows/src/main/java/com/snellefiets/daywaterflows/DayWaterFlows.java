@@ -22,7 +22,7 @@ import cpw.mods.fml.common.event.FMLServerStartingEvent;
     version = Tags.VERSION,
     acceptedMinecraftVersions = "[1.7.10]",
     guiFactory = "com.snellefiets.daywaterflows.client.ConfigScreenFactory",
-    dependencies = "required-after:daylib@[0.10.0,);" + "required-after:gtnhlib;"
+    dependencies = "required-after:daylib@[0.16.0,);" + "required-after:gtnhlib;"
         + "required-after:gregtech;"
         + "after:Waila;")
 public class DayWaterFlows {

@@ -5,12 +5,15 @@ import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
 
 import com.snellefiets.daywaterflows.compat.BubbleColumns;
+import com.snellefiets.daywaterflows.config.GapsConfig;
 import com.snellefiets.daywaterflows.config.SealingConfig;
 import com.snellefiets.daywaterflows.flow.ChunkData;
+import com.snellefiets.daywaterflows.flow.ExtraFeature;
 import com.snellefiets.daywaterflows.flow.FlowWorld;
 import com.snellefiets.daywaterflows.flow.FlowingLiquid;
 import com.snellefiets.daywaterflows.flow.FlowingLiquids;
 import com.snellefiets.daywaterflows.flow.LiquidFlow;
+import com.snellefiets.daywaterflows.gaps.LeakyBlocks;
 
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 
@@ -27,7 +30,7 @@ final class ChunkSealer implements ISealingWorld {
     private final SealingQueue queue;
     /** For everything that has already had its turn once. */
     private final LeakSealer leaks;
-    private final SealingRules rules = new SealingRules();
+    private final SealingRules rules = new SealingRules(GapsConfig.distance);
     /** The chunk that has its turn right now, and its 8 neighbors. */
     private final ChunkData[] surroundings = new ChunkData[9];
     /** {@code null} if none has its turn right now. */
@@ -184,6 +187,16 @@ final class ChunkSealer implements ISealingWorld {
         Chunk chunk = dataAt(x, z).chunk;
         return y >= 0 && y < WORLD_HEIGHT
             && FlowWorld.isFree(chunk.getBlock(x & 15, y, z & 15), chunk.getBlockMetadata(x & 15, y, z & 15));
+    }
+
+    /** Also while the player has not been asked yet whether water should seep in this world. */
+    @Override
+    public boolean isOpen(int x, int y, int z, int side) {
+        if (y < 0 || y >= WORLD_HEIGHT || !ExtraFeature.LEAKY_BLOCKS.isSwitchedOn() || isFree(x, y, z)) {
+            return false;
+        }
+        Chunk chunk = dataAt(x, z).chunk;
+        return LeakyBlocks.isOpen(flow.world, x, y, z, chunk.getBlock(x & 15, y, z & 15), side);
     }
 
     @Override

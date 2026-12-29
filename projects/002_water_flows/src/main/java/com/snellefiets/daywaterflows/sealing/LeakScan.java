@@ -2,6 +2,7 @@ package com.snellefiets.daywaterflows.sealing;
 
 import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
 
+import com.snellefiets.daywaterflows.config.GapsConfig;
 import com.snellefiets.daywaterflows.flow.ChunkData;
 import com.snellefiets.daywaterflows.flow.FlowWorld;
 import com.snellefiets.daywaterflows.flow.FlowingLiquid;
@@ -28,7 +29,7 @@ final class LeakScan {
     private final LiquidFlow flow;
     private final SealingOrders orders;
     private final Runnable onClosed;
-    private final LeakRules rules = new LeakRules();
+    private final LeakRules rules = new LeakRules(GapsConfig.distance);
 
     /** {@code null} if none has its turn right now. */
     private ChunkData data;
@@ -130,7 +131,7 @@ final class LeakScan {
         FlowingLiquid liquid = here();
         return liquid != null && liquid.needsSeal
             && flow.switches.isRunning(liquid)
-            && flow.rules.canFlow(flow.view(liquid), data.worldX(spot), ChunkData.y(spot), data.worldZ(spot));
+            && flow.canMove(liquid, data.worldX(spot), ChunkData.y(spot), data.worldZ(spot));
     }
 
     private FlowingLiquid here() {

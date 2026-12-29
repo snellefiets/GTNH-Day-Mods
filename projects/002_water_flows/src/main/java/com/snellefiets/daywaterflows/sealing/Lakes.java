@@ -62,6 +62,20 @@ final class Lakes {
         return level >= NEARLY_FULL || level >= FUNNEL && blocks.level(Ways.down(pos)) >= NEARLY_FULL;
     }
 
+    /** Full, and it cannot get away to any side. A jet falling through a hole can. */
+    boolean isEnclosed(long pos) {
+        if (!isFull(pos)) {
+            return false;
+        }
+        for (int side = 0; side < Sides.COUNT; side++) {
+            long beside = Ways.go(pos, side);
+            if (!blocks.isWall(beside) && !isFull(beside)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     private static boolean carries(int level) {
         return level == IRuleWorld.WALL || level >= NEARLY_FULL;
     }

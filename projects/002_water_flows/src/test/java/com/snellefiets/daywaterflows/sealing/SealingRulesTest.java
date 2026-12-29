@@ -14,6 +14,7 @@ import java.util.Random;
 import org.junit.jupiter.api.Test;
 
 import com.snellefiets.daywaterflows.flow.FlowRules;
+import com.snellefiets.daywaterflows.flow.SeepRules;
 import com.snellefiets.daywaterflows.flow.TestWorld;
 
 /**
@@ -27,9 +28,11 @@ class SealingRulesTest {
     private static final int WIDTH = CHUNKS * CHUNK;
     private static final int HEIGHT = 4 * SealingRules.HEIGHT;
     private static final int ENOUGH = 100_000;
+    private static final int DISTANCE = 8;
+    private static final int TICKS_PER_STEP = 5;
 
     private final FlowRules flowRules = new FlowRules(2, 4, 8);
-    private final SealingRules sealingRules = new SealingRules();
+    private final SealingRules sealingRules = new SealingRules(DISTANCE);
 
     /** An ocean above a cavity, plus a shaft exactly on a chunk border. */
     @Test
@@ -128,6 +131,56 @@ class SealingRulesTest {
         }
     }
 
+    /** The fences of a ruin beside a lake, arbitrary caves, arbitrary order: Nothing seeps away. */
+    @Test
+    void nothingSeepsAwayThroughGaps() {
+        Random random = new Random(8);
+        for (int attempt = 0; attempt < 15; attempt++) {
+            NumberWorld world = new NumberWorld(attempt);
+            world.randomize(random);
+            // A single source behind a gap runs out, and then there would be room. So here are none
+            List<int[]> waters = new ArrayList<>();
+            for (int x = 0; x < WIDTH; x++) {
+                for (int z = 0; z < WIDTH; z++) {
+                    for (int y = 0; y < HEIGHT; y++) {
+                        if (world.actual(x, y, z) == FULL) {
+                            if (!world.touchesAnother(x, y, z)) {
+                                world.set(x, y, z, WALL);
+                            } else if (world.isInside(x, z)) {
+                                waters.add(new int[] { x, y, z });
+                            }
+                        } else if (world.actual(x, y, z) == WALL && random.nextInt(4) == 0) {
+                            world.world.setLeaky(x, y, z);
+                        }
+                    }
+                }
+            }
+            world.seep();
+            world.releaseAll(random, 60);
+            for (int[] pos : waters) {
+                assertEquals(FULL, world.actual(pos[0], pos[1], pos[2]), "seeped away in world " + attempt);
+            }
+        }
+    }
+
+    /** The border of the lake is also the border between two chunks. No matter which one comes first. */
+    @Test
+    void aFenceAtTheBorderOfTwoChunks() {
+        for (int first = 16; first <= 32; first += 16) {
+            NumberWorld world = new NumberWorld(9);
+            world.fill(0, HEIGHT, WALL);
+            world.box(20, 10, 20, 31, 12, 28, FULL);
+            world.box(32, 8, 20, 40, 12, 28, 0);
+            world.world.setLeaky(31, 11, 24);
+            world.seep();
+            world.release(first, 16);
+            world.release(48 - first, 16);
+            assertEquals(1, world.placed, "first " + first);
+            assertEquals(WALL, world.actual(32, 11, 24), "first " + first);
+            assertTrue(world.world.hasGap(31, 11, 24, 0), "the fence is still there");
+        }
+    }
+
     /** If someone has already dug next door, it may run out there. A border only comes on first contact. */
     @Test
     void aReadyNeighborStaysUntouched() {
@@ -220,6 +273,11 @@ class SealingRulesTest {
         }
 
         @Override
+        public boolean isOpen(int x, int y, int z, int side) {
+            return false;
+        }
+
+        @Override
         public boolean isReady(int liquid, int x, int z) {
             return liquid == readyLiquid;
         }
@@ -260,6 +318,15 @@ class SealingRulesTest {
             world.lock(0, WIDTH, 0, WIDTH, true);
         }
 
+        /** From now on it also seeps through blocks with gaps. */
+        void seep() {
+            world.seepWith(new SeepRules(flowRules, 2, DISTANCE, () -> TICKS_PER_STEP));
+        }
+
+        boolean isInside(int x, int z) {
+            return x >= CHUNK && x < WIDTH - CHUNK && z >= CHUNK && z < WIDTH - CHUNK;
+        }
+
         void releaseAll(Random random, int roundsBetween) {
             List<int[]> order = new ArrayList<>();
             for (int x = 1; x < CHUNKS - 1; x++) {
@@ -289,14 +356,14 @@ class SealingRulesTest {
                     for (int y = 0; y < HEIGHT; y++) {
                         if (flowRules.canFlow(world, x, y, z)) {
                             world.wake(x, y, z);
-                            assertTrue(!inside || isOpen(x, y, z), "The rules forgot an open source");
+                            assertTrue(!inside || isKnownOpen(x, y, z), "The rules forgot an open source");
                         }
                     }
                 }
             }
         }
 
-        private boolean isOpen(int x, int y, int z) {
+        private boolean isKnownOpen(int x, int y, int z) {
             return openSpots.stream()
                 .anyMatch(pos -> pos[0] == x && pos[1] == y && pos[2] == z);
         }
@@ -408,6 +475,12 @@ class SealingRulesTest {
         @Override
         public boolean isFree(int x, int y, int z) {
             return actual(x, y, z) == 0;
+        }
+
+        /** Also where nothing may flow yet. */
+        @Override
+        public boolean isOpen(int x, int y, int z, int side) {
+            return world.hasGap(x, y, z, side);
         }
 
         @Override

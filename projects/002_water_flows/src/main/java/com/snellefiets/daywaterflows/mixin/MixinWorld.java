@@ -6,6 +6,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
 
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -44,6 +45,20 @@ abstract class MixinWorld {
     @Inject(method = "markAndNotifyBlock", at = @At("HEAD"), remap = false)
     private void daywaterflows$wakeAnyway(int x, int y, int z, Chunk chunk, Block oldBlock, Block newBlock, int flags,
         CallbackInfo ci) {
+        daywaterflows$changed(x, y, z, flags);
+    }
+
+    /** Trapdoors and gates open without telling anyone, and Forge does not report it either. */
+    @Inject(method = "setBlockMetadataWithNotify", at = @At("RETURN"))
+    private void daywaterflows$wakeAtGate(int x, int y, int z, int metadata, int flags,
+        CallbackInfoReturnable<Boolean> cir) {
+        if (cir.getReturnValueZ()) {
+            daywaterflows$changed(x, y, z, flags);
+        }
+    }
+
+    @Unique
+    private void daywaterflows$changed(int x, int y, int z, int flags) {
         // Only with the 1 Minecraft tells the neighbors itself
         LiquidFlow flow = (flags & 1) == 0 ? LiquidFlow.of((World) (Object) this) : null;
         if (flow != null) {

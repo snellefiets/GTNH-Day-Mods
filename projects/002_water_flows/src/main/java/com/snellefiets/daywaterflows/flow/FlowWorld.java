@@ -7,6 +7,8 @@ import net.minecraft.init.Blocks;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.chunk.Chunk;
 
+import com.snellefiets.daywaterflows.gaps.LeakyBlocks;
+
 /** The real world from the view of one liquid. Amounts change only here. */
 public final class FlowWorld implements IRuleWorld {
 
@@ -68,6 +70,21 @@ public final class FlowWorld implements IRuleWorld {
             && block != Blocks.reeds
             && !(block instanceof BlockRailBase)
             && !block.hasTileEntity(metadata);
+    }
+
+    /** Where nothing may flow yet, everything is tight. */
+    @Override
+    public boolean isOpen(int x, int y, int z, int side) {
+        if (!flow.switches.isSeeping() || !ChunkData.hasHeight(y)) {
+            return false;
+        }
+        ChunkData data = flow.chunk(x >> 4, z >> 4);
+        if (data == null || !data.isReady(liquid)) {
+            return false;
+        }
+        Block block = data.chunk.getBlock(x & 15, y, z & 15);
+        return !isFree(block, data.chunk.getBlockMetadata(x & 15, y, z & 15))
+            && LeakyBlocks.isOpen(world, x, y, z, block, side);
     }
 
     /** Flowing and falling blocks are only placed here by someone else. They become still liquid, the same amount. */

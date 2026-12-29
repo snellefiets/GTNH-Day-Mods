@@ -13,6 +13,7 @@ import com.snellefiets.daywaterflows.compat.TunnelBores;
 import com.snellefiets.daywaterflows.config.ControlTickerConfig;
 import com.snellefiets.daywaterflows.config.DisplacementConfig;
 import com.snellefiets.daywaterflows.config.FlowConfig;
+import com.snellefiets.daywaterflows.config.GapsConfig;
 import com.snellefiets.daywaterflows.config.LiquidsConfig;
 import com.snellefiets.daywaterflows.config.PerformanceConfig;
 import com.snellefiets.daywaterflows.config.PipeConfig;
@@ -20,6 +21,7 @@ import com.snellefiets.daywaterflows.config.PumpConfig;
 import com.snellefiets.daywaterflows.config.SealingConfig;
 import com.snellefiets.daywaterflows.config.SwitchConfig;
 import com.snellefiets.daywaterflows.flow.FlowingLiquids;
+import com.snellefiets.daywaterflows.gaps.LeakyBlocks;
 import com.snellefiets.daywaterflows.overworld.LibConnector;
 import com.snellefiets.daywaterflows.overworld.OverworldEvents;
 import com.snellefiets.daywaterflows.pump.PumpEvents;
@@ -49,6 +51,7 @@ public class CommonProxy {
         ConfigurationManager.registerConfig(DisplacementConfig.class);
         ConfigurationManager.registerConfig(PumpConfig.class);
         ConfigurationManager.registerConfig(PipeConfig.class);
+        ConfigurationManager.registerConfig(GapsConfig.class);
         DayWaterFlowsBlocks.register();
         DayWaterFlowsItems.register();
     }
@@ -82,6 +85,7 @@ public class CommonProxy {
     /** Only now all blocks are final. The Lib had its turn already, it is loaded before this mod. */
     public void loadComplete(FMLLoadCompleteEvent event) {
         FlowingLiquids.setUp();
+        LeakyBlocks.setUp();
         WorldLiquid.register(DayWaterFlows.MOD_ID, new LibConnector());
         BucketDispenser.register();
         PumpFeeder.checkNames();

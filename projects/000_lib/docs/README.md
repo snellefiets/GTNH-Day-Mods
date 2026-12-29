@@ -19,4 +19,4 @@ This mod contains the following items:
 - **Creosote Coal**
 
 ---
-Version 0.15.0 · GTNH 2.9.3 · tested in singleplayer · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/day-lib) · [Changelog](CHANGELOG.md)
+Version 0.16.0 · GTNH 2.9.3 · tested in singleplayer · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/day-lib) · [Changelog](CHANGELOG.md)

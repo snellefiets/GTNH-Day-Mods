@@ -1,10 +1,12 @@
 package com.snellefiets.daywaterflows.sealing;
 
+import com.snellefiets.daywaterflows.flow.ISides;
+
 /**
  * What the sealing rules need from the world. Unlike with flowing, everything here is the way it really is, also where
  * nothing may flow yet. In the game {@link ChunkSealer} is behind it, in the unit test a grid of numbers.
  */
-public interface ISealingWorld {
+public interface ISealingWorld extends ISides {
 
     int NONE = 0;
 

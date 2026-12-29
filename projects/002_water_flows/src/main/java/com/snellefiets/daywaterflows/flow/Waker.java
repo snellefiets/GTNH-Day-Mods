@@ -73,15 +73,15 @@ public final class Waker {
     }
 
     /**
-     * Liquid that could flow here or would find a dip wakes up. Everything else stays as it is, also what is standing
-     * still right now.
+     * Liquid that could flow or seep here or would find a dip wakes up. Everything else stays as it is, also what is
+     * standing still right now.
      */
     public void wakeForgotten(int x, int y, int z) {
         FlowingLiquid liquid = flow.liquidAt(x, y, z);
         if (liquid == null || !flow.switches.isRunning(liquid)) {
             return;
         }
-        if (flow.rules.isStuck(flow.view(liquid), x, y, z)) {
+        if (flow.canMove(liquid, x, y, z) || flow.rules.findsDip(flow.view(liquid), x, y, z)) {
             wake(x, y, z);
         }
     }
@@ -94,7 +94,7 @@ public final class Waker {
         int x = data.worldX(spot);
         int y = ChunkData.y(spot);
         int z = data.worldZ(spot);
-        if (flow.rules.canFlow(flow.view(liquid), x, y, z)) {
+        if (flow.canMove(liquid, x, y, z)) {
             wake(x, y, z);
         }
     }

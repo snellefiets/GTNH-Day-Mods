@@ -4,7 +4,7 @@ import com.snellefiets.daywaterflows.flow.Sides;
 
 /**
  * What happens on first contact with a piece of chunk. Old flowing disappears, and where a source that touches another
- * one would run out, a solid block goes. Single sources stay open.
+ * one would run out, a solid block goes, also behind blocks with gaps. Single sources stay open.
  * <p>
  * Every border between two chunks is sealed by the first of the two, but then in both directions. At that time nothing
  * has flowed on either side yet.
@@ -24,10 +24,16 @@ public final class SealingRules {
     private static final int ONE_Y = WIDTH * WIDTH;
 
     private final int[] grid = new int[WIDTH * WIDTH * (HEIGHT + 2)];
+    private final GapSealer gaps;
     private ISealingWorld world;
     private int fromX;
     private int fromY;
     private int fromZ;
+
+    /** @param distance so many blocks with gaps in a row let something through, less than a chunk is wide */
+    public SealingRules(int distance) {
+        gaps = new GapSealer(distance);
+    }
 
     /** Processes the piece with this corner. All 8 neighbor chunks have to be loaded and fully generated. */
     public void process(ISealingWorld world, int fromX, int fromY, int fromZ) {
@@ -38,17 +44,29 @@ public final class SealingRules {
         if (!read()) {
             return;
         }
-        for (int y = 0; y < HEIGHT; y++) {
-            for (int z = 0; z < SIZE; z++) {
-                for (int x = 0; x < SIZE; x++) {
-                    inside(x, y, z);
-                }
-            }
-        }
+        forAll(this::inside);
+        // Only now all old flowing is gone here
+        forAll(this::behindGaps);
         for (int y = 0; y < HEIGHT; y++) {
             for (int i = 0; i < SIZE; i++) {
                 for (int side = 0; side < Sides.COUNT; side++) {
                     atBorder(borderX(side, i), y, borderZ(side, i), side);
+                }
+            }
+        }
+    }
+
+    /** For something that happens at a block of the piece. */
+    private interface Step {
+
+        void at(int x, int y, int z);
+    }
+
+    private static void forAll(Step step) {
+        for (int y = 0; y < HEIGHT; y++) {
+            for (int z = 0; z < SIZE; z++) {
+                for (int x = 0; x < SIZE; x++) {
+                    step.at(x, y, z);
                 }
             }
         }
@@ -93,6 +111,22 @@ public final class SealingRules {
         check(here, x, y - 1, z);
         for (int side = 0; side < Sides.COUNT; side++) {
             check(here, x + Sides.DX[side], y, z + Sides.DZ[side]);
+        }
+    }
+
+    /** Everything open right beside the source is closed by now. */
+    private void behindGaps(int x, int y, int z) {
+        int spot = spot(x, y, z);
+        int source = grid[spot];
+        if (source <= 0 || world.isReady(source, fromX + x, fromZ + z)
+            || !world.needsSeal(source)
+            || !touchesAnother(spot, source)) {
+            return;
+        }
+        for (int way = 0; way <= Sides.DOWN; way++) {
+            if (grid[spot(x + Sides.DX[way], y + Sides.DY[way], z + Sides.DZ[way])] == ISealingWorld.NONE) {
+                gaps.close(world, fromX + x, fromY + y, fromZ + z, way);
+            }
         }
     }
 

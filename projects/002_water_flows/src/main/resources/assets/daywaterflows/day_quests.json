@@ -57,6 +57,7 @@
       "text": [
         "Is a lake or a river running out through a hole? Stand next to it and type /water seal. That closes the leaks up to 3 chunks around you.",
         "/water seal 8 reaches 8 chunks, that is the most. /water seal all takes care of the whole Overworld. What has already run out stays where it is.",
+        "Water also seeps slowly past pipes, fences and ladders in a wall. A solid block or a GregTech cover stops it.",
         "No cheats in this world? Then press Esc and go to Mod Options, Day Water Flows, Config. Set Seal leaks first to yes, that does the whole world.",
         "[warn]Warning: This places blocks and cannot be undone. A small gap you made in a dam on purpose gets closed, too.[/warn]",
         "Got it? Then tick the box."

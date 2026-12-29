@@ -4,6 +4,7 @@ import net.minecraft.server.MinecraftServer;
 
 import com.gtnewhorizon.gtnhlib.config.ConfigurationManager;
 import com.snellefiets.daylib.body.Places;
+import com.snellefiets.daylib.door.SpecialDoors;
 import com.snellefiets.daylib.fuel.CreosoteCoal;
 import com.snellefiets.daylib.glass.network.GlassNetwork;
 import com.snellefiets.daylib.glass.network.GlassReply;
@@ -57,10 +58,11 @@ public class CommonProxy {
         MonsterProtection.register();
     }
 
-    /** Recipes and the slots of a player. Only now are the items, materials and slots of all other mods known. */
+    /** Recipes, the slots of a player and special doors. Only now is everything of all other mods known. */
     public void postInit(FMLPostInitializationEvent event) {
         DayLibRecipes.register();
         Places.register();
+        SpecialDoors.register();
     }
 
     /** Only for what has to run after all other mods. */

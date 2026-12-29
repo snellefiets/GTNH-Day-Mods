@@ -32,9 +32,11 @@ Drain a lake, flood a valley or water a hilltop field.
 
 ## Eight levels
 
-A full block of water is one bucket, or eight levels. Each level that flows on is missing where it came from. So
-lakes sink, holes fill, and a poured bucket becomes a thin puddle. A block placed in water pushes it aside.
-Creosote flows too. Other liquids and dimensions stay unchanged.
+A full block of water is one bucket, or eight levels. Lakes sink, holes fill, and a poured bucket becomes a puddle.
+A block placed in water pushes it aside. Creosote flows too. Other liquids and dimensions stay unchanged.
+
+Water seeps past pipes, fences, ladders and open doors, one level per second each. Full blocks, glass, stairs, slabs
+and closed doors hold. A GregTech cover on the pipe's wet side stops it.
 
 ![Eight blocks of water side by side, from 1/8 to 8/8](https://raw.githubusercontent.com/snellefiets/GTNH-Day-Mods/main/projects/002_water_flows/docs/images/eight-levels.jpg)
 
@@ -44,7 +46,7 @@ Creosote flows too. Other liquids and dimensions stay unchanged.
    stone, even in your base. This is permanent.
 2. **Open the world.** A window asks what should flow. Nothing moves until you click Done.
 3. **Fill a bucket.** In shallow water it collects the levels nearby.
-4. **Wipe up puddles** with the Mop Bucket. Its number shows the levels inside. Sneak-right-click empties it.
+4. **Wipe up puddles** with the Mop Bucket. Sneak-right-click empties it.
 
 ## Pumping with steam
 
@@ -58,9 +60,8 @@ the intake to see why.
 ## Good to know
 
 - **Available from the Steam Age.**
-- **Still leaking?** `/water seal` closes leaks up to 3 chunks around you, even gaps in dams. Without cheats, use “Seal
+- **Lake running out?** `/water seal` closes leaks up to 3 chunks around you, even gaps in dams. Without cheats, use “Seal
   leaks first” in the settings.
-- **Shallow water** slows you less than deep water. Up to 4/8 you jump as on land.
 - **The GregTech Pump** empties shallow water too.
 - **Settings:** Esc, Mod Options, Day Water Flows, Config.
 
@@ -74,7 +75,7 @@ This mod contains the following items:
 
 ---
 
-Version 0.10.1 · GTNH 2.9.3 · tested in singleplayer · needs [Day Lib](https://www.curseforge.com/minecraft/mc-mods/day-lib) · [Changelog](https://github.com/snellefiets/GTNH-Day-Mods/blob/main/projects/002_water_flows/docs/CHANGELOG.md)
+Version 0.11.0 · GTNH 2.9.3 · tested in singleplayer · needs [Day Lib](https://www.curseforge.com/minecraft/mc-mods/day-lib) · [Changelog](https://github.com/snellefiets/GTNH-Day-Mods/blob/main/projects/002_water_flows/docs/CHANGELOG.md)
 
 Written with the help of AI, checked and played by me. [How these mods are made](https://github.com/snellefiets/GTNH-Day-Mods#how-these-mods-are-made) · [Guide and source](https://github.com/snellefiets/GTNH-Day-Mods/blob/main/projects/002_water_flows/docs/README.md) · [Report a problem](https://github.com/snellefiets/GTNH-Day-Mods/issues)
 ````
@@ -83,14 +84,18 @@ Written with the help of AI, checked and played by me. [How these mods are made]
 
 | Field | Value |
 |---|---|
-| Display name | Day Water Flows 0.10.1 |
+| Display name | Day Water Flows 0.11.0 |
 | Game version | 1.7.10 |
 | Mod loader | Forge |
 | Related projects, all as required dependency | Day Lib · Gretech 5 Unofficial GTNH (1702647) · GTNHLib (688894) |
 
-Changelog for 0.10.1:
+Changelog for 0.11.0:
 
 ````markdown
-- Fixed: you could get stuck in water two blocks deep when the upper block was no more than half full. Now you swim out
-  again. The same goes for creosote and for animals.
+- New: water and creosote seep slowly past blocks with gaps, such as pipes, fences, ladders and open doors. Full blocks,
+  glass, stairs, slabs, leaves and closed doors hold. On a GregTech pipe, a cover on the wet side stops it.
+- In existing worlds a window asks you once more, and nothing seeps until you click Done. “Seal leaks first” closes such spots
+  at lakes and large pools, even in your base. `/water seal` finds them too.
+- New settings: switch the leaking off, change its speed, or choose which blocks leak.
+- Needs Day Lib 0.16.0 or newer.
 ````

@@ -13,8 +13,11 @@ import java.nio.file.Path;
 import net.minecraft.nbt.CompressedStreamTools;
 import net.minecraft.nbt.NBTTagCompound;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+
+import com.snellefiets.daywaterflows.config.SwitchConfig;
 
 /** What is remembered for a world survives saving and loading. */
 class WorldFlowStateTest {
@@ -24,6 +27,12 @@ class WorldFlowStateTest {
 
     @TempDir
     Path world;
+
+    /** There is no config file in the test. */
+    @BeforeEach
+    void switchOn() {
+        SwitchConfig.leakyBlocks = true;
+    }
 
     private static WorldFlowState copy(WorldFlowState state) {
         NBTTagCompound nbt = new NBTTagCompound();
@@ -95,6 +104,41 @@ class WorldFlowStateTest {
         read.raiseSealNumber();
         assertEquals(3, read.sealNumber());
         assertEquals(2, read.waitsUntil());
+    }
+
+    /** A world from before water could seep: only the screen may allow it, not just any switch. */
+    @Test
+    void oldWorldIsAskedAboutSeeping() {
+        NBTTagCompound nbt = new NBTTagCompound();
+        nbt.setBoolean("Chosen", true);
+        WorldFlowState old = new WorldFlowState("test");
+        old.readFromNBT(nbt);
+        assertTrue(old.isNewToSeeping());
+        old.choose(settings(false, false));
+        assertTrue(copy(old).isNewToSeeping());
+        old.answer(settings(false, false));
+        assertFalse(old.isNewToSeeping());
+        assertFalse(copy(old).isNewToSeeping());
+    }
+
+    /** Whoever decides in a new world has nothing to be told about. */
+    @Test
+    void newWorldIsNotAskedTwice() {
+        WorldFlowState state = new WorldFlowState("test");
+        assertFalse(state.isNewToSeeping());
+        state.choose(settings(false, false));
+        assertFalse(copy(state).isNewToSeeping());
+    }
+
+    /** With the switch off there is nothing to ask. */
+    @Test
+    void withoutSeepingNobodyIsAsked() {
+        NBTTagCompound nbt = new NBTTagCompound();
+        nbt.setBoolean("Chosen", true);
+        WorldFlowState old = new WorldFlowState("test");
+        old.readFromNBT(nbt);
+        SwitchConfig.leakyBlocks = false;
+        assertFalse(old.isNewToSeeping());
     }
 
     /** Before loading, the mod writes by itself. The file has to look like Minecraft's. */

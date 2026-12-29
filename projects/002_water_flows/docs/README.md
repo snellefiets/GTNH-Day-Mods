@@ -10,9 +10,11 @@ Drain a lake, flood a valley or water a hilltop field.
 
 ## Eight levels
 
-A full block of water is one bucket, or eight levels. Each level that flows on is missing where it came from. So
-lakes sink, holes fill, and a poured bucket becomes a thin puddle. A block placed in water pushes it aside.
-Creosote flows too. Other liquids and dimensions stay unchanged.
+A full block of water is one bucket, or eight levels. Lakes sink, holes fill, and a poured bucket becomes a puddle.
+A block placed in water pushes it aside. Creosote flows too. Other liquids and dimensions stay unchanged.
+
+Water seeps past pipes, fences, ladders and open doors, one level per second each. Full blocks, glass, stairs, slabs
+and closed doors hold. A GregTech cover on the pipe's wet side stops it.
 
 ![Eight blocks of water side by side, from 1/8 to 8/8](images/eight-levels.jpg)
 
@@ -22,7 +24,7 @@ Creosote flows too. Other liquids and dimensions stay unchanged.
    stone, even in your base. This is permanent.
 2. **Open the world.** A window asks what should flow. Nothing moves until you click Done.
 3. **Fill a bucket.** In shallow water it collects the levels nearby.
-4. **Wipe up puddles** with the Mop Bucket. Its number shows the levels inside. Sneak-right-click empties it.
+4. **Wipe up puddles** with the Mop Bucket. Sneak-right-click empties it.
 
 ## Pumping with steam
 
@@ -36,9 +38,8 @@ the intake to see why.
 ## Good to know
 
 - **Available from the Steam Age.**
-- **Still leaking?** `/water seal` closes leaks up to 3 chunks around you, even gaps in dams. Without cheats, use “Seal
+- **Lake running out?** `/water seal` closes leaks up to 3 chunks around you, even gaps in dams. Without cheats, use “Seal
   leaks first” in the settings.
-- **Shallow water** slows you less than deep water. Up to 4/8 you jump as on land.
 - **The GregTech Pump** empties shallow water too.
 - **Settings:** Esc, Mod Options, Day Water Flows, Config.
 
@@ -51,4 +52,4 @@ This mod contains the following items:
 - **Mop Bucket**
 
 ---
-Version 0.10.1 · GTNH 2.9.3 · tested in singleplayer · needs [Day Lib](../../000_lib) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/day-water-flows) · [Changelog](CHANGELOG.md)
+Version 0.11.0 · GTNH 2.9.3 · tested in singleplayer · needs [Day Lib](../../000_lib) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/day-water-flows) · [Changelog](CHANGELOG.md)

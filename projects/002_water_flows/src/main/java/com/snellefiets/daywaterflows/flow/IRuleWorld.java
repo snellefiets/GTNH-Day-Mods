@@ -2,9 +2,10 @@ package com.snellefiets.daywaterflows.flow;
 
 /**
  * What the flow rules need from the world, always from the view of a single liquid. In the game {@link FlowWorld} is
- * behind it, in the unit test a grid of numbers.
+ * behind it, in the unit test a grid of numbers. Blocks with gaps are a {@link #WALL} too, only {@link SeepRules} asks
+ * them for more.
  */
-public interface IRuleWorld {
+public interface IRuleWorld extends ISides {
 
     /** Nothing can go in here: solid block, another liquid, the border of the loaded world. */
     int WALL = -1;

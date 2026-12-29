@@ -6,7 +6,6 @@ import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.IChatComponent;
 
 import com.snellefiets.daywaterflows.DayWaterFlows;
-import com.snellefiets.daywaterflows.sealing.LeakRules;
 import com.snellefiets.daywaterflows.sealing.LeakSealer;
 import com.snellefiets.daywaterflows.sealing.SealingResult;
 
@@ -35,7 +34,7 @@ public final class ChatMessages {
             target.accept(text("skipped", result.missing));
         }
         if (result.tooWide > 0) {
-            target.accept(text("too_wide", result.tooWide, LeakRules.MAX, result.x, result.y, result.z));
+            target.accept(text("too_wide", result.tooWide, result.x, result.y, result.z));
         }
     }
 }

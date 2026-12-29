@@ -3,14 +3,21 @@ package com.snellefiets.daywaterflows.flow;
 import java.util.Arrays;
 import java.util.Random;
 
-/** A world of numbers: a box with walls all around. Rounds run as in the game. */
+/** A world of numbers: a box with walls all around. Rounds run as in the game. Some of the walls can have gaps. */
 public final class TestWorld implements IRuleWorld {
+
+    static final int TICKS_PER_ROUND = 5;
+    private static final int ALL_SIDES = 0b111111;
 
     public final int width;
     public final int height;
     public final int depth;
     final Random random;
     private final int[] steps;
+    /** One bit for every side that is open. */
+    private final int[] gaps;
+    /** {@code null} if nothing seeps here. */
+    private SeepRules seepage;
     private final boolean[] active;
     /** Columns that are a wall to the outside: not loaded or not released yet. */
     private final boolean[] locked;
@@ -27,6 +34,7 @@ public final class TestWorld implements IRuleWorld {
         this.depth = depth;
         random = new Random(seed);
         steps = new int[width * height * depth];
+        gaps = new int[steps.length];
         active = new boolean[steps.length];
         locked = new boolean[width * depth];
     }
@@ -51,6 +59,33 @@ public final class TestWorld implements IRuleWorld {
 
     public void set(int x, int y, int z, int level) {
         steps[spot(x, y, z)] = level;
+        gaps[spot(x, y, z)] = 0;
+    }
+
+    /** From now on something also seeps in every round. */
+    public void seepWith(SeepRules rules) {
+        seepage = rules;
+    }
+
+    /** A wall that is open on all sides. */
+    public void setLeaky(int x, int y, int z) {
+        set(x, y, z, WALL);
+        gaps[spot(x, y, z)] = ALL_SIDES;
+    }
+
+    /** From now on this side is tight again. */
+    void cover(int x, int y, int z, int side) {
+        gaps[spot(x, y, z)] &= ~(1 << side);
+    }
+
+    @Override
+    public boolean isOpen(int x, int y, int z, int side) {
+        return level(x, y, z) == WALL && hasGap(x, y, z, side) && !locked[z * width + x];
+    }
+
+    /** Like {@link #isOpen}, but also where it is locked. */
+    public boolean hasGap(int x, int y, int z, int side) {
+        return isInside(x, y, z) && (gaps[spot(x, y, z)] & 1 << side) != 0;
     }
 
     /** The to values are not included anymore. */
@@ -133,6 +168,12 @@ public final class TestWorld implements IRuleWorld {
             active[spot] = false;
             int row = spot / width;
             rules.calculate(this, spot % width, row / depth, row % depth);
+            if (seepage != null) {
+                seepage.seep(this, spot % width, row / depth, row % depth);
+            }
+        }
+        for (int tick = 0; tick < TICKS_PER_ROUND && seepage != null; tick++) {
+            seepage.tick();
         }
     }
 

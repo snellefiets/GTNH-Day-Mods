@@ -38,12 +38,19 @@ public final class LeakRules {
     private final Upstream upstream = new Upstream(blocks, lakes);
     private final MinimumCut cut = new MinimumCut();
     private final WayOut wayOut = new WayOut(blocks, lakes, lake, cut);
+    private final SeepLeaks seepLeaks;
     private final LongArrayList border = new LongArrayList();
+
+    /** @param distance so many blocks with gaps in a row let something through */
+    public LeakRules(int distance) {
+        seepLeaks = new SeepLeaks(blocks, lakes, distance);
+    }
 
     /** A new pass. From now on every spot may get its turn again. */
     public void begin() {
         done.clear();
         tooWide.clear();
+        seepLeaks.begin();
     }
 
     /** The same pass, but in the meantime it has flowed on. */
@@ -75,17 +82,27 @@ public final class LeakRules {
             return 0;
         }
         look(world);
+        int needed = searchHole(start);
+        if (needed == 0) {
+            needed = seepLeaks.search(world, start, border);
+        }
+        if (needed <= 0) {
+            done.add(start);
+        }
+        spill.addAll(lakes.reachedBySpill());
+        return needed;
+    }
+
+    private int searchHole(long start) {
         upstream.find(start, lake, done, tooWide);
         int needed = lake.isEmpty() ? 0 : chooseBorder();
         if (needed <= 0) {
-            done.add(start);
             done.addAll(upstream.path());
         }
         if (needed == TOO_WIDE) {
             tooWide.addAll(upstream.path());
             tooWide.addAll(wayOut.spots());
         }
-        spill.addAll(lakes.reachedBySpill());
         return needed;
     }
 

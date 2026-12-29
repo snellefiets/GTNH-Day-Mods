@@ -16,8 +16,12 @@ import com.snellefiets.daywaterflows.DayWaterFlows;
 import com.snellefiets.daywaterflows.flow.FlowingLiquid;
 import com.snellefiets.daywaterflows.flow.FlowingLiquids;
 import com.snellefiets.daywaterflows.flow.WorldFlowSettings;
+import com.snellefiets.daywaterflows.flow.WorldFlowState;
 
-/** What should flow in a single world. It comes at the first opening and on request in the world selection. */
+/**
+ * What should flow in a single world. It comes at the first opening, once more when the mod has learned something that
+ * changes the world, and on request in the world selection.
+ */
 public final class WorldFlowScreen extends GuiScreen {
 
     private static final int WIDTH = 200;
@@ -33,6 +37,7 @@ public final class WorldFlowScreen extends GuiScreen {
     private static final int CANCEL = 101;
     private static final int WHITE = 0xFFFFFF;
     private static final int GRAY = 0xA0A0A0;
+    private static final String NEWS = "news";
 
     /** A button with two positions. */
     private static final class Row {
@@ -55,18 +60,19 @@ public final class WorldFlowScreen extends GuiScreen {
     /** This is where it goes back to afterwards, {@code null} is the game. */
     private final GuiScreen parent;
     private final String worldName;
+    /** Below the title, the name of a text. */
+    private final String message;
     private final Consumer<WorldFlowSettings> onDone;
     private final List<Row> rows = new ArrayList<>();
     private Runnable onCancel = () -> {};
-    private WorldFlowSettings current;
+    private WorldFlowSettings current = WorldFlowSettings.preset();
     private int top;
 
-    private WorldFlowScreen(GuiScreen parent, String worldName, WorldFlowSettings initial,
-        Consumer<WorldFlowSettings> onDone) {
+    private WorldFlowScreen(GuiScreen parent, String worldName, String message, Consumer<WorldFlowSettings> onDone) {
         this.parent = parent;
         this.worldName = worldName;
+        this.message = message;
         this.onDone = onDone;
-        current = initial;
         rows.add(
             new Row(
                 SwitchText.mainSwitch(),
@@ -88,15 +94,29 @@ public final class WorldFlowScreen extends GuiScreen {
 
     /** The question in a world in which nobody has chosen yet. The world is already open behind it. */
     static WorldFlowScreen question(String worldName, Consumer<WorldFlowSettings> onDone, Runnable onLater) {
-        WorldFlowScreen screen = new WorldFlowScreen(null, worldName, WorldFlowSettings.preset(), onDone);
+        WorldFlowScreen screen = new WorldFlowScreen(null, worldName, "question", onDone);
+        screen.onCancel = onLater;
+        return screen;
+    }
+
+    /** In a world in which somebody has chosen before water could seep. Until the answer everything else goes on. */
+    static WorldFlowScreen news(String worldName, WorldFlowSettings initial, Consumer<WorldFlowSettings> onDone,
+        Runnable onLater) {
+        WorldFlowScreen screen = new WorldFlowScreen(null, worldName, NEWS, onDone);
+        screen.current = initial;
         screen.onCancel = onLater;
         return screen;
     }
 
     /** From the world selection, before the world is opened. */
-    static WorldFlowScreen beforehand(GuiScreen worldList, String worldName, WorldFlowSettings initial,
+    static WorldFlowScreen beforehand(GuiScreen worldList, String worldName, WorldFlowState state,
         Consumer<WorldFlowSettings> onDone) {
-        return new WorldFlowScreen(worldList, worldName, initial, onDone);
+        String message = state.isNewToSeeping() ? NEWS : "beforehand";
+        WorldFlowScreen screen = new WorldFlowScreen(worldList, worldName, message, onDone);
+        if (state.settings() != null) {
+            screen.current = state.settings();
+        }
+        return screen;
     }
 
     private boolean isQuestion() {
@@ -180,8 +200,7 @@ public final class WorldFlowScreen extends GuiScreen {
         int y = top - TITLE_ABOVE;
         drawCenteredString(fontRendererObj, text("title", worldName), width / 2, y, WHITE);
         y += TITLE_HEIGHT;
-        for (String line : (List<String>) fontRendererObj
-            .listFormattedStringToWidth(text(isQuestion() ? "question" : "beforehand"), TEXT_WIDTH)) {
+        for (String line : (List<String>) fontRendererObj.listFormattedStringToWidth(text(message), TEXT_WIDTH)) {
             drawCenteredString(fontRendererObj, line, width / 2, y, GRAY);
             y += fontRendererObj.FONT_HEIGHT + 1;
         }
