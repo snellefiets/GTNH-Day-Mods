@@ -17,6 +17,14 @@ It skips food that no longer helps and stops before any goes to waste.
 
 ![Window while eating: Cooked Cod is being eaten, four other foods are done, the apples are greyed out](images/eating.png)
 
+## Feature list
+
+- **Feeds you with one press:** bite after bite, as long as it helps.
+- **Picks the food for you,** always what you had least often in your last 20 meals.
+- **Wastes nothing.** It skips food that no longer helps and stops before a bite is too big for you.
+- **Shows your meal:** what you are eating, how far you are and what you already had.
+- **Stores food like a chest.** Hoppers fill and empty it, too.
+
 ## Good to know
 
 - **Available from the very start:** no metal and no machine needed.
@@ -24,7 +32,7 @@ It skips food that no longer helps and stops before any goes to waste.
 - **"The rest would be wasted"** means that all food left would fill you by more than you have room for. Wait until you are
   hungrier, or add food that fills less.
 - **Raw and rotten food and golden apples** get eaten like everything else. Keep them out of the table if you do not want that.
-- **Only food fits in,** except cake and lunch boxes. Hoppers fill and empty the table like a chest.
+- **Only food fits in,** but no cake and no lunch boxes.
 
 ## Items in this mod
 

@@ -15,12 +15,19 @@ glowing where it lands. Once you get there, walk over it and you have it back. I
 
 ![View down a dark shaft: a Creeper stands in the light of a Light Ball](images/creeper-down-the-shaft.jpg)
 
+## Feature list
+
+- **Lights up places you cannot reach yet.** It glows in flight and where it lands.
+- **Glows in your hand,** so you also see where you walk.
+- **Works under water.** It sinks to the bottom and glows a little weaker there.
+- **You get it back.** It stays where it landed until you walk over it, even after you reload the world.
+
 ## Good to know
 
 - **Available from the Steam Age:** for the dust, grind Tricalcium Phosphate ore to its impure dust and throw that into a
   Cauldron with water.
-- **It never despawns**, not even after you reload the world. Only lava and fire destroy it.
-- **In water it sinks** to the bottom and glows a little weaker. You have to dive to get it back.
+- **Only lava and fire destroy it.** It never despawns.
+- **Thrown into water?** You have to dive to get it back.
 - **The light is only for your eyes.** It reaches about 7 blocks, and monsters still spawn in it.
 - **No light?** Turn on **Dynamic Lights** in the video settings. A shader pack turns them off unless
   **Dynamic Lights - Forced With Shaders** is on, too.

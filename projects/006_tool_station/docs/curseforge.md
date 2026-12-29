@@ -44,18 +44,24 @@ tells you the cost before you pay.
 | **Whole ingots** | only ingots that are fully used, so nothing is wasted | 6 ingots, then 91% |
 | **Full** | as many as it takes, the rest of the last one is lost | 7 ingots, then 100% |
 
-Whole ingots is selected at first. After that your last choice stays, even after a restart.
+Whole ingots is selected at first.
+
+## Feature list
+
+- **Repairs in one go** instead of ingot by ingot.
+- **Shows the price first.** Point at a button to read the ingots and the result.
+- **Remembers your choice,** even after a restart.
+- **Refills ammunition** such as arrows and throwing knives.
+- **Repairs Traveller's gear:** Goggles, Vest, Wings and Boots, each with its own material. The boots take leather.
+
+![Tool Forge with a single arrow and 16 flint, the Full button says: 2 pieces, then 12 ammo](https://raw.githubusercontent.com/snellefiets/GTNH-Day-Mods/main/projects/006_tool_station/docs/images/refill-arrows.png)
 
 ## Good to know
 
 - **Available from your first Tool Station on.** There is nothing to craft.
 - **Repairing does not get cheaper.** Each ingot restores as much as it would one by one.
 - **No result with Whole ingots?** Then less is missing than one ingot restores. Choose Full.
-- **Not only tools:** the buttons also refill ammunition such as arrows and throwing knives, and repair Traveller's Goggles,
-  Vest, Wings and Boots, each with its own material. The boots take leather.
 - **Upgrades** such as redstone work as before.
-
-![Tool Forge with a single arrow and 16 flint, the Full button says: 2 pieces, then 12 ammo](https://raw.githubusercontent.com/snellefiets/GTNH-Day-Mods/main/projects/006_tool_station/docs/images/refill-arrows.png)
 
 ## Items in this mod
 

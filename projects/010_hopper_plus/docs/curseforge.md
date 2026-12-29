@@ -25,21 +25,28 @@ Paste into the description field in Markdown mode.
 **Made for the modpack [GregTech: New Horizons](https://www.curseforge.com/minecraft/modpacks/gt-new-horizons) (GTNH), tested with version 2.9.3. It does not work in plain Minecraft.**
 
 A normal hopper only pulls from above and never pushes up. Hoppy works in every direction. Place it on any side of a chest or
-machine: the wide end pulls items out of that block, the thin end passes them on. One Hoppy per block you want to empty is
-enough, pipes do the rest of the way.
+machine: the wide end pulls items out of that block, the thin end passes them on. One Hoppy per block is enough, pipes
+do the rest.
 
 ![Three Hoppys around a furnace: ore goes up into a pipe, coal sideways into the furnace, iron down into a chest](https://raw.githubusercontent.com/snellefiets/GTNH-Day-Mods/main/projects/010_hopper_plus/docs/images/furnace-with-three-hoppys.jpg)
 
 ## How to use it
 
-1. **Craft it** from a hopper with a wrench to its right. The same recipe turns it back into a normal hopper.
-2. **Sneak and place it** on the block you want to empty, such as a chest.
+1. **Craft it** from a hopper with a wrench to its right. The same recipe turns it back.
+2. **Sneak and place it** on the block you want to empty.
 3. **Put the target** at the thin end with the light rim: a GregTech item pipe, a chest or a machine.
 4. **Right-click it with a wrench** to move the thin end to any of the six sides. The grid shows which one: the middle is the
    side you look at, an edge the side next to it, a corner the side behind.
-5. **To swap both ends**, pick the side of the wide end the same way. Now Hoppy fills the block instead of emptying it.
+5. **To swap both ends**, pick the side of the wide end the same way.
 
 ![Left: as placed, up into a chest. Middle: turned to the left into a pipe. Right: both ends swapped, down into the chest](https://raw.githubusercontent.com/snellefiets/GTNH-Day-Mods/main/projects/010_hopper_plus/docs/images/three-ways-to-use-it.jpg)
+
+## Feature list
+
+- **Works in all six directions,** even upwards. A wrench turns it.
+- **Empties or fills** the block you place it on, depending on which end touches it.
+- **Empties a furnace** from any side, and only the finished item comes out.
+- **Like a normal hopper,** it is as fast, stops on a redstone signal and picks up items lying in front of the wide end.
 
 ## Together with the IO-Plug
 
@@ -53,10 +60,7 @@ and coal each get their own Hoppy, pipe and IO-Plug. A third plug brings out the
 - **Available from the Steam Age.** It needs neither steam nor power.
 - **One slot instead of five:** if the target has no room for the item in it, everything behind it waits. `Slots` in the Mod
   Options gives every Hoppy up to five.
-- **Emptying a furnace** works from any side, and only the finished item comes out.
 - **Filling a furnace** depends on where the thin end touches it: ore from above, fuel from the side.
-- **The rest is like a normal hopper:** the same speed, a redstone signal stops it, and it picks up items lying in front of the
-  wide end.
 
 ## Items in this mod
 

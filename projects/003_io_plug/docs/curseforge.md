@@ -40,20 +40,26 @@ pipe to its hole. The machine itself stays as it is.
 
 ![Window of an IO-Plug on a Bricked Blast Furnace: Items, Input, Slot 1](https://raw.githubusercontent.com/snellefiets/GTNH-Day-Mods/main/projects/003_io_plug/docs/images/plug-window.png)
 
+## Feature list
+
+- **Works where pipes do not,** even on the Bricked Blast Furnace and Coke Oven.
+- **Items or fluid, input or output,** down to the single slot or tank.
+- **One plug for all outputs:** choose All instead of a slot. On Input, All is only for storage such as chests.
+- **Pushes by itself:** Output sends items and fluid into GregTech pipes once per second.
+- **Several plugs** per machine.
+
 ## Steel and creosote
 
 Three plugs are enough for steel: iron into slot 1, coal into slot 3, and one on Output with All for steel and ashes. Each
-input needs its own pipe, because the plug does not sort. On a Coke Oven, a plug on Fluid and Output drains the creosote.
+input needs its own pipe. On a Coke Oven, a plug on Fluid and Output drains the creosote.
 
 ![Coke Oven with two IO-Plugs: coke goes into a chest, creosote into a tank](https://raw.githubusercontent.com/snellefiets/GTNH-Day-Mods/main/projects/003_io_plug/docs/images/coke-oven-with-creosote.jpg)
 
 ## Good to know
 
 - **Available from the Steam Age:** everything is crafted by hand.
-- **Pipes:** On Input, a pipe or a hopper pushes into the hole. On Output the plug pushes items and fluid into GregTech
-  pipes by itself, once per second. Pipes from other mods have to extract, as from a chest: tested with BuildCraft, EnderIO
-  and Extra Utilities. A chest right at the hole does nothing.
-- **All** on Output empties every output slot. On Input it is only for storage such as chests.
+- **Pipes:** On Input, a pipe or a hopper pushes into the hole. On Output, pipes from other mods have to extract: tested
+  with BuildCraft, EnderIO and Extra Utilities. A chest right at the hole does nothing.
 - **Take it down with a wrench.** Breaking it any other way destroys it.
 - **Settings:** `config/dayioplug.cfg` sets how often and how much it pushes.
 

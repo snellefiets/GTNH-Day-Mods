@@ -15,11 +15,17 @@ again, down to the last hotbar slot. Keep one next to the mine.
 3. **Store Everything** moves all you have into the chest.
 4. **Take Everything** puts it all back on.
 
-Inside, a wooden dummy wears your armor. Around it, everything lies where you know it from your own inventory.
-
 ![The same player after Store Everything, without armor and tools](images/undressed-next-to-outfit-chest.jpg)
 
 ![Window of an Outfit Chest: a dummy in the stored armor, with gear, inventory and knapsack around it](images/outfit-chest-window.png)
+
+## Feature list
+
+- **One click to undress, one to dress.** Every piece returns to its old slot.
+- **Takes everything you wear,** not only armor. The list is below.
+- **Shows the outfit.** Inside, a wooden dummy wears your armor. Around it, everything lies where you know it from your own
+  inventory.
+- **Loses nothing.** What finds no place on you waits in the chest.
 
 ## What it stores
 
