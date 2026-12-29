@@ -22,13 +22,19 @@ public final class Things {
     private Things() {}
 
     /**
-     * A name that stays the same after the entity was saved and loaded again. Players are only numbered.
+     * A name that stays the same after the entity was saved and loaded again. Humans are only numbered, and a player
+     * whom a mod steers is what that mod says.
      *
      * @param kind as in {@link Sight#kind}
      */
     public static String nameOf(String kind, Entity entity) {
-        if (entity instanceof EntityPlayer) return PLAYER + BEFORE_ID + number(entity.getUniqueID());
-        return kind + BEFORE_ID + id(entity);
+        if (isPlayed(entity)) return PLAYER + BEFORE_ID + number(entity.getUniqueID());
+        return (entity instanceof SteeredPlayer steered ? steered.thingKind() : kind) + BEFORE_ID + id(entity);
+    }
+
+    /** Whether a human plays it. */
+    public static boolean isPlayed(Entity entity) {
+        return entity instanceof EntityPlayer && !(entity instanceof SteeredPlayer);
     }
 
     private static int number(UUID player) {
@@ -47,7 +53,7 @@ public final class Things {
         boolean isPlayer = thing.startsWith(PLAYER + BEFORE_ID);
         for (Object o : isPlayer ? world.playerEntities : world.loadedEntityList) {
             Entity entity = (Entity) o;
-            if (entity.isDead || isPlayer != entity instanceof EntityPlayer) continue;
+            if (entity.isDead || isPlayer != isPlayed(entity)) continue;
             if (isPlayer ? thing.equals(nameOf(PLAYER, entity)) : thing.endsWith(BEFORE_ID + id(entity))) return entity;
         }
         return null;
