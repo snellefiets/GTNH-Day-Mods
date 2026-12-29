@@ -10,6 +10,7 @@ This is a hobby project. It is not part of GTNH and not made or endorsed by the 
 
 | Mod | Version | What it does | Needs |
 |---|---|---|---|
+| [Day Crafting Station](projects/007_crafting_station/docs/README.md) | 0.3.1 | Your Crafting Station from Tinkers' Construct uses every chest that touches it, even diagonally, not just one | |
 | [Day Dining Table](projects/009_dining_table/docs/README.md) | 0.1.4 | A table that feeds you at the push of a button, always with the food you had least often lately | |
 | [Day Hoppy](projects/010_hopper_plus/docs/README.md) | 0.2.4 | A hopper that works in any direction, even upwards, and pulls from the block you place it on | |
 | [Day IO Plug](projects/003_io_plug/docs/README.md) | 0.4.0 | Connects any machine with an inventory or tank to pipes, even the Bricked Blast Furnace and the Coke Oven | Day Lib |
