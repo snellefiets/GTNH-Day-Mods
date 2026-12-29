@@ -2,12 +2,13 @@ package com.snellefiets.daylib.api.service;
 
 import java.util.Map;
 
-/** Args that have passed {@link ArgSpec#check}. */
+/** The values for one command, see {@link ArgSpec#check}. */
 public final class Args {
 
     private final Map<String, Object> values;
 
-    Args(Map<String, Object> values) {
+    /** For somebody who gives a command from within the code. Whole numbers have to be of the type Integer. */
+    public Args(Map<String, Object> values) {
         this.values = values;
     }
 
