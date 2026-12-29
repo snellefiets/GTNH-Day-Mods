@@ -43,6 +43,9 @@ cd projects/005_light_ball
 
 If the table says that a mod needs Day Lib, build `projects/000_lib` first, because the mod is built against its jar.
 
+`main` is where the work goes on, so it can be ahead of CurseForge. The code of each uploaded version has a tag, for example
+`day-lift-0.6.0`.
+
 On Windows, use `.\gradlew` instead of `./gradlew`. The finished jar is in `build/libs` of each mod. Take the one without
 `-dev` or `-sources` in its name.
 
