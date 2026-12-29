@@ -1,6 +1,7 @@
 package com.snellefiets.daylib.api.control;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -20,6 +21,9 @@ import com.snellefiets.daylib.api.service.ServiceMessages;
 public final class GroundMap {
 
     private static final char UNKNOWN = '?';
+    private static final int NOWHERE = -1;
+    private static final List<Material> FROZEN = Arrays
+        .asList(Material.snow, Material.craftedSnow, Material.ice, Material.packedIce);
 
     private static final Map<String, String> LEGEND = new LinkedHashMap<>();
 
@@ -59,7 +63,11 @@ public final class GroundMap {
         for (int z = top; z < top + size; z++) {
             StringBuilder row = new StringBuilder();
             StringBuilder up = new StringBuilder();
-            for (int x = left; x < left + size; x++) column(x, z, height, row, up);
+            for (int x = left; x < left + size; x++) {
+                int above = firstFree(x, z);
+                row.append(above == NOWHERE ? UNKNOWN : ground(x, above, z));
+                up.append(above == NOWHERE ? UNKNOWN : height(above - height));
+            }
             rows.add(row.toString());
             heights.add(up.toString());
         }
@@ -78,28 +86,28 @@ public final class GroundMap {
             "0 as high as you, 1 to 9 blocks higher, a to i one to nine blocks lower");
     }
 
-    private void column(int x, int z, int height, StringBuilder row, StringBuilder up) {
-        if (!world.blockExists(x, 64, z)) {
-            row.append(UNKNOWN);
-            up.append(UNKNOWN);
-            return;
-        }
+    /** The first block that is not solid, seen from above, {@link #NOWHERE} if it is not loaded. */
+    private int firstFree(int x, int z) {
+        if (!world.blockExists(x, 64, z)) return NOWHERE;
         Chunk chunk = world.getChunkFromBlockCoords(x, z);
         // The first block above everything that takes light
         int above = chunk.getHeightValue(x & 15, z & 15);
         // Chests, fences and glass let the light through and stand on top of it
-        while (above < 255 && chunk.getBlock(x & 15, above, z & 15)
-            .getMaterial()
-            .blocksMovement()) above++;
-        row.append(ground(chunk, x, above, z));
-        up.append(height(above - height));
+        while (above < 255 && isSolid(chunk.getBlock(x & 15, above, z & 15))) above++;
+        return above;
+    }
+
+    private static boolean isSolid(Block block) {
+        return block.getMaterial()
+            .blocksMovement();
     }
 
     private static char height(int up) {
         return (char) (up >= 0 ? '0' + Math.min(9, up) : 'a' - 1 + Math.min(9, -up));
     }
 
-    private static char ground(Chunk chunk, int x, int above, int z) {
+    private char ground(int x, int above, int z) {
+        Chunk chunk = world.getChunkFromBlockCoords(x, z);
         Block plant = chunk.getBlock(x & 15, above, z & 15);
         if (plant instanceof IGrowable && plant != Blocks.tallgrass && plant != Blocks.double_plant) return 'c';
         if (plant.getMaterial() == Material.snow) return 'i';
@@ -108,22 +116,19 @@ public final class GroundMap {
         Material material = block.getMaterial();
         if (material == Material.water) return '~';
         if (material == Material.lava) return '!';
-        if (material == Material.leaves || block.isWood(chunk.worldObj, x, above - 1, z)) return 'T';
+        if (material == Material.leaves || block.isWood(world, x, above - 1, z)) return 'T';
         if (block instanceof BlockFence || block instanceof BlockWall) return '#';
         if (block.hasTileEntity(chunk.getBlockMetadata(x & 15, above - 1, z & 15))) return 'M';
         if (block == Blocks.farmland) return 'c';
         if (material == Material.grass) return '.';
         if (material == Material.ground || material == Material.clay) return 'd';
         if (material == Material.sand) return 's';
-        if (material == Material.snow || material == Material.craftedSnow
-            || material == Material.ice
-            || material == Material.packedIce) return 'i';
-        if (block == Blocks.stone || material == Material.rock && isNatural(chunk.worldObj, block, x, above - 1, z))
-            return 'r';
+        if (FROZEN.contains(material)) return 'i';
+        if (block == Blocks.stone || material == Material.rock && isNatural(block, x, above - 1, z)) return 'r';
         return 'B';
     }
 
-    private static boolean isNatural(World world, Block block, int x, int y, int z) {
+    private boolean isNatural(Block block, int x, int y, int z) {
         return block == Blocks.bedrock || block == Blocks.obsidian
             || block == Blocks.netherrack
             || block == Blocks.end_stone

@@ -37,7 +37,8 @@ class WorldControlTest {
 
     @Test
     void aSettingKnowsHowItWas() {
-        WorldSetting setting = new WorldSetting("speed", "blocks a second", 0.5, 3, () -> speed, to -> speed = to);
+        WorldSetting setting = new WorldSetting("speed", "blocks a second", () -> speed, to -> speed = to)
+            .between(0.5, 3);
         setting.set(3);
         assertEquals(3, setting.value());
         assertThrows(IllegalArgumentException.class, () -> setting.set(3.1));

@@ -106,8 +106,8 @@ class ServiceLinkTest {
     void connectsAndPassesOnInBothDirections() throws Exception {
         ServiceConnection line = connect();
         assertTrue(line.isOpen());
-        line.send(ServiceMessages.of("type", "event", "n", 1), false);
-        line.send(ServiceMessages.of("type", "event", "n", 2), false);
+        line.send(ServiceMessages.of("type", "event", "n", 1));
+        line.send(ServiceMessages.of("type", "event", "n", 2));
         assertEquals("{\"type\":\"event\",\"n\":1}", fromGame.readLine());
         assertEquals("{\"type\":\"event\",\"n\":2}", fromGame.readLine());
         say("{\"type\":\"something_new\"}\n{\"type\":\"cancel\",\"why\":\"test\"}\n");
@@ -127,7 +127,7 @@ class ServiceLinkTest {
         assertNotSame(first, second);
         assertNull(second.next());
         // Whoever still holds the old one does no harm
-        first.send(ServiceMessages.of("type", "event"), false);
+        first.send(ServiceMessages.of("type", "event"));
     }
 
     @Test
@@ -231,7 +231,7 @@ class ServiceLinkTest {
         long longest = 0;
         for (int i = 0; i < 3000; i++) {
             long before = System.nanoTime();
-            line.send(ServiceMessages.of("type", "event", "text", text), false);
+            line.send(ServiceMessages.of("type", "event", "text", text));
             longest = Math.max(longest, System.nanoTime() - before);
         }
         // The tick never waits for the line

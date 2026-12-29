@@ -44,7 +44,7 @@ public final class ServiceConnection {
 
     public void hello(Map<String, ?> hello) {
         greeted = true;
-        send(hello, false);
+        send(hello);
     }
 
     /** The service has answered, now everything may be sent. */
@@ -57,8 +57,16 @@ public final class ServiceConnection {
         return inbox.next();
     }
 
-    /** @param isState a newer one always follows, so it may get lost if the line is slow */
-    public void send(Map<String, ?> message, boolean isState) {
+    public void send(Map<String, ?> message) {
+        send(message, false);
+    }
+
+    /** A newer one always follows, so it may get lost if the line is slow. */
+    public void sendState(Map<String, ?> message) {
+        send(message, true);
+    }
+
+    private void send(Map<String, ?> message, boolean isState) {
         byte[] line = ServiceMessages.write(message);
         if (line.length > ServiceMessages.LONGEST_LINE) {
             DayLib.LOG.warn("Not sent to the {}, too long: {}", service, message.get("type"));

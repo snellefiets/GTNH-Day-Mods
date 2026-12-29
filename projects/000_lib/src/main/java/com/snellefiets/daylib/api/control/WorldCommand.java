@@ -28,21 +28,30 @@ public final class WorldCommand {
     public final ArgSpec args;
     public final Start start;
 
-    private WorldCommand(String name, String about, List<String> kinds, ArgSpec args, Start start) {
+    /** A command without a thing. */
+    public WorldCommand(String name, String about, ArgSpec args, Start start) {
         this.name = name;
         this.about = about;
-        this.kinds = kinds;
         this.args = args;
         this.start = start;
+        kinds = Collections.emptyList();
     }
 
-    /** @param kinds as in {@link Sight#kind} */
-    public static WorldCommand forThings(String name, String about, List<String> kinds, ArgSpec args, Start start) {
-        return new WorldCommand(name, about, kinds, args, start);
+    private WorldCommand(WorldCommand same, List<String> kinds) {
+        name = same.name;
+        about = same.about;
+        args = same.args;
+        start = same.start;
+        this.kinds = kinds;
     }
 
-    public static WorldCommand general(String name, String about, ArgSpec args, Start start) {
-        return new WorldCommand(name, about, Collections.emptyList(), args, start);
+    /**
+     * The same command, but somebody has to do it.
+     *
+     * @param who as in {@link Sight#kind}
+     */
+    public WorldCommand forThings(List<String> who) {
+        return new WorldCommand(this, who);
     }
 
     public boolean isFor(String kind) {

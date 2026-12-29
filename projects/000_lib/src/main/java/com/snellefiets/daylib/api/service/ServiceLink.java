@@ -194,7 +194,7 @@ public final class ServiceLink {
                 return false;
             } else if (type.equals("ping")) {
                 // From here, so that the line stays alive while the game is paused
-                mine.send(ServiceMessages.of("type", "pong", "tick", tick), false);
+                mine.send(ServiceMessages.of("type", "pong", "tick", tick));
             } else if (protocol.wishes.contains(type)) {
                 mine.receive(message);
             }
