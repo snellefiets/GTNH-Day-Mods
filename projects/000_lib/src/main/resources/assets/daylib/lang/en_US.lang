@@ -18,20 +18,21 @@ daylib.powerunit.off_redstone=Off (Redstone)
 daylib.powerunit.vent_blocked=Vent blocked
 daylib.powerunit.vent_hint=Use a wrench to turn it to a free block
 
-# Tickbreak, every 20 minutes of play
-daylib.tickbreak.name=Tickbreak
-daylib.tickbreak.countdown=%s until the next %s.
-daylib.tickbreak.announce=Tickbreak in %s seconds!
-daylib.tickbreak.command.usage=/tickbreak now | list | <seconds until the next Tickbreak>
-daylib.tickbreak.command.entry=%s %s: %s
-daylib.tickbreak.command.set=The next Tickbreak is in %s seconds.
-daylib.tickbreak.command.no_task=No mod needs a Tickbreak, so nothing is counted.
+# Tick Day, every 20 minutes of play
+daylib.tickday.name=Tick Day
+daylib.tickday.countdown=%s until the next %s.
+daylib.tickday.announce=Tick Day in %s seconds!
+daylib.tickday.result=%s (%s ms)
+daylib.tickday.command.usage=/tickday now | list | <seconds until the next Tick Day>
+daylib.tickday.command.entry=%s %s
+daylib.tickday.command.set=The next Tick Day is in %s seconds.
+daylib.tickday.command.no_task=No mod needs a Tick Day, so nothing is counted.
 
 # Mod Options
-config.daylib.tickbreak=Tickbreak
-config.daylib.tickbreak.windowseconds=Tickbreak: shortest time the window stays, in seconds
-config.daylib.tickbreak.showcountdown=Tickbreak: countdown at the top left
-config.daylib.tickbreak.announce=Tickbreak: warning in the chat 30 seconds before
+config.daylib.tickbreak=Tick Day
+config.daylib.tickbreak.showcountdown=Tick Day: countdown at the top left
+config.daylib.tickbreak.announce=Tick Day: warning in the chat 30 seconds before
+config.daylib.tickbreak.showresults=Tick Day: results in the chat
 config.daylib.powerunit=Steam Power Unit
 config.daylib.powerunit.tankliters=Steam Power Unit: steam when full, in liters
 config.daylib.powerunit.ventliters=Steam Power Unit: liters used before it vents

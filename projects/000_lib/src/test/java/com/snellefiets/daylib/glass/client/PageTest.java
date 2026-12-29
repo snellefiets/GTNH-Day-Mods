@@ -49,7 +49,7 @@ class PageTest {
 
     private static Inspection inspection() {
         Inspection inspection = new Inspection(null).brief(new ChatComponentText("Watered"))
-            .brief(new ChatComponentText("Drinks in 2 Tickbreaks"));
+            .brief(new ChatComponentText("Drinks in 2 Tick Days"));
         inspection.section(new ChatComponentText("Now"))
             .line(new ChatComponentText("first"))
             .line(new ChatComponentText("second"));
@@ -76,8 +76,8 @@ class PageTest {
     @Test
     void theBoxIsAsWideAsItsLongestLine() {
         Page page = Page.brief(Collections.singletonList(inspection()), new TestLetters(), 300);
-        assertEquals("Wheat@20,0 Watered@20,10 Drinks in 2 Tickbreaks@20,20", places(page));
-        assertEquals(20 + 22 * 5, page.width());
+        assertEquals("Wheat@20,0 Watered@20,10 Drinks in 2 Tick Days@20,20", places(page));
+        assertEquals(20 + 21 * 5, page.width());
         assertEquals(30, page.height());
     }
 
@@ -91,7 +91,7 @@ class PageTest {
     void longLinesAreWrapped() {
         Page page = Page.brief(Collections.singletonList(inspection()), new TestLetters(), 20 + 50);
         assertTrue(page.width() <= 70);
-        assertEquals("Wheat@20,0 Watered@20,10 Drinks in @20,20 2 Tickbrea@20,30 ks@20,40", places(page));
+        assertEquals("Wheat@20,0 Watered@20,10 Drinks in @20,20 2 Tick Day@20,30 s@20,40", places(page));
     }
 
     @Test

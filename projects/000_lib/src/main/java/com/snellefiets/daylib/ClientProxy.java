@@ -1,8 +1,6 @@
 package com.snellefiets.daylib;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.integrated.IntegratedServer;
 import net.minecraftforge.common.MinecraftForge;
 
 import com.snellefiets.daylib.client.PowerUnitModel;
@@ -14,12 +12,8 @@ import com.snellefiets.daylib.glass.client.HiddenGlass;
 import com.snellefiets.daylib.glass.network.GlassNetwork;
 import com.snellefiets.daylib.glass.network.GlassReply;
 import com.snellefiets.daylib.glass.network.GlassRequest;
-import com.snellefiets.daylib.tickbreak.TickbreakHold;
-import com.snellefiets.daylib.tickbreak.client.CountdownLine;
-import com.snellefiets.daylib.tickbreak.client.CountdownView;
-import com.snellefiets.daylib.tickbreak.client.SharedPause;
-import com.snellefiets.daylib.tickbreak.client.SoloPause;
-import com.snellefiets.daylib.tickbreak.network.HoldMessage;
+import com.snellefiets.daylib.tickday.client.CountdownLine;
+import com.snellefiets.daylib.tickday.client.CountdownView;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Loader;
@@ -35,8 +29,6 @@ import cpw.mods.fml.common.eventhandler.EventBus;
 public class ClientProxy extends CommonProxy {
 
     private final CountdownView countdown = new CountdownView();
-    private final SoloPause soloPause = new SoloPause();
-    private final SharedPause sharedPause = new SharedPause();
     private final GlassLook glass = new GlassLook(
         at -> GlassNetwork.CHANNEL.sendToServer(new GlassRequest(at)),
         System::nanoTime);
@@ -60,27 +52,14 @@ public class ClientProxy extends CommonProxy {
         EventBus bus = FMLCommonHandler.instance()
             .bus();
         bus.register(countdown);
-        bus.register(soloPause);
-        bus.register(sharedPause);
         if (Loader.isModLoaded("InGameInfoXML")) bus.register(new CountdownLine(countdown));
         if (Inspectors.registered()
             .isEmpty() && Loader.isModLoaded("NotEnoughItems")) HiddenGlass.hide(DayLibItems.inspectionGlass);
     }
 
     @Override
-    public TickbreakHold tickbreakHold(MinecraftServer server) {
-        boolean alone = server instanceof IntegratedServer solo && !solo.getPublic();
-        return alone ? soloPause.on(server) : super.tickbreakHold(server);
-    }
-
-    @Override
     public void receiveCountdown(int ticksLeft) {
         onClientThread(() -> countdown.receive(ticksLeft));
-    }
-
-    @Override
-    public void receiveHold(HoldMessage message) {
-        onClientThread(() -> sharedPause.receive(message));
     }
 
     @Override
