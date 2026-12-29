@@ -35,12 +35,4 @@ public final class Sight {
         if (value != null) state.put(name, value);
         return this;
     }
-
-    /** A name that stays the same after the entity was saved and loaded again. */
-    public static String nameOf(String kind, Entity entity) {
-        return kind + "-"
-            + entity.getUniqueID()
-                .toString()
-                .substring(0, 6);
-    }
 }
