@@ -1,0 +1,24 @@
+# Day Crafting Station, English
+
+# Heading above the list, followed by the number of chests
+daycraftingstation.storage=All storage (%s)
+
+# Tabs below the window, one for everything and one for each chest
+daycraftingstation.tab.all=All
+daycraftingstation.tab.all.tip=Everything around the station in one sorted list
+daycraftingstation.tab.used=%s of %s slots used
+daycraftingstation.unknown=Storage
+
+# Where the chest stands, seen from the player. The first word gets a capital letter: "Right, below"
+daycraftingstation.side.left=left
+daycraftingstation.side.right=right
+daycraftingstation.side.front=in front
+daycraftingstation.side.behind=behind
+daycraftingstation.side.below=below
+daycraftingstation.side.above=above
+
+# The chest that takes back what belongs nowhere else
+daycraftingstation.main=Main chest
+daycraftingstation.main.tip=Takes back what has no place in the other chests
+daycraftingstation.main.set=Right-click: make this the main chest
+daycraftingstation.main.unset=Right-click: no longer the main chest

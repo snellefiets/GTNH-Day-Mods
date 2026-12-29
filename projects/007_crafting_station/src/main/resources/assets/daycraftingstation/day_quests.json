@@ -1,0 +1,20 @@
+{
+  "order": 80,
+  "quests": [
+    {
+      "id": "crafting_station",
+      "name": "Everything Within Reach",
+      "icon": { "item": "TConstruct:CraftingStation" },
+      "text": [
+        "Your Crafting Station uses every chest that touches it, even diagonally. Shift-click the plus in NEI, and the ingredients come from all of them at once.",
+        "Each chest has a tab below the window, and All shows everything in one list. Right-click a tab to make it the main chest: it takes whatever has no place in the others.",
+        "Full buckets stack in its crafting grid, up to 16 in a slot, so one shift-click on the plus sets up several rounds. Everywhere else they still need a slot each.",
+        "Put a few chests around your station and open it."
+      ],
+      "open": "TConstruct:CraftingStation",
+      "rewards": [
+        { "item": "dreamcraft:CoinTechnicianI", "count": 5 }
+      ]
+    }
+  ]
+}
