@@ -6,6 +6,7 @@ Made from the guide by a script, so both always say the same. Change the guide, 
 
 | Field | Value |
 |---|---|
+| Page | https://www.curseforge.com/minecraft/mc-mods/day-crafting-station |
 | Name | Day Crafting Station |
 | Summary | For GregTech: New Horizons (GTNH): your Crafting Station from Tinkers' Construct uses every chest that touches it, even diagonally, not just one. |
 | Main category | Storage |

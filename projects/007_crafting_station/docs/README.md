@@ -42,4 +42,4 @@ of them at once.
 This mod adds no items.
 
 ---
-Version 0.3.1 · GTNH 2.9.3 · tested in singleplayer · [Changelog](CHANGELOG.md)
+Version 0.3.1 · GTNH 2.9.3 · tested in singleplayer · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/day-crafting-station) · [Changelog](CHANGELOG.md)
