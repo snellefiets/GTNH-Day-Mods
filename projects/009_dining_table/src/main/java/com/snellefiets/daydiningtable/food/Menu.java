@@ -45,12 +45,19 @@ public final class Menu {
         return values == null ? 0 : values.hunger;
     }
 
+    /** The same without Spice of Life, so what it gives as long as the player is not tired of it. */
+    private static int fullPoints(ItemStack stack) {
+        FoodValues values = ForeignFood.ask(stack, null, () -> AppleCoreAPI.accessor.getFoodValues(stack));
+        return values == null ? 0 : values.hunger;
+    }
+
     static List<Dish> of(IInventory table, EntityPlayer player) {
         History history = History.of(player);
         List<Dish> menu = new ArrayList<>();
         for (int slot = 0; slot < table.getSizeInventory(); slot++) {
             ItemStack stack = table.getStackInSlot(slot);
-            if (isFood(stack)) menu.add(new Dish(slot, points(stack, player), history.familiarity(stack)));
+            if (!isFood(stack)) continue;
+            menu.add(new Dish(slot, points(stack, player), fullPoints(stack), history.familiarity(stack)));
         }
         return menu;
     }

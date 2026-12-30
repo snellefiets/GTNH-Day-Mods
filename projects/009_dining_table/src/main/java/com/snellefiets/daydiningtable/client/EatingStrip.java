@@ -21,7 +21,9 @@ import com.snellefiets.daydiningtable.window.TableContainer;
 final class EatingStrip {
 
     private static final int PADDING = 4;
-    static final int TOP = TableContainer.STRIP_TOP + PADDING;
+    /** The buttons for the habits come first. */
+    static final int HABITS_TOP = TableContainer.STRIP_TOP + PADDING - 1;
+    static final int TOP = HABITS_TOP + HabitButtons.HEIGHT + 2;
     static final int BUTTON_WIDTH = 40;
     static final int BUTTON_HEIGHT = 20;
 

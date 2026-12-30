@@ -7,9 +7,12 @@ import net.minecraft.inventory.Container;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 
+import com.snellefiets.daydiningtable.food.EatingHabits;
 import com.snellefiets.daydiningtable.food.Meal;
 import com.snellefiets.daydiningtable.food.Menu;
 import com.snellefiets.daydiningtable.food.PlayerDiner;
+import com.snellefiets.daydiningtable.food.Ranking;
+import com.snellefiets.daydiningtable.food.Rotation;
 import com.snellefiets.daydiningtable.network.MealStatus;
 import com.snellefiets.daydiningtable.network.Network;
 import com.snellefiets.daydiningtable.table.TileDiningTable;
@@ -23,10 +26,15 @@ public final class TableContainer extends Container {
     /** Numbers of the buttons, this is how they arrive at the server. */
     public static final int EAT = 0;
     public static final int STOP = 1;
+    private static final int FIRST_ROTATION = 2;
+    private static final int FIRST_RANKING = FIRST_ROTATION + Rotation.values().length;
 
     /** The strip starts below the three rows of the chest and moves the inventory down by its height. */
     public static final int STRIP_TOP = 71;
-    public static final int STRIP_HEIGHT = 46;
+    public static final int STRIP_HEIGHT = 73;
+
+    /** Minecraft can send numbers to an open window, this mod needs only this one. */
+    private static final int HABITS = 0;
 
     private static final int COLUMNS = 9;
     private static final int ROWS = 3;
@@ -43,11 +51,13 @@ public final class TableContainer extends Container {
 
     private final EntityPlayer player;
     private final Meal meal;
+    /** Only on the server: what the player's side knows. */
+    private EatingHabits sentHabits;
 
     public TableContainer(EntityPlayer player, TileDiningTable table) {
         this.player = player;
         this.table = table;
-        this.meal = new Meal(table, new PlayerDiner(player));
+        this.meal = new Meal(table, new PlayerDiner(player), table::habits);
         InventoryPlayer inventory = player.inventory;
         for (int i = 0; i < TileDiningTable.SLOTS; i++) {
             addSlotToContainer(
@@ -73,10 +83,37 @@ public final class TableContainer extends Container {
             case EAT -> meal.start();
             case STOP -> meal.stop();
             default -> {
-                return false;
+                return changeHabits(button);
             }
         }
         return true;
+    }
+
+    public static int buttonOf(Rotation rotation) {
+        return FIRST_ROTATION + rotation.ordinal();
+    }
+
+    public static int buttonOf(Ranking ranking) {
+        return FIRST_RANKING + ranking.ordinal();
+    }
+
+    /** Returns whether there is such a button. */
+    private boolean changeHabits(int button) {
+        for (Rotation rotation : Rotation.values()) {
+            if (button != buttonOf(rotation)) continue;
+            table.setHabits(
+                table.habits()
+                    .with(rotation));
+            return true;
+        }
+        for (Ranking ranking : Ranking.values()) {
+            if (button != buttonOf(ranking)) continue;
+            table.setHabits(
+                table.habits()
+                    .with(ranking));
+            return true;
+        }
+        return false;
     }
 
     /** Runs on the server at least once per tick while the window is open. */
@@ -85,8 +122,23 @@ public final class TableContainer extends Container {
         if (player instanceof EntityPlayerMP playerOnServer) {
             meal.tick();
             if (meal.hasNews()) sendStatus(playerOnServer);
+            sendNewHabits(playerOnServer);
         }
         super.detectAndSendChanges();
+    }
+
+    /** Another player at the same table may have changed them. */
+    private void sendNewHabits(EntityPlayerMP playerOnServer) {
+        EatingHabits habits = table.habits();
+        if (habits.equals(sentHabits)) return;
+        sentHabits = habits;
+        playerOnServer.sendProgressBarUpdate(this, HABITS, habits.toNumber());
+    }
+
+    /** The player's side receives what {@link #sendNewHabits} has sent. */
+    @Override
+    public void updateProgressBar(int id, int value) {
+        if (id == HABITS) table.setHabits(EatingHabits.fromNumber(value));
     }
 
     private void sendStatus(EntityPlayerMP playerOnServer) {

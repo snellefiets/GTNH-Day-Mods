@@ -1,11 +1,16 @@
 package com.snellefiets.daydiningtable.food;
 
+import java.util.Comparator;
+
 /** How well a player knows a food. The table serves the unfamiliar first. */
 final class Familiarity {
 
     static final int NOT_RECENTLY = -1;
     /** For every food when nobody keeps a history. */
     static final Familiarity UNKNOWN = new Familiarity();
+
+    static final Comparator<Familiarity> RAREST_FIRST = Comparator.comparingInt((Familiarity f) -> f.count)
+        .thenComparing(f -> !f.neverEaten);
 
     /** How many of the last meals were this food. */
     final int count;

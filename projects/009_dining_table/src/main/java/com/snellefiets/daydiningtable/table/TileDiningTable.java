@@ -9,8 +9,11 @@ import net.minecraft.nbt.NBTTagList;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.common.util.Constants;
 
+import org.apache.commons.lang3.EnumUtils;
+
 import com.snellefiets.daydiningtable.DayDiningTable;
 import com.snellefiets.daydiningtable.DayDiningTableBlocks;
+import com.snellefiets.daydiningtable.food.EatingHabits;
 import com.snellefiets.daydiningtable.food.Menu;
 
 /**
@@ -28,6 +31,8 @@ public class TileDiningTable extends TileEntity implements IInventory {
     // These names are part of every saved world
     private static final String NBT_ITEMS = "Items";
     private static final String NBT_SLOT = "Slot";
+    private static final String NBT_ROTATION = "Rotation";
+    private static final String NBT_RANKING = "Ranking";
 
     private static final double REACH_SQUARED = 64;
     private static final int PICKUP_DELAY_TICKS = 10;
@@ -35,11 +40,21 @@ public class TileDiningTable extends TileEntity implements IInventory {
     private static final double EDGE = 0.1;
 
     private final ItemStack[] contents = new ItemStack[SLOTS];
+    private EatingHabits habits = EatingHabits.DEFAULT;
 
     /** It has nothing to do per tick. */
     @Override
     public boolean canUpdate() {
         return false;
+    }
+
+    public EatingHabits habits() {
+        return habits;
+    }
+
+    public void setHabits(EatingHabits newHabits) {
+        habits = newHabits;
+        markDirty();
     }
 
     // region Contents
@@ -144,6 +159,15 @@ public class TileDiningTable extends TileEntity implements IInventory {
             int slot = entry.getByte(NBT_SLOT);
             if (slot >= 0 && slot < SLOTS) contents[slot] = ItemStack.loadItemStackFromNBT(entry);
         }
+        habits = new EatingHabits(
+            saved(nbt, NBT_ROTATION, EatingHabits.DEFAULT.rotation),
+            saved(nbt, NBT_RANKING, EatingHabits.DEFAULT.ranking));
+    }
+
+    /** An older table has saved nothing, then its name is empty. */
+    private static <E extends Enum<E>> E saved(NBTTagCompound nbt, String key, E otherwise) {
+        E choice = EnumUtils.getEnum(otherwise.getDeclaringClass(), nbt.getString(key));
+        return choice == null ? otherwise : choice;
     }
 
     @Override
@@ -158,5 +182,7 @@ public class TileDiningTable extends TileEntity implements IInventory {
             list.appendTag(entry);
         }
         nbt.setTag(NBT_ITEMS, list);
+        nbt.setString(NBT_ROTATION, habits.rotation.name());
+        nbt.setString(NBT_RANKING, habits.ranking.name());
     }
 }

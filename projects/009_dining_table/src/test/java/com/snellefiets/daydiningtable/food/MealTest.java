@@ -26,7 +26,8 @@ class MealTest {
 
     private final InventoryBasic table = new InventoryBasic("table", false, 27);
     private final FakeDiner diner = new FakeDiner();
-    private final Meal meal = new Meal(table, diner);
+    private EatingHabits habits = EatingHabits.DEFAULT;
+    private final Meal meal = new Meal(table, diner, () -> habits);
 
     @BeforeAll
     static void startGame() {
@@ -254,6 +255,35 @@ class MealTest {
         assertFalse(meal.hasNews());
         pass(1);
         assertTrue(meal.hasNews());
+    }
+
+    @Test
+    void repeatsEveryFoodUntilItGivesLess() {
+        habits = new EatingHabits(Rotation.REPEAT_EACH, Ranking.STRONGEST);
+        diner.bitesUntilTired = 3;
+        diner.points.put(Items.carrot, 2);
+        diner.points.put(Items.bread, 3);
+        put(0, new ItemStack(Items.carrot, 10));
+        // In two slots: it is the food that counts, not the slot
+        put(1, new ItemStack(Items.bread, 2));
+        put(2, new ItemStack(Items.bread, 8));
+        meal.start();
+        pass(6 * FakeDiner.BITE_TICKS);
+        assertEquals(
+            Arrays.asList(Items.bread, Items.bread, Items.bread, Items.carrot, Items.carrot, Items.carrot),
+            diner.swallowed);
+    }
+
+    @Test
+    void newHabitsCountFromTheNextBite() {
+        diner.points.put(Items.bread, 5);
+        put(0, new ItemStack(Items.apple, 10));
+        put(1, new ItemStack(Items.bread, 10));
+        meal.start();
+        pass(10);
+        habits = new EatingHabits(Rotation.ONE_OF_EACH, Ranking.WEAKEST);
+        pass(2 * FakeDiner.BITE_TICKS);
+        assertEquals(Arrays.asList(Items.bread, Items.apple), diner.swallowed);
     }
 
     private void put(int slot, ItemStack stack) {

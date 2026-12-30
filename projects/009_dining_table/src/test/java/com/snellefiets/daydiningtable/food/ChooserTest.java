@@ -24,67 +24,140 @@ class ChooserTest {
     void rareFirst() {
         assertEquals(
             1,
-            choose(10, new Dish(0, 5, new Familiarity(3, 0, false)), new Dish(1, 1, new Familiarity(2, 19, false))));
+            choose(10, dish(0, 5, new Familiarity(3, 0, false)), dish(1, 1, new Familiarity(2, 19, false))));
     }
 
     @Test
     void newBeforeEatenLongAgo() {
         assertEquals(
             1,
-            choose(
-                10,
-                new Dish(0, 5, new Familiarity(0, NEVER, false)),
-                new Dish(1, 1, new Familiarity(0, NEVER, true))));
+            choose(10, dish(0, 5, new Familiarity(0, NEVER, false)), dish(1, 1, new Familiarity(0, NEVER, true))));
     }
 
     @Test
-    void olderWhenCountsAreEqual() {
-        assertEquals(
-            1,
-            choose(10, new Dish(0, 5, new Familiarity(2, 9, false)), new Dish(1, 1, new Familiarity(2, 4, false))));
+    void olderWhenEverythingElseIsEqual() {
+        assertEquals(1, choose(10, dish(0, 5, new Familiarity(2, 9, false)), dish(1, 5, new Familiarity(2, 4, false))));
     }
 
     @Test
     void otherwiseMorePointsAndThenTheFirstSlot() {
         assertEquals(
             1,
-            choose(
-                10,
-                new Dish(0, 2, new Familiarity(0, NEVER, true)),
-                new Dish(1, 6, new Familiarity(0, NEVER, true))));
+            choose(10, dish(0, 2, new Familiarity(0, NEVER, true)), dish(1, 6, new Familiarity(0, NEVER, true))));
         assertEquals(
             3,
-            choose(
-                10,
-                new Dish(5, 2, new Familiarity(0, NEVER, true)),
-                new Dish(3, 2, new Familiarity(0, NEVER, true))));
+            choose(10, dish(5, 2, new Familiarity(0, NEVER, true)), dish(3, 2, new Familiarity(0, NEVER, true))));
     }
 
     @Test
     void exactFit() {
-        assertEquals(0, choose(18, new Dish(0, 2, new Familiarity(0, NEVER, true))));
-        assertNull(Chooser.choose(Collections.singletonList(new Dish(0, 3, new Familiarity(0, NEVER, true))), 18));
+        assertEquals(0, choose(18, dish(0, 2, new Familiarity(0, NEVER, true))));
+        assertNull(choice(18, dish(0, 3, new Familiarity(0, NEVER, true))));
     }
 
     @Test
     void hugeOnlyOnAnEmptyStomach() {
-        List<Dish> menu = Collections.singletonList(new Dish(0, 30, new Familiarity(0, NEVER, true)));
-        assertNull(Chooser.choose(menu, 1));
-        assertEquals(0, Chooser.choose(menu, 0).slot);
+        List<Dish> menu = Collections.singletonList(dish(0, 30, new Familiarity(0, NEVER, true)));
+        assertNull(choice(1, menu.get(0)));
+        assertEquals(0, choose(0, menu.get(0)));
     }
 
     @Test
     void saysWhyNot() {
-        Dish useless = new Dish(0, 0, new Familiarity(9, 19, false));
-        Dish big = new Dish(1, 6, new Familiarity(0, NEVER, true));
+        Dish useless = dish(0, 0, new Familiarity(9, 19, false));
+        Dish big = dish(1, 6, new Familiarity(0, NEVER, true));
         assertEquals(MealState.EMPTY, Chooser.whyNot(Collections.emptyList()));
         assertEquals(MealState.NOTHING_HELPS, Chooser.whyNot(Collections.singletonList(useless)));
         assertEquals(MealState.TOO_BIG, Chooser.whyNot(Arrays.asList(useless, big)));
-        assertNull(Chooser.choose(Arrays.asList(useless, big), 18));
+        assertNull(choice(18, useless, big));
     }
 
     private static int choose(int hunger, Dish... menu) {
-        return Chooser.choose(Arrays.asList(menu), hunger).slot;
+        return choice(hunger, menu).slot;
+    }
+
+    private static Dish choice(int hunger, Dish... menu) {
+        return Chooser.choose(Arrays.asList(menu), hunger, EatingHabits.DEFAULT, new Random(1));
+    }
+
+    /** Food that still gives everything. */
+    private static Dish dish(int slot, int points, Familiarity familiarity) {
+        return new Dish(slot, points, points, familiarity);
+    }
+
+    private static int chooseAs(Rotation rotation, Ranking ranking, Dish... menu) {
+        return Chooser.choose(Arrays.asList(menu), 0, new EatingHabits(rotation, ranking), new Random(1)).slot;
+    }
+
+    // endregion
+
+    // region Habits
+
+    @Test
+    void rankingDecidesAmongEquallyRare() {
+        Dish weak = dish(0, 1, new Familiarity(1, 3, false));
+        Dish middle = dish(1, 4, new Familiarity(1, 0, false));
+        Dish strong = dish(2, 8, new Familiarity(1, 9, false));
+        assertEquals(2, chooseAs(Rotation.ONE_OF_EACH, Ranking.STRONGEST, weak, middle, strong));
+        assertEquals(0, chooseAs(Rotation.ONE_OF_EACH, Ranking.WEAKEST, weak, middle, strong));
+    }
+
+    @Test
+    void rareStaysFirstWhateverTheRanking() {
+        Dish rare = dish(0, 4, new Familiarity(0, NEVER, false));
+        Dish weak = dish(1, 1, new Familiarity(1, 0, false));
+        Dish strong = dish(2, 8, new Familiarity(1, 1, false));
+        for (Ranking ranking : Ranking.values()) {
+            assertEquals(0, chooseAs(Rotation.ONE_OF_EACH, ranking, strong, weak, rare), ranking.name());
+        }
+    }
+
+    @Test
+    void repeatStaysWithTheSameFoodWhateverTheRanking() {
+        Dish same = dish(1, 4, new Familiarity(3, 9, false)).afterEatingIt();
+        Dish weak = dish(0, 1, new Familiarity(0, NEVER, true));
+        Dish strong = dish(2, 8, new Familiarity(0, NEVER, true));
+        for (Ranking ranking : Ranking.values()) {
+            assertEquals(1, chooseAs(Rotation.REPEAT_EACH, ranking, strong, weak, same), ranking.name());
+        }
+    }
+
+    @Test
+    void repeatGoesOnAsSoonAsTheFoodGivesLess() {
+        Dish same = new Dish(1, 7, 8, new Familiarity(5, 9, false)).afterEatingIt();
+        Dish weak = dish(0, 1, new Familiarity(4, 0, false));
+        Dish middle = dish(2, 3, new Familiarity(4, 0, false));
+        assertEquals(2, chooseAs(Rotation.REPEAT_EACH, Ranking.STRONGEST, same, weak, middle));
+        assertEquals(0, chooseAs(Rotation.REPEAT_EACH, Ranking.WEAKEST, same, weak, middle));
+    }
+
+    @Test
+    void repeatDoesNotStayWhenEverythingIsWeakened() {
+        Dish same = new Dish(0, 3, 8, new Familiarity(7, 9, false)).afterEatingIt();
+        Dish other = new Dish(1, 5, 6, new Familiarity(5, 4, false));
+        assertEquals(1, chooseAs(Rotation.REPEAT_EACH, Ranking.STRONGEST, same, other));
+        assertEquals(0, chooseAs(Rotation.REPEAT_EACH, Ranking.WEAKEST, same, other));
+    }
+
+    @Test
+    void repeatLeavesWhatNoLongerFits() {
+        Dish same = dish(0, 6, new Familiarity(2, 9, false)).afterEatingIt();
+        Dish small = dish(1, 2, new Familiarity(2, 1, false));
+        EatingHabits habits = new EatingHabits(Rotation.REPEAT_EACH, Ranking.STRONGEST);
+        assertEquals(1, Chooser.choose(Arrays.asList(same, small), 16, habits, new Random(1)).slot);
+    }
+
+    @Test
+    void randomTakesEveryEqualFoodAboutEquallyOften() {
+        List<Dish> menu = new ArrayList<>();
+        for (int slot = 0; slot < 4; slot++) menu.add(dish(slot, 1 + slot, new Familiarity(1, slot, false)));
+        Random random = new Random(5);
+        for (Rotation rotation : Rotation.values()) {
+            int[] taken = new int[4];
+            EatingHabits habits = new EatingHabits(rotation, Ranking.RANDOM);
+            for (int i = 0; i < 4000; i++) taken[Chooser.choose(menu, 0, habits, random).slot]++;
+            for (int times : taken) assertEquals(1000, times, 150, () -> Arrays.toString(taken));
+        }
     }
 
     // endregion
@@ -98,6 +171,10 @@ class ChooserTest {
         final int[] eaten;
         final Deque<Integer> history = new ArrayDeque<>();
         final boolean[] eatenBefore;
+        final List<Integer> order = new ArrayList<>();
+        final Random random = new Random(3);
+        EatingHabits habits = EatingHabits.DEFAULT;
+        int last;
         int hunger;
         int wasted;
 
@@ -123,19 +200,23 @@ class ChooserTest {
                     Collections.frequency(list, i),
                     list.lastIndexOf(i),
                     !eatenBefore[i]);
-                menu.add(new Dish(i, points(i), familiarity));
+                Dish dish = new Dish(i, points(i), values[i], familiarity);
+                menu.add(i == last ? dish.afterEatingIt() : dish);
             }
             return menu;
         }
 
         MealState eat() {
+            last = -1;
             while (hunger < Chooser.FULL) {
                 List<Dish> menu = menu();
-                Dish choice = Chooser.choose(menu, hunger);
+                Dish choice = Chooser.choose(menu, hunger, habits, random);
                 if (choice == null) return Chooser.whyNot(menu);
                 wasted += Math.max(0, hunger + choice.points - Chooser.FULL);
                 hunger = Math.min(Chooser.FULL, hunger + choice.points);
                 eaten[choice.slot]++;
+                order.add(choice.slot);
+                last = choice.slot;
                 eatenBefore[choice.slot] = true;
                 history.addLast(choice.slot);
                 if (history.size() > 20) history.removeFirst();
@@ -145,12 +226,44 @@ class ChooserTest {
     }
 
     @Test
+    void repeatEatsEveryFoodUntilItGivesLess() {
+        // At the end only two points are missing. The three no longer fit, so the weakened two finishes
+        Eater eater = new Eater(1, 3, 2);
+        eater.habits = new EatingHabits(Rotation.REPEAT_EACH, Ranking.WEAKEST);
+        eater.eat();
+        assertEquals(Arrays.asList(0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 1, 2, 2), eater.order);
+    }
+
+    @Test
+    void strongestFirstRepeats() {
+        Eater eater = new Eater(1, 2, 3);
+        eater.habits = new EatingHabits(Rotation.REPEAT_EACH, Ranking.STRONGEST);
+        eater.eat();
+        assertEquals(Arrays.asList(2, 2, 2, 2, 2, 1, 1, 0), eater.order);
+    }
+
+    @Test
     void fiveBerriesAlwaysFillAndRunDownEvenly() {
+        for (Ranking ranking : new Ranking[] { Ranking.STRONGEST, Ranking.WEAKEST }) {
+            Eater eater = new Eater(1, 1, 1, 1, 1);
+            eater.habits = new EatingHabits(Rotation.ONE_OF_EACH, ranking);
+            for (int day = 1; day <= 50; day++) {
+                eater.hunger = 0;
+                assertEquals(MealState.FULL, eater.eat());
+                for (int count : eater.eaten) assertEquals(4 * day, count);
+            }
+        }
+    }
+
+    /** By chance a food can come twice before another one, but none falls behind for good. */
+    @Test
+    void fiveBerriesInRandomOrderStayNearlyEven() {
         Eater eater = new Eater(1, 1, 1, 1, 1);
+        eater.habits = new EatingHabits(Rotation.ONE_OF_EACH, Ranking.RANDOM);
         for (int day = 1; day <= 50; day++) {
             eater.hunger = 0;
             assertEquals(MealState.FULL, eater.eat());
-            for (int count : eater.eaten) assertEquals(4 * day, count);
+            for (int count : eater.eaten) assertEquals(4 * day, count, 8, () -> Arrays.toString(eater.eaten));
         }
     }
 
@@ -169,6 +282,7 @@ class ChooserTest {
             int[] values = new int[1 + random.nextInt(8)];
             for (int i = 0; i < values.length; i++) values[i] = 1 + random.nextInt(12);
             Eater eater = new Eater(values);
+            eater.habits = EatingHabits.fromNumber(round % 6);
             for (int meal = 0; meal < 20; meal++) {
                 eater.hunger = random.nextInt(Chooser.FULL);
                 MealState end = eater.eat();

@@ -36,6 +36,7 @@ public final class TableWindow extends GuiContainer {
     private static final int INVENTORY_TITLE_Y = 2;
     private static final int TEXT_COLOR = 0x404040;
     private static final int BUTTON_X = 7;
+    private static final int TOOLTIP_WIDTH = 170;
     /** Lies half transparent over everything that gives nothing right now. */
     private static final int GRAY = 0x90000000;
 
@@ -45,6 +46,7 @@ public final class TableWindow extends GuiContainer {
     private final TableContainer container;
     private final EatingStrip strip;
     private GuiButton button;
+    private HabitButtons habitButtons;
 
     private MealStatus shown;
     private int ticks;
@@ -63,21 +65,23 @@ public final class TableWindow extends GuiContainer {
     public void initGui() {
         super.initGui();
         button = new GuiButton(
-            0,
+            TableContainer.EAT,
             guiLeft + BUTTON_X,
             guiTop + EatingStrip.TOP,
             EatingStrip.BUTTON_WIDTH,
             EatingStrip.BUTTON_HEIGHT,
             "");
         buttonList.add(button);
+        habitButtons = new HabitButtons(container, guiLeft + BUTTON_X, guiTop + EatingStrip.HABITS_TOP);
+        buttonList.addAll(habitButtons.all);
         updateLabel();
         checkFood();
     }
 
     @Override
     protected void actionPerformed(GuiButton pressed) {
-        mc.playerController
-            .sendEnchantPacket(container.windowId, isEating() ? TableContainer.STOP : TableContainer.EAT);
+        int number = pressed == button && isEating() ? TableContainer.STOP : pressed.id;
+        mc.playerController.sendEnchantPacket(container.windowId, number);
     }
 
     @Override
@@ -143,6 +147,10 @@ public final class TableWindow extends GuiContainer {
         int y = mouseY - guiTop;
         ItemStack hovered = strip.itemAt(x, y);
         if (hovered != null) renderToolTip(hovered, x, y);
+        String explanation = habitButtons.explanationAt(mouseX, mouseY);
+        if (explanation != null) {
+            func_146283_a(fontRendererObj.listFormattedStringToWidth(explanation, TOOLTIP_WIDTH), x, y);
+        }
     }
 
     private void grayOut() {

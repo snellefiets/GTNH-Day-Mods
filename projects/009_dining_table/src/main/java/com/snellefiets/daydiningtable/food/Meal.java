@@ -3,6 +3,8 @@ package com.snellefiets.daydiningtable.food;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Random;
+import java.util.function.Supplier;
 
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
@@ -21,6 +23,8 @@ public final class Meal {
 
     private final IInventory table;
     private final Diner diner;
+    private final Supplier<EatingHabits> habits;
+    private final Random random = new Random();
 
     private MealState state = MealState.IDLE;
     /** One entry per kind, the stack size says how many there were. */
@@ -38,9 +42,11 @@ public final class Meal {
     private long lastTick;
     private boolean hasNews;
 
-    public Meal(IInventory table, Diner diner) {
+    /** Asks for the habits before every bite, so they may change during the meal. */
+    public Meal(IInventory table, Diner diner, Supplier<EatingHabits> habits) {
         this.table = table;
         this.diner = diner;
+        this.habits = habits;
     }
 
     public MealState state() {
@@ -111,7 +117,7 @@ public final class Meal {
             return;
         }
         List<Dish> menu = menu();
-        Dish choice = Chooser.choose(menu, diner.hunger());
+        Dish choice = Chooser.choose(menu, diner.hunger(), habits.get(), random);
         if (choice == null) {
             end(Chooser.whyNot(menu));
         } else {
@@ -121,12 +127,14 @@ public final class Meal {
 
     private List<Dish> menu() {
         List<Dish> menu = diner.menu(table);
-        menu.replaceAll(dish -> isIneffective(dish) ? new Dish(dish.slot, 0, dish.familiarity) : dish);
+        menu.replaceAll(this::inThisMeal);
         return menu;
     }
 
-    private boolean isIneffective(Dish dish) {
-        return SameFood.isAnyOf(table.getStackInSlot(dish.slot), ineffective);
+    private Dish inThisMeal(Dish dish) {
+        ItemStack food = table.getStackInSlot(dish.slot);
+        if (SameFood.isAnyOf(food, ineffective)) return dish.withoutEffect();
+        return SameFood.isSame(food, bite) ? dish.afterEatingIt() : dish;
     }
 
     private void startBite(int chosenSlot) {

@@ -1,6 +1,7 @@
 package com.snellefiets.daydiningtable.food;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -18,6 +19,8 @@ final class FakeDiner implements Diner {
     int hunger;
     int chewingSounds;
     Item forbidden;
+    /** After so many bites a food gives one point less. */
+    int bitesUntilTired = Integer.MAX_VALUE;
     /** What AppleCore promises. */
     final Map<Item, Integer> points = new HashMap<>();
     /** Food that breaks the promise. */
@@ -46,12 +49,17 @@ final class FakeDiner implements Diner {
         List<Dish> menu = new ArrayList<>();
         for (int slot = 0; slot < table.getSizeInventory(); slot++) {
             ItemStack stack = table.getStackInSlot(slot);
-            if (stack != null) menu.add(new Dish(slot, pointsOf(stack), Familiarity.UNKNOWN));
+            if (stack != null) menu.add(new Dish(slot, pointsOf(stack), fullPointsOf(stack), Familiarity.UNKNOWN));
         }
         return menu;
     }
 
     private int pointsOf(ItemStack stack) {
+        boolean tiredOfIt = Collections.frequency(swallowed, stack.getItem()) >= bitesUntilTired;
+        return fullPointsOf(stack) - (tiredOfIt ? 1 : 0);
+    }
+
+    private int fullPointsOf(ItemStack stack) {
         return points.getOrDefault(stack.getItem(), 1);
     }
 
@@ -67,8 +75,8 @@ final class FakeDiner implements Diner {
 
     @Override
     public ItemStack swallow(ItemStack bite) {
-        swallowed.add(bite.getItem());
         if (!withoutEffect.contains(bite.getItem())) hunger = Math.min(Chooser.FULL, hunger + pointsOf(bite));
+        swallowed.add(bite.getItem());
         return ItemStack.copyItemStack(leftovers.get(bite.getItem()));
     }
 

@@ -7,7 +7,8 @@
       "icon": { "item": "daydiningtable:dining_table" },
       "text": [
         "Eat the same food over and over, and it fills you less and less. The Dining Table keeps track of that for you.",
-        "Put in as many different foods as you have and press Eat. You eat one after the other, always what you had least often lately, and nothing goes to waste."
+        "Put in as many different foods as you have and press Eat. You eat one after the other, and nothing goes to waste.",
+        "The buttons above Eat decide the order: One of each takes turns, Repeat each stays with one food until it fills you less. Start with the Strongest, the Weakest or a Random one."
       ],
       "optional": [
         { "item": "minecraft:wooden_slab", "count": 3, "ore": "slabWood" },

@@ -1,5 +1,6 @@
 package com.snellefiets.daydiningtable.table;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -13,6 +14,9 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import com.snellefiets.daydiningtable.GameStandIn;
+import com.snellefiets.daydiningtable.food.EatingHabits;
+import com.snellefiets.daydiningtable.food.Ranking;
+import com.snellefiets.daydiningtable.food.Rotation;
 
 class TileDiningTableTest {
 
@@ -47,6 +51,36 @@ class TileDiningTableTest {
         TileDiningTable loaded = loaded(saved(table));
         for (int slot = 0; slot < 26; slot++) assertNull(loaded.getStackInSlot(slot));
         assertTrue(ItemStack.areItemStacksEqual(new ItemStack(Items.bread), loaded.getStackInSlot(26)));
+    }
+
+    @Test
+    void everyHabitSurvivesSaving() {
+        for (Rotation rotation : Rotation.values()) {
+            for (Ranking ranking : Ranking.values()) {
+                TileDiningTable table = new TileDiningTable();
+                table.setHabits(new EatingHabits(rotation, ranking));
+                assertEquals(new EatingHabits(rotation, ranking), loaded(saved(table)).habits());
+            }
+        }
+    }
+
+    /** The names are part of every saved world, so they are written out here on purpose. */
+    @Test
+    void savedHabitsAreReadByName() {
+        NBTTagCompound saved = saved(new TileDiningTable());
+        saved.setString("Rotation", "REPEAT_EACH");
+        saved.setString("Ranking", "RANDOM");
+        assertEquals(new EatingHabits(Rotation.REPEAT_EACH, Ranking.RANDOM), loaded(saved).habits());
+        saved.setString("Ranking", "SPICIEST");
+        assertEquals(new EatingHabits(Rotation.REPEAT_EACH, Ranking.STRONGEST), loaded(saved).habits());
+    }
+
+    @Test
+    void olderTablesGetTheDefault() {
+        NBTTagCompound saved = saved(new TileDiningTable());
+        saved.removeTag("Rotation");
+        saved.removeTag("Ranking");
+        assertEquals(EatingHabits.DEFAULT, loaded(saved).habits());
     }
 
     /** The names are part of every saved world, so they are written out here on purpose. */

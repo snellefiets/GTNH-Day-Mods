@@ -1,23 +1,15 @@
 package com.snellefiets.daydiningtable.food;
 
-import java.util.Comparator;
 import java.util.List;
+import java.util.Random;
 
 import org.jetbrains.annotations.Nullable;
 
-/** What is next? In turn everything that still helps and fits completely into the hunger. */
+/** What is next? Only what still helps and fits completely into the hunger, in the order the player has chosen. */
 public final class Chooser {
 
     /** The hunger bar has this many half drumsticks. */
     static final int FULL = 20;
-
-    private static final Comparator<Dish> ORDER = Comparator.comparingInt((Dish d) -> d.familiarity.count)
-        .thenComparing(d -> !d.familiarity.neverEaten)
-        .thenComparingInt(d -> d.familiarity.lastPosition)
-        .thenComparing(
-            Comparator.comparingInt((Dish d) -> d.points)
-                .reversed())
-        .thenComparingInt(d -> d.slot);
 
     private Chooser() {}
 
@@ -28,12 +20,12 @@ public final class Chooser {
 
     /** null = none of them, {@link #whyNot} tells the reason. */
     @Nullable
-    static Dish choose(List<Dish> menu, int hunger) {
+    static Dish choose(List<Dish> menu, int hunger, EatingHabits habits, Random random) {
         int room = FULL - hunger;
         return menu.stream()
             // What gives more than a whole bar only fits on a completely empty stomach
             .filter(d -> helps(d.points) && Math.min(d.points, FULL) <= room)
-            .min(ORDER)
+            .min(habits.order(random))
             .orElse(null);
     }
 
