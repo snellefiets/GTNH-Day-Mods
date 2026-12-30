@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.20.0
+
+- No changes for players.
+
 ## 0.17.0
 
 - No changes for players.

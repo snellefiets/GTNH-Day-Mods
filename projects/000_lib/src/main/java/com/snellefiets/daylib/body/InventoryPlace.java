@@ -34,4 +34,14 @@ abstract class InventoryPlace extends Place {
         inventory.setInventorySlotContents(slot, stack);
         inventory.markDirty();
     }
+
+    @Override
+    public boolean accepts(EntityPlayer player, int slot, ItemStack stack) {
+        return inventory(player).isItemValidForSlot(slot, stack);
+    }
+
+    @Override
+    public int stackLimit(EntityPlayer player, int slot) {
+        return inventory(player).getInventoryStackLimit();
+    }
 }

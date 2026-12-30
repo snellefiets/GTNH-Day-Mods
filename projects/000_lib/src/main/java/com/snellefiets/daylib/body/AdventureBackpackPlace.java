@@ -6,6 +6,7 @@ import net.minecraft.item.ItemStack;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.darkona.adventurebackpack.item.IBackWearableItem;
 import com.darkona.adventurebackpack.playerProperties.BackpackProperty;
 
 /** Adventure Backpack: the backpack, copter pack or jetpack on the back. */
@@ -32,6 +33,16 @@ final class AdventureBackpackPlace extends Place {
         if (back.getWearable() != null) back.executeWearableUnequipProtocol();
         back.setWearable(stack);
         if (stack != null) back.executeWearableEquipProtocol();
+    }
+
+    @Override
+    public boolean accepts(EntityPlayer player, int slot, ItemStack stack) {
+        return stack.getItem() instanceof IBackWearableItem;
+    }
+
+    @Override
+    public int stackLimit(EntityPlayer player, int slot) {
+        return ONE_ITEM;
     }
 
     @Override

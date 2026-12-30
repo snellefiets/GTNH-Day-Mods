@@ -3,6 +3,7 @@ package com.snellefiets.daylib;
 import net.minecraft.client.Minecraft;
 import net.minecraftforge.common.MinecraftForge;
 
+import com.snellefiets.daylib.client.EmptySlotIcons;
 import com.snellefiets.daylib.client.PowerUnitModel;
 import com.snellefiets.daylib.glass.Inspectors;
 import com.snellefiets.daylib.glass.client.GlassBox;
@@ -37,6 +38,7 @@ public class ClientProxy extends CommonProxy {
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
         PowerUnitModel.register();
+        EmptySlotIcons.register();
     }
 
     @Override

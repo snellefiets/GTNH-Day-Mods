@@ -57,6 +57,17 @@ public final class GuardedPlace {
         }, null);
     }
 
+    /** No for no item, for a slot that does not exist and after a failure. */
+    public boolean accepts(int slot, @Nullable ItemStack stack) {
+        if (stack == null || !exists(slot)) return false;
+        return ask(() -> place.accepts(player, slot, stack), false);
+    }
+
+    /** One item if the slot cannot say. */
+    public int stackLimit(int slot) {
+        return exists(slot) ? ask(() -> place.stackLimit(player, slot), Place.ONE_ITEM) : Place.ONE_ITEM;
+    }
+
     /** Returns true if the player does not have the item anymore. */
     public boolean takeOff(int slot) {
         boolean clean = change(slot, null);
@@ -77,6 +88,10 @@ public final class GuardedPlace {
             place.sync(player);
             return null;
         }, null);
+    }
+
+    private boolean exists(int slot) {
+        return slot >= 0 && slot < slotCount();
     }
 
     /** Returns false after a failure. It may have come before or after the change, only the slot itself knows. */

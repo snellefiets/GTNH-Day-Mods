@@ -5,30 +5,32 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 
 /** Slots without a player. It can fail at every single step, just like another mod. */
-final class FakePlace extends Place {
+public final class FakePlace extends Place {
 
-    enum Step {
+    public enum Step {
         COUNT,
         GET,
         CAN_TAKE_OFF,
         BEFORE_SET,
         AFTER_SET,
+        ACCEPTS,
         SYNC
     }
 
-    final ItemStack[] slots;
+    public final ItemStack[] slots;
     Step failing;
     /** From this slot on. COUNT and SYNC do not know a slot, they always fail. */
     int failingFrom;
     Throwable failure = new IllegalStateException("broken on purpose");
-    boolean cursed;
+    public boolean cursed;
+    public int synced;
 
-    FakePlace(String id, ItemStack... slots) {
+    public FakePlace(String id, ItemStack... slots) {
         super(id);
         this.slots = slots;
     }
 
-    void failAt(Step step, int fromSlot, Throwable how) {
+    public void failAt(Step step, int fromSlot, Throwable how) {
         failing = step;
         failingFrom = fromSlot;
         failure = how;
@@ -66,7 +68,14 @@ final class FakePlace extends Place {
     }
 
     @Override
+    public boolean accepts(EntityPlayer player, int slot, ItemStack stack) {
+        step(Step.ACCEPTS, slot);
+        return true;
+    }
+
+    @Override
     public void sync(EntityPlayerMP player) {
         step(Step.SYNC, Integer.MAX_VALUE);
+        synced++;
     }
 }

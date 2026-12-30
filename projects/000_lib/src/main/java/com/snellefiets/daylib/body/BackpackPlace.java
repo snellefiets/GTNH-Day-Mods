@@ -17,6 +17,7 @@ final class BackpackPlace extends Place {
     private final Constructor<?> openSave;
     private final Method getBackpack;
     private final Method setBackpack;
+    private final Class<?> backpackItem;
 
     BackpackPlace() throws ReflectiveOperationException {
         super(PlaceIds.BACKPACK);
@@ -24,6 +25,17 @@ final class BackpackPlace extends Place {
         openSave = save.getConstructor(EntityPlayer.class);
         getBackpack = save.getMethod("getPersonalBackpack");
         setBackpack = save.getMethod("setPersonalBackpack", ItemStack.class);
+        backpackItem = Class.forName("de.eydamos.backpack.item.ItemBackpackBase");
+    }
+
+    @Override
+    public boolean accepts(EntityPlayer player, int slot, ItemStack stack) {
+        return backpackItem.isInstance(stack.getItem());
+    }
+
+    @Override
+    public int stackLimit(EntityPlayer player, int slot) {
+        return ONE_ITEM;
     }
 
     @Override

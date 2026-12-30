@@ -1,5 +1,6 @@
 package com.snellefiets.daylib.api.control;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
@@ -24,6 +25,11 @@ public interface IWorldPart {
     Map<String, String> events();
 
     List<WorldCommand> commands();
+
+    /** What can be asked about this part, none unless it says otherwise. */
+    default List<WorldQuestion> questions() {
+        return Collections.emptyList();
+    }
 
     /** Always the same ones: each remembers how it was in the beginning. */
     List<WorldSetting> settings();

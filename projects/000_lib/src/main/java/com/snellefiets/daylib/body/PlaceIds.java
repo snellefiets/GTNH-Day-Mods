@@ -14,5 +14,11 @@ public final class PlaceIds {
     public static final String COSMETIC_ARMOR = "cosmeticarmor";
     public static final String AETHER = "aether";
 
+    // Slots with a meaning of their own
+    /** Backhand appends the off hand to the slots of {@link #MAIN}. */
+    public static final int OFF_HAND_SLOT = 36;
+    /** The slot of {@link #TINKERS} for the knapsack, its contents are {@link #KNAPSACK}. */
+    public static final int TINKERS_KNAPSACK_SLOT = 2;
+
     private PlaceIds() {}
 }
