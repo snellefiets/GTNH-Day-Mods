@@ -50,6 +50,28 @@ public final class BucketHandler {
         }
     }
 
+    /**
+     * Takes from this block and then from around it, the same way as a bucket, but it is content with less.
+     *
+     * @return steps that are out of the world now, at most {@code max}
+     */
+    public static int collect(World world, int x, int y, int z, int max) {
+        LiquidFlow flow = LiquidFlow.of(world);
+        FlowingLiquid liquid = flow == null ? null : flow.liquidAt(x, y, z);
+        if (liquid == null) {
+            return 0;
+        }
+        FlowWorld view = flow.view(liquid);
+        BucketFilling filling = BucketFilling.gather(view, x, y, z, RANGE, max);
+        int taken = view.take(x, y, z, max);
+        if (taken == 0) {
+            filling.putBack();
+        } else {
+            filling.wake(flow.rules);
+        }
+        return taken;
+    }
+
     /** Is there already liquid of the same kind here? Only then the mod takes care of the emptying. */
     public static boolean isSameLiquid(World world, int x, int y, int z, Block contents) {
         FlowingLiquid liquid = FlowingLiquids.of(contents);

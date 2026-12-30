@@ -35,7 +35,8 @@
       "icon": { "item": "daywaterflows:mop_bucket" },
       "text": [
         "Water really flows here, and there is only so much of it. What a normal bucket leaves behind is a job for the Mop Bucket.",
-        "Right-click picks up everything in that block, as much as still fits. The number on it shows how full it is, 8 is the most. Sneak and right-click to pour everything out again, also into a tank.",
+        "Right-click picks up what is there and around it, until the bucket is full. Then its slot lights up. The number shows how much is inside, 8 is the most. Hold the sprint key to take only that one block.",
+        "Sneak and right-click to pour everything out again, also into a tank.",
         "[note]Note: Nothing happens? Water Flows may be switched off in this world. Look in the Mod Options under Day Water Flows.[/note]"
       ],
       "optional": [

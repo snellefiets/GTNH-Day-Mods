@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.12.0
+
+- The Mop Bucket now picks up what is around the block you click, too, until it is full. Hold the sprint key to take only that
+  one block. Sneak-right-click still pours everything out.
+- A full Mop Bucket stands out: its slot gets a frame and a light background.
+- Needs Day Lib 0.21.0 or newer.
+
 ## 0.11.0
 
 - New: water and creosote seep slowly past blocks with gaps, such as pipes, fences, ladders and open doors. Full blocks,

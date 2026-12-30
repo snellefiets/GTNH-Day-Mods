@@ -36,14 +36,27 @@ final class MopClick {
         side = ForgeDirection.getOrientation(target.sideHit);
     }
 
+    /** As much from this block and from around it as still fits in. */
+    MopContents mopUpAround(MopContents before) {
+        FlowingLiquid liquid = fitting(before);
+        int taken = liquid == null ? 0 : BucketHandler.collect(world, x, y, z, before.room());
+        return taken == 0 ? before : before.plus(liquid.name, taken);
+    }
+
     /** As much from exactly this block as still fits in. */
-    MopContents mopUp(MopContents before) {
-        FlowingLiquid liquid = FlowingLiquids.of(world.getBlock(x, y, z));
-        if (liquid == null || !FlowSwitches.isSwitchedOn(liquid) || !before.fits(liquid.name) || !mayEdit(x, y, z)) {
-            return before;
-        }
-        LiquidAmount taken = WorldLiquid.take(world, x, y, z, before.room());
+    MopContents mopUpHere(MopContents before) {
+        LiquidAmount taken = fitting(before) == null ? LiquidAmount.EMPTY
+            : WorldLiquid.take(world, x, y, z, before.room());
         return taken.isEmpty() ? before : before.plus(taken.name(), taken.steps());
+    }
+
+    /** The liquid in this block, {@code null} if nothing of it may go into the bucket. */
+    private FlowingLiquid fitting(MopContents before) {
+        FlowingLiquid liquid = FlowingLiquids.of(world.getBlock(x, y, z));
+        boolean fits = liquid != null && FlowSwitches.isSwitchedOn(liquid)
+            && before.fits(liquid.name)
+            && mayEdit(x, y, z);
+        return fits ? liquid : null;
     }
 
     /** Into a tank, into the liquid in view or in front of the ground or the wall. */

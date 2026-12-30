@@ -2,6 +2,8 @@ package com.snellefiets.daywaterflows.mop;
 
 import java.util.List;
 
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.settings.GameSettings;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
@@ -27,8 +29,9 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /**
- * A right-click picks up everything in one block, as far as it fits. While sneaking it pours everything out again. For
- * Forge it is not a container, otherwise a machine would take any number of L from it, and odd amounts would remain.
+ * A right-click collects from one block and around it until it is full, with {@link OneBlockKey} only from that block.
+ * While sneaking it pours everything out again. For Forge it is not a container, otherwise a machine would take any
+ * number of L from it, and odd amounts would remain.
  */
 public class ItemMopBucket extends Item {
 
@@ -66,13 +69,19 @@ public class ItemMopBucket extends Item {
         if (target != null && target.typeOfHit == MovingObjectPosition.MovingObjectType.BLOCK
             && world.canMineBlock(player, target.blockX, target.blockY, target.blockZ)) {
             MopContents before = contents(bucket);
-            MopClick click = new MopClick(world, player, bucket, target);
-            MopContents after = player.isSneaking() ? click.pourOut(before) : click.mopUp(before);
+            MopContents after = click(new MopClick(world, player, bucket, target), player, before);
             if (after != before) {
                 write(bucket, after);
             }
         }
         return bucket;
+    }
+
+    private static MopContents click(MopClick click, EntityPlayer player, MopContents before) {
+        if (player.isSneaking()) {
+            return click.pourOut(before);
+        }
+        return OneBlockKey.isHeldBy(player) ? click.mopUpHere(before) : click.mopUpAround(before);
     }
 
     /** Minecraft itself hits full blocks, partial ones are found by the search of the normal bucket. */
@@ -91,6 +100,10 @@ public class ItemMopBucket extends Item {
         return contents.isEmpty() ? null : String.valueOf(contents.steps);
     }
 
+    public static boolean isFull(ItemStack bucket) {
+        return contents(bucket).isFull();
+    }
+
     @Override
     @SideOnly(Side.CLIENT)
     public void addInformation(ItemStack bucket, EntityPlayer player, List<String> lines, boolean advanced) {
@@ -103,7 +116,13 @@ public class ItemMopBucket extends Item {
                     contents.steps,
                     contents.liters()));
         lines.add(StatCollector.translateToLocal(TEXT + "help1"));
-        lines.add(StatCollector.translateToLocal(TEXT + "help2"));
+        lines.add(StatCollector.translateToLocalFormatted(TEXT + "help2", OneBlockKey.displayName()));
+        lines.add(StatCollector.translateToLocalFormatted(TEXT + "help3", sneakKey()));
+    }
+
+    @SideOnly(Side.CLIENT)
+    private static String sneakKey() {
+        return GameSettings.getKeyDisplayString(Minecraft.getMinecraft().gameSettings.keyBindSneak.getKeyCode());
     }
 
     private static String displayName(String liquid) {

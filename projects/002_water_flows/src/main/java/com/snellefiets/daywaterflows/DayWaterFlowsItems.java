@@ -1,6 +1,7 @@
 package com.snellefiets.daywaterflows;
 
 import com.snellefiets.daywaterflows.mop.ItemMopBucket;
+import com.snellefiets.daywaterflows.mop.OneBlockKey;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 
@@ -14,6 +15,7 @@ public final class DayWaterFlowsItems {
     private DayWaterFlowsItems() {}
 
     static void register() {
+        OneBlockKey.register();
         mopBucket = new ItemMopBucket(MOP_BUCKET);
         GameRegistry.registerItem(mopBucket, MOP_BUCKET);
     }

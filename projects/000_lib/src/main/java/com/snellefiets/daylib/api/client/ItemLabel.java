@@ -1,9 +1,11 @@
 package com.snellefiets.daylib.api.client;
 
 import java.util.function.Function;
+import java.util.function.Predicate;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
+import net.minecraft.client.gui.Gui;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.entity.RenderItem;
 import net.minecraft.item.Item;
@@ -27,12 +29,18 @@ public final class ItemLabel implements IItemRenderer {
     private static final int ICON = 16;
     private static final int COLOR = 0x55FFFF;
     private static final int OUTLINE = 0x000000;
+    private static final int MARK_BACKGROUND = 0x4455FFFF;
+    private static final int MARK_FRAME = 0xFF55FFFF;
+    /** The mark is drawn at half size, so that its frame is as thin as a line of the text. */
+    private static final int MARK_SIZE = 2 * ICON;
 
     private final RenderItem icons = new RenderItem();
     private final Function<ItemStack, String> text;
+    private final Predicate<ItemStack> isFull;
 
-    private ItemLabel(Function<ItemStack, String> text) {
+    private ItemLabel(Function<ItemStack, String> text, Predicate<ItemStack> isFull) {
         this.text = text;
+        this.isFull = isFull;
     }
 
     /**
@@ -41,7 +49,16 @@ public final class ItemLabel implements IItemRenderer {
      * @param text what stands on this stack, {@code null} for nothing. It is asked whenever the item is drawn
      */
     public static void register(Item item, Function<ItemStack, String> text) {
-        MinecraftForgeClient.registerItemRenderer(item, new ItemLabel(text));
+        register(item, text, stack -> false);
+    }
+
+    /**
+     * The same, and a full one stands out: behind its picture lies a thin frame with a soft background.
+     *
+     * @param isFull is asked like the text, but only if there is one
+     */
+    public static void register(Item item, Function<ItemStack, String> text, Predicate<ItemStack> isFull) {
+        MinecraftForgeClient.registerItemRenderer(item, new ItemLabel(text, isFull));
     }
 
     /** Without a text Minecraft draws the item itself. */
@@ -62,6 +79,9 @@ public final class ItemLabel implements IItemRenderer {
         GL11.glEnable(GL11.GL_BLEND);
         GL11.glEnable(GL11.GL_ALPHA_TEST);
         OpenGlHelper.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA, GL11.GL_ONE, GL11.GL_ZERO);
+        if (isFull.test(stack)) {
+            drawMark();
+        }
         Item item = stack.getItem();
         int layers = item.getRenderPasses(stack.getItemDamage());
         for (int layer = 0; layer < layers; layer++) {
@@ -72,6 +92,20 @@ public final class ItemLabel implements IItemRenderer {
         if (!blending) {
             GL11.glDisable(GL11.GL_BLEND);
         }
+    }
+
+    private static void drawMark() {
+        GL11.glPushMatrix();
+        GL11.glScalef(0.5F, 0.5F, 1);
+        Gui.drawRect(0, 0, MARK_SIZE, MARK_SIZE, MARK_BACKGROUND);
+        Gui.drawRect(0, 0, MARK_SIZE, 1, MARK_FRAME);
+        Gui.drawRect(0, MARK_SIZE - 1, MARK_SIZE, MARK_SIZE, MARK_FRAME);
+        Gui.drawRect(0, 1, 1, MARK_SIZE - 1, MARK_FRAME);
+        Gui.drawRect(MARK_SIZE - 1, 1, MARK_SIZE, MARK_SIZE - 1, MARK_FRAME);
+        GL11.glPopMatrix();
+        // drawRect leaves its color and switches the blending off
+        GL11.glColor4f(1, 1, 1, 1);
+        GL11.glEnable(GL11.GL_BLEND);
     }
 
     /** Half size, at the bottom in the middle, with an outline, so that it can be read on any picture. */

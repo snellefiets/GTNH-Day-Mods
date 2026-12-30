@@ -49,6 +49,10 @@ public final class MopContents {
         return steps == 0;
     }
 
+    boolean isFull() {
+        return room() == 0;
+    }
+
     public int liters() {
         return steps * WorldLiquid.LITERS_PER_STEP;
     }

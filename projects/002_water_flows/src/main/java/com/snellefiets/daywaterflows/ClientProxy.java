@@ -27,7 +27,7 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void init(FMLInitializationEvent event) {
         super.init(event);
-        ItemLabel.register(DayWaterFlowsItems.mopBucket, ItemMopBucket::label);
+        ItemLabel.register(DayWaterFlowsItems.mopBucket, ItemMopBucket::label, ItemMopBucket::isFull);
         registerOnBothBuses(new WorldFlowPrompt());
     }
 

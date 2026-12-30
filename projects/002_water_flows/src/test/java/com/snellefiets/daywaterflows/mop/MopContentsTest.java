@@ -37,6 +37,9 @@ class MopContentsTest {
         MopContents full = contents.plus(WATER, contents.room());
         assertEquals(8, full.steps);
         assertEquals(0, full.room());
+        assertTrue(full.isFull());
+        assertFalse(contents.isFull());
+        assertFalse(MopContents.EMPTY.isFull());
         assertEquals(8, MopContents.EMPTY.room());
     }
 

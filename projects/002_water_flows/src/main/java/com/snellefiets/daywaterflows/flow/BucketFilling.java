@@ -9,8 +9,8 @@ import it.unimi.dsi.fastutil.longs.LongArrayList;
 
 /**
  * An empty bucket only takes a full block. If there is enough around it, the clicked block gets what it is missing from
- * there. If that is not enough, it goes on outwards through connected liquid on request. Does not know Minecraft, only
- * {@link IRuleWorld}.
+ * there. If that is not enough, it goes on outwards through connected liquid on request. A mop bucket gathers the same
+ * way. Does not know Minecraft, only {@link IRuleWorld}.
  */
 public final class BucketFilling {
 
@@ -51,25 +51,50 @@ public final class BucketFilling {
      */
     public static BucketFilling begin(IRuleWorld world, int x, int y, int z, int range) {
         BucketFilling filling = new BucketFilling(world, x, y, z);
-        int here = world.level(x, y, z);
-        int sum = here;
-        for (int i = 0; i < DX.length; i++) {
-            sum += Math.max(0, filling.before.getInt(i));
-        }
-        if (here > 0 && sum < IRuleWorld.FULL && range > 0) {
-            sum += filling.searchOn(range, IRuleWorld.FULL - sum);
-        }
-        if (here <= 0 || sum < IRuleWorld.FULL) {
+        if (filling.search(range, IRuleWorld.FULL) < IRuleWorld.FULL) {
             return null;
         }
-        for (int missing = IRuleWorld.FULL - here; missing > 0; missing--) {
-            if (!filling.takeOne()) {
-                // Someone allows no changes here
-                filling.putBack();
-                return null;
-            }
+        filling.fillUpTo(IRuleWorld.FULL);
+        if (world.level(x, y, z) < IRuleWorld.FULL) {
+            // Someone allows no changes here
+            filling.putBack();
+            return null;
         }
         return filling;
+    }
+
+    /**
+     * For whoever is content with less. Afterwards the block holds what was wanted, or everything there is within
+     * reach.
+     *
+     * @param range as in {@link #begin}
+     */
+    public static BucketFilling gather(IRuleWorld world, int x, int y, int z, int range, int wanted) {
+        BucketFilling filling = new BucketFilling(world, x, y, z);
+        if (filling.search(range, wanted) > 0) {
+            filling.fillUpTo(wanted);
+        }
+        return filling;
+    }
+
+    /** @return steps within reach, no further than it takes for the wanted ones. 0 if there is nothing right here */
+    private int search(int range, int wanted) {
+        int sum = world.level(x, y, z);
+        if (sum <= 0) {
+            return 0;
+        }
+        for (int i = 0; i < DX.length; i++) {
+            sum += Math.max(0, before.getInt(i));
+        }
+        return sum < wanted ? sum + searchOn(range, wanted - sum) : sum;
+    }
+
+    /** Stops early if nothing is left, or if someone allows no changes. */
+    private void fillUpTo(int wanted) {
+        int missing = wanted - world.level(x, y, z);
+        while (missing > 0 && takeOne()) {
+            missing--;
+        }
     }
 
     /**

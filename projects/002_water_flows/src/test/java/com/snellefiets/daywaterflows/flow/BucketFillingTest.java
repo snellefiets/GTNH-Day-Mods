@@ -233,19 +233,7 @@ class BucketFillingTest {
         Random random = new Random(5);
         int[] counts = new int[3];
         for (int attempt = 0; attempt < 4_000; attempt++) {
-            TestWorld world = new TestWorld(7, 3, 7, attempt);
-            int wet = 10 + random.nextInt(80);
-            int walls = random.nextInt(40);
-            int max = 1 + random.nextInt(3);
-            for (int x = 0; x < 7; x++) {
-                for (int y = 0; y < 3; y++) {
-                    for (int z = 0; z < 7; z++) {
-                        int roll = random.nextInt(100);
-                        world.set(x, y, z, roll < wet ? 1 + random.nextInt(max) : roll < wet + walls ? WALL : 0);
-                    }
-                }
-            }
-            world.set(3, 1, 3, 1);
+            TestWorld world = patchyWorld(random, attempt);
             int range = random.nextInt(5);
             int[] before = world.all();
             boolean near = count(world, 0) >= FULL;
@@ -264,6 +252,78 @@ class BucketFillingTest {
         assertTrue(
             counts[0] > 200 && counts[1] > 200 && counts[2] > 200,
             counts[0] + " " + counts[1] + " " + counts[2]);
+    }
+
+    /** Water, walls and dry spots at random, always with 1/8 in the middle. */
+    private static TestWorld patchyWorld(Random random, int seed) {
+        TestWorld world = new TestWorld(7, 3, 7, seed);
+        int wet = 10 + random.nextInt(80);
+        int walls = random.nextInt(40);
+        int max = 1 + random.nextInt(3);
+        for (int x = 0; x < 7; x++) {
+            for (int y = 0; y < 3; y++) {
+                for (int z = 0; z < 7; z++) {
+                    int roll = random.nextInt(100);
+                    world.set(x, y, z, roll < wet ? 1 + random.nextInt(max) : roll < wet + walls ? WALL : 0);
+                }
+            }
+        }
+        world.set(3, 1, 3, 1);
+        return world;
+    }
+
+    // The mop bucket, content with less -------------------------------------------------------
+
+    /** Three blocks with 1/8 each, a bucket gets nothing here. */
+    @Test
+    void gathersAWholePuddle() {
+        TestWorld world = new TestWorld(3, 1, 1);
+        world.fill(0, 1, 1);
+        BucketFilling.gather(world, 0, 0, 0, 8, FULL);
+        assertArrayEquals(new int[] { 3, 0, 0 }, world.all());
+    }
+
+    /** What is wanted is there already, so nothing around it moves. */
+    @Test
+    void theClickedBlockComesFirst() {
+        TestWorld world = new TestWorld(3, 1, 1);
+        world.fill(0, 1, 4);
+        BucketFilling.gather(world, 1, 0, 0, 8, 3);
+        assertArrayEquals(new int[] { 4, 4, 4 }, world.all());
+        BucketFilling.gather(world, 1, 0, 0, 8, 5);
+        assertEquals(5, world.level(1, 0, 0));
+        assertEquals(12, world.sum());
+    }
+
+    @Test
+    void gathersNothingAtADrySpot() {
+        TestWorld world = new TestWorld(3, 1, 1);
+        world.set(0, 0, 0, 5);
+        int[] before = world.all();
+        BucketFilling.gather(world, 1, 0, 0, 8, FULL);
+        assertArrayEquals(before, world.all());
+    }
+
+    /** Against the same second calculation as the bucket. Nothing gets lost, and putting back restores everything. */
+    @Test
+    void gathersEverythingWithinReach() {
+        Random random = new Random(6);
+        int partial = 0;
+        for (int attempt = 0; attempt < 4_000; attempt++) {
+            TestWorld world = patchyWorld(random, attempt);
+            int range = random.nextInt(5);
+            int wanted = 1 + random.nextInt(FULL);
+            int within = Math.max(count(world, 0), count(world, range));
+            int[] before = world.all();
+            long sum = world.sum();
+            BucketFilling filling = BucketFilling.gather(world, 3, 1, 3, range, wanted);
+            assertEquals(Math.min(wanted, within), world.level(3, 1, 3), "attempt " + attempt);
+            assertEquals(sum, world.sum());
+            partial += within < wanted ? 1 : 0;
+            filling.putBack();
+            assertArrayEquals(before, world.all());
+        }
+        assertTrue(partial > 200, "partial: " + partial);
     }
 
     /** Everything near, plus everything wet that is connected within at most this many steps. */

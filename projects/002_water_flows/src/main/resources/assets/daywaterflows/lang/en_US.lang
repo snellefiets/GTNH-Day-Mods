@@ -65,8 +65,9 @@ tile.daywaterflows.pipe_end.wrench=A wrench turns the opening
 item.daywaterflows.mop_bucket.name=Mop Bucket
 daywaterflows.mop_bucket.empty=Empty
 daywaterflows.mop_bucket.contents=%1$s: %2$s/8 (%3$s L)
-daywaterflows.mop_bucket.help1=Right-click: pick up everything in that block, up to 8/8
-daywaterflows.mop_bucket.help2=Sneak + right-click: pour everything out, also into tanks
+daywaterflows.mop_bucket.help1=Right-click: pick up liquid from here and around it, up to 8/8
+daywaterflows.mop_bucket.help2=%1$s + right-click: only from that block
+daywaterflows.mop_bucket.help3=%1$s + right-click: pour everything out, also into tanks
 
 # What fluid intake and outlet are doing
 daywaterflows.pipe.off=Switched off
