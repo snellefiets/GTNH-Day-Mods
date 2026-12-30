@@ -84,16 +84,16 @@ final class CalledRide {
     // region On the way
 
     /**
-     * Something is in the way.
+     * Something is in the way, of a call or of a ride with its rider to a button.
      *
      * @return false if there is no other route
      */
-    boolean takeOtherRoute() {
+    boolean takeOtherRoute(StopPoint to, State state) {
         Track track = map().searchAgain(ride.lastStop().rail);
-        if (track == null || !track.has(button)) return false;
-        RouteFinder.FoundRoute found = findRoute(track, button, ride::isFree);
+        if (track == null || !track.has(to)) return false;
+        RouteFinder.FoundRoute found = findRoute(track, to, ride::isFree);
         if (found == null || !canDrive(found, track)) return false;
-        ride.changeTo(State.CALLED, journey.take(found, track));
+        ride.changeTo(state, journey.take(found, track));
         return true;
     }
 

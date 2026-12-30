@@ -39,8 +39,8 @@ final class Creeping {
                 .loadedPowerUnits(track);
     }
 
-    /** A new ride begins, and somebody has checked that there is enough steam. */
-    void beginCall() {
+    /** A new ride to a button begins, and somebody has checked that there is enough steam. */
+    void beginCheckedRide() {
         steam.startAnew();
         atLowest = false;
     }

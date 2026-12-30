@@ -6,6 +6,7 @@ import java.util.List;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.ChatComponentTranslation;
+import net.minecraft.util.IChatComponent;
 
 import com.snellefiets.daylib.api.IdleReason;
 import com.snellefiets.daylift.DayLiftConfig;
@@ -111,9 +112,25 @@ public final class StructureReport {
 
     /** Writes everything that is missing into the player's chat, one below the other. */
     public void tell(EntityPlayer player) {
-        for (Line line : lines) {
-            player.addChatComponentMessage(new ChatComponentTranslation(line.finding.langKey(), line.values()));
-        }
+        for (Line line : lines) player.addChatComponentMessage(message(line));
+    }
+
+    /** The first thing that keeps the lift from driving, null if nothing does. */
+    public IChatComponent reason() {
+        return lines.stream()
+            .filter(line -> line.finding.preventsRide() || blocked && line.finding == Finding.LANE_BLOCKED)
+            .findFirst()
+            .map(StructureReport::message)
+            .orElse(null);
+    }
+
+    public boolean has(Finding finding) {
+        return lines.stream()
+            .anyMatch(line -> line.finding == finding);
+    }
+
+    private static IChatComponent message(Line line) {
+        return new ChatComponentTranslation(line.finding.langKey(), line.values());
     }
 
     /**

@@ -7,10 +7,12 @@ import java.util.List;
 import java.util.Map;
 
 import net.minecraft.entity.Entity;
+import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.ChunkCoordIntPair;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
+import net.minecraft.world.chunk.Chunk;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.event.world.ChunkEvent;
 import net.minecraftforge.event.world.WorldEvent;
@@ -89,6 +91,38 @@ public final class TrackMap {
     public Track at(BlockPos pos) {
         Track track = tracks.get(pos);
         return track == null || track.isOutdated() ? searchAgain(pos) : track;
+    }
+
+    /** Every track with a button at most this far from the spot, as far as the chunks there are loaded. */
+    public List<Track> near(BlockPos spot, int radius) {
+        List<Track> found = new ArrayList<>();
+        for (BlockPos button : buttonsNear(spot, radius)) {
+            Track track = at(button);
+            if (track != null && !found.contains(track)) found.add(track);
+        }
+        return found;
+    }
+
+    private List<BlockPos> buttonsNear(BlockPos spot, int radius) {
+        List<BlockPos> found = new ArrayList<>();
+        for (int x = spot.x - radius >> 4; x <= spot.x + radius >> 4; x++) {
+            for (int z = spot.z - radius >> 4; z <= spot.z + radius >> 4; z++) {
+                boolean isThere = world.getChunkProvider()
+                    .chunkExists(x, z);
+                if (isThere) addButtons(world.getChunkFromChunkCoords(x, z), spot, radius, found);
+            }
+        }
+        return found;
+    }
+
+    private static void addButtons(Chunk chunk, BlockPos spot, int radius, List<BlockPos> found) {
+        for (Object value : chunk.chunkTileEntityMap.values()) {
+            if (!(value instanceof ICallButton)) continue;
+            TileEntity tile = (TileEntity) value;
+            if (tile.getDistanceFrom(spot.x + 0.5, spot.y + 0.5, spot.z + 0.5) <= (double) radius * radius) {
+                found.add(new BlockPos(tile.xCoord, tile.yCoord, tile.zCoord));
+            }
+        }
     }
 
     /** Searches the track at this spot, even if it is known. What was never seen before gets loaded for a moment. */

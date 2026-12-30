@@ -1,8 +1,12 @@
 package com.snellefiets.daylift.platform;
 
 import java.util.List;
+import java.util.function.Consumer;
 
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.util.ChatComponentTranslation;
+import net.minecraft.util.IChatComponent;
 import net.minecraft.world.World;
 
 import com.snellefiets.daylift.ride.RideRules;
@@ -19,7 +23,8 @@ import com.snellefiets.daylift.track.TrackMap;
 import com.snellefiets.daylift.track.TrackPowerUnit;
 
 /**
- * What happens when someone presses the button: load everything needed, check, report, send it off. Only on the server.
+ * Sends a platform to a button, pressed or asked for by its rider: load everything needed, check, report, send it off.
+ * Only on the server.
  */
 public final class Calling {
 
@@ -58,18 +63,74 @@ public final class Calling {
         calling.temporaryChunks.release();
     }
 
+    /**
+     * The rider of a platform wants to go to this button. The same rules hold as for a call.
+     *
+     * @return null if it is on its way or already there, otherwise why not
+     */
+    public static IChatComponent carry(EntityPlayerMP rider, StopPoint button) {
+        if (!(rider.ridingEntity instanceof EntityPlatform platform)) return refusal(Finding.NOT_ON_PLATFORM);
+        World world = platform.worldObj;
+        Ride ride = platform.ride();
+        Track track = TrackMap.of(world)
+            .searchAgain(button.rail);
+        boolean isButtonThere = track != null && track.buttons()
+            .contains(button);
+        if (!isButtonThere) return refusal(Finding.NO_BUTTON);
+        if (!track.has(ride.lastStop())) return refusal(Finding.NOT_ON_PLATFORM);
+        if (ride.standsAt(button)) return null;
+        Calling calling = new Calling(world, button, track);
+        IChatComponent reason = calling.checkAndCarry(platform);
+        calling.temporaryChunks.release();
+        return reason;
+    }
+
+    private static IChatComponent refusal(Finding finding) {
+        return new ChatComponentTranslation(finding.langKey());
+    }
+
     private void checkAndCall(EntityPlayer player) {
-        map.platforms()
-            .fetch(track, temporaryChunks);
-        map.cleanUpButtons(track);
+        fetchPlatforms();
         EntityPlatform platform = onlyPlatform();
         boolean isHereAlready = platform != null && platform.ride()
             .standsAt(button);
         if (isHereAlready) return;
-        for (TrackPowerUnit powerUnit : map.powerUnits(track)) temporaryChunks.load(Chunks.of(powerUnit.pos));
-        StructureReport report = StructureChecker.check(world, track);
-        if (platform != null) tryToCall(platform, report);
+        StructureReport report = checkStructure();
+        if (platform != null) {
+            if (platform.isOccupied()) report.add(Finding.OCCUPIED);
+            tryToSend(
+                platform,
+                report,
+                found -> platform.ride()
+                    .call(button, found, track));
+        }
         report.tell(player);
+    }
+
+    private IChatComponent checkAndCarry(EntityPlatform platform) {
+        fetchPlatforms();
+        StructureReport report = checkStructure();
+        boolean isSecondPlayerThere = platform.plate()
+            .hasSecondPlayer();
+        if (isSecondPlayerThere) report.add(Finding.OCCUPIED);
+        tryToSend(
+            platform,
+            report,
+            found -> platform.ride()
+                .control()
+                .carry(button, found, track));
+        return report.reason();
+    }
+
+    private void fetchPlatforms() {
+        map.platforms()
+            .fetch(track, temporaryChunks);
+        map.cleanUpButtons(track);
+    }
+
+    private StructureReport checkStructure() {
+        for (TrackPowerUnit powerUnit : map.powerUnits(track)) temporaryChunks.load(Chunks.of(powerUnit.pos));
+        return StructureChecker.check(world, track);
     }
 
     private EntityPlatform onlyPlatform() {
@@ -79,21 +140,20 @@ public final class Calling {
     }
 
     /** What is in the way comes into the report. If there is nothing, it sets off. */
-    private void tryToCall(EntityPlatform platform, StructureReport report) {
-        Ride ride = platform.ride();
-        if (platform.isOccupied()) report.add(Finding.OCCUPIED);
-        RouteFinder.FoundRoute found = freeRoute(ride.call());
+    private void tryToSend(EntityPlatform platform, StructureReport report, Consumer<RouteFinder.FoundRoute> setOff) {
+        CalledRide call = platform.ride()
+            .call();
+        RouteFinder.FoundRoute found = freeRoute(call);
         if (found == null) {
-            nameObstacle(ride.call(), report);
+            nameObstacle(call, report);
             return;
         }
         report.ignoreLane();
         long available = SteamSupply.available(map.loadedPowerUnits(track));
         report.checkSteam(liters(available), liters(SteamSupply.neededFor(found.length)));
         if (!report.isReady()) return;
-        if (ride.call()
-            .canDrive(found, track)) {
-            ride.call(button, found, track);
+        if (call.canDrive(found, track)) {
+            setOff.accept(found);
         } else {
             report.add(Finding.TOO_FAR_AWAY);
         }

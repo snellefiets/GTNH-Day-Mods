@@ -27,6 +27,7 @@ daylift.structure.not_enough_steam=not enough steam: %s of %s L
 daylift.structure.length=Track: %s of %s rails
 daylift.structure.no_way=No free way to this button
 daylift.structure.too_far_away=The platform is too far away, chunk loading is disabled
+daylift.structure.not_on_platform=Not on the platform of this lift
 daylift.rule.shift=Hold Shift for building rules
 daylift.rule.fuehrungsschiene.1=Runs up a wall, along a wall or in the floor
 daylift.rule.fuehrungsschiene.2=Right-click the track to add one at its end, it turns by itself

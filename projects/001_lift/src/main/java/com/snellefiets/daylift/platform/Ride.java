@@ -151,7 +151,7 @@ public final class Ride {
     /** A call is a ride with a fixed route. Whether it works has been checked by {@link Calling}. */
     void call(StopPoint button, RouteFinder.FoundRoute found, Track track) {
         stillOnTheWay = false;
-        creeping.beginCall();
+        creeping.beginCheckedRide();
         // The button of the last call goes out
         if (isCalled()) changeTo(State.COASTING, journey.target());
         call.begin(button);
@@ -168,14 +168,15 @@ public final class Ride {
     }
 
     /**
-     * On the way something blocks the lane. A call takes another route if there is one. All others stop flush in front
-     * of it.
+     * On the way something blocks the lane. A ride to a button takes another route if there is one. All others stop
+     * flush in front of it.
      *
      * @param lastFree the last place where it can stand
      * @return false if it stays here in this tick
      */
     boolean obstacleAfter(double lastFree) {
-        if (isCalled() && call.takeOtherRoute()) return false;
+        StopPoint button = isCalled() ? call.button() : control.destination();
+        if (button != null && call.takeOtherRoute(button, state)) return false;
         changeTo(isCalled() ? State.COASTING : state, lastFree);
         return true;
     }
@@ -218,7 +219,7 @@ public final class Ride {
         return journey.lastStop().point;
     }
 
-    boolean standsAt(StopPoint stopPoint) {
+    public boolean standsAt(StopPoint stopPoint) {
         // In an inner corner it stands in front of both rails at once
         return isStanding() && stopPoint.inFront()
             .equals(lastStop().inFront());

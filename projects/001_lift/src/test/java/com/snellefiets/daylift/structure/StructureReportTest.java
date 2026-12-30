@@ -3,6 +3,7 @@ package com.snellefiets.daylift.structure;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
@@ -10,6 +11,9 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
+
+import net.minecraft.util.ChatComponentTranslation;
+import net.minecraft.util.IChatComponent;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -220,6 +224,19 @@ class StructureReportTest {
 
     private static StructureReport check(int rails, int platforms, List<TrackPowerUnit> powerUnits) {
         return StructureReport.evaluate(rails, platforms, powerUnits, LANE_FREE);
+    }
+
+    @Test
+    void theReasonIsTheFirstThingThatKeepsItFromDriving() {
+        assertNull(check(10, 1, powerUnits(IdleReason.NONE)).reason());
+        assertEquals("daylift.structure.no_platform", key(check(10, 0, powerUnits(IdleReason.NONE)).reason()));
+        StructureReport blocked = check(10, 1, powerUnits(IdleReason.NONE));
+        blocked.markBlocked(new BlockPos(4, 5, 6));
+        assertEquals("daylift.structure.lane_blocked", key(blocked.reason()));
+    }
+
+    private static String key(IChatComponent reason) {
+        return ((ChatComponentTranslation) reason).getKey();
     }
 
     private static List<TrackPowerUnit> powerUnits(IdleReason... idleReasons) {

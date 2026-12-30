@@ -15,6 +15,8 @@ public final class KeyDriver {
     private final Keys keys = new Keys();
     /** Does the view of the rider turn along at wall corners? Everyone decides that for themselves. */
     private boolean turnsAlong;
+    /** Where it goes without a key, null if the keys lead. */
+    private StopPoint destination;
 
     public KeyDriver(Journey journey) {
         this.journey = journey;
@@ -41,6 +43,7 @@ public final class KeyDriver {
     public void stopFollowing() {
         keys.drivesWith(null);
         journey.stopFollowingKey();
+        destination = null;
     }
 
     /** What is still pressed only counts again once it is pressed anew. */
@@ -62,6 +65,36 @@ public final class KeyDriver {
 
     private float yaw(Keys.Press press, double viewTurn) {
         return turnsAlong ? press.yawAt(viewTurn) : press.yaw;
+    }
+
+    // endregion
+    // region Heading for a stop
+
+    /**
+     * From now on it drives this route. What is held right now does not count.
+     *
+     * @return the place on the route where it goes to
+     */
+    public double headFor(StopPoint stopPoint, RouteFinder.FoundRoute found, Track track) {
+        forgetKeys();
+        stopFollowing();
+        double target = journey.take(found, track);
+        journey.startHere();
+        destination = stopPoint;
+        return target;
+    }
+
+    /** The stop that it drives to without a key, null if there is none. */
+    public StopPoint destination() {
+        return destination;
+    }
+
+    /**
+     * Does a report of the keys change the running ride? On the way to a stop only a newly pressed key does, letting go
+     * means nothing there.
+     */
+    public boolean changesRide(boolean isKeyNew) {
+        return isKeyNew || destination == null;
     }
 
     // endregion

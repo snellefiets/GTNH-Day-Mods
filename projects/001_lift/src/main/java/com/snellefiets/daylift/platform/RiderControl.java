@@ -8,10 +8,12 @@ import com.snellefiets.daylift.ride.Journey;
 import com.snellefiets.daylift.ride.Key;
 import com.snellefiets.daylift.ride.KeyDriver;
 import com.snellefiets.daylift.ride.RiderInput;
+import com.snellefiets.daylift.ride.RouteFinder;
 import com.snellefiets.daylift.ride.State;
 import com.snellefiets.daylift.structure.Finding;
 import com.snellefiets.daylift.structure.StructureChecker;
 import com.snellefiets.daylift.structure.StructureReport;
+import com.snellefiets.daylift.track.StopPoint;
 import com.snellefiets.daylift.track.Track;
 import com.snellefiets.daylift.track.TrackMap;
 
@@ -52,6 +54,25 @@ final class RiderControl {
     /** The key it follows right now, or null. */
     Key leading() {
         return driver.leading();
+    }
+
+    /** The stop that it drives to without a key, null if there is none. */
+    StopPoint destination() {
+        return driver.destination();
+    }
+
+    /** A ride to a button without keys. Whether it works has been checked by {@link Calling}. */
+    void carry(StopPoint button, RouteFinder.FoundRoute found, Track track) {
+        // They may have got on in this very tick
+        checkRider();
+        dismountsSoon = false;
+        ride.creeping()
+            .beginCheckedRide();
+        ride.drive()
+            .stopWaiting();
+        ride.changeTo(State.DRIVING, driver.headFor(button, found, track));
+        ride.sync()
+            .sync();
     }
 
     // region Mounting and dismounting
@@ -115,7 +136,7 @@ final class RiderControl {
             return;
         }
         if (newKey) dismountsSoon = false;
-        if (ride.state() == State.DRIVING) adjustRoute(input.seen);
+        if (ride.state() == State.DRIVING && driver.changesRide(newKey)) adjustRoute(input.seen);
         if (newKey) tellWhyItStays();
         // Not only in the next tick: when the game hangs for a moment, the release arrives in this one too
         boolean mayStart = ride.state() != State.DRIVING && ride.state() != State.CALLED;

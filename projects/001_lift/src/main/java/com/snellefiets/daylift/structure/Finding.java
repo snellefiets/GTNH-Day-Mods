@@ -27,7 +27,9 @@ public enum Finding {
     /** With count: present, allowed. Always shown at the button. */
     LENGTH,
     NO_WAY,
-    TOO_FAR_AWAY;
+    TOO_FAR_AWAY,
+    /** Only told to a rider who asks for a stop. */
+    NOT_ON_PLATFORM;
 
     /** Does this keep the lift from driving? */
     boolean preventsRide() {
