@@ -1,0 +1,32 @@
+/*
+ * Dependencies of this mod. Versions come from the manifest of the pack version this is built for, GTNH 2.9.3:
+ * https://raw.githubusercontent.com/GTNewHorizons/DreamAssemblerXXL/HEAD/releases/manifests/2.9.3.json
+ */
+// Day Lib from this repo, build it first. Its version is only in its own gradle.properties
+def daylib = new Properties()
+file("../../000_lib/gradle.properties").withInputStream { daylib.load(it) }
+
+dependencies {
+    // The Tickbreak, the moment in which the animals decide
+    implementation(files("../../000_lib/build/libs/daylib-${daylib.modVersion}-dev.jar"))
+
+    // Config and the page under Mod Options
+    implementation("com.github.GTNewHorizons:GTNHLib:0.11.60:dev")
+
+    // Which cables and pipes hurt a bird. The mod also runs without it
+    compileOnly("com.github.GTNewHorizons:GT5-Unofficial:5.09.54.279:dev")
+
+    // GregTech was built with slightly older versions. What counts here are the ones in the pack
+    constraints {
+        compileOnly("com.github.GTNewHorizons:ModularUI2:2.3.99-1.7.10")
+        compileOnly("com.github.GTNewHorizons:StructureLib:1.4.47")
+        compileOnly("com.github.GTNewHorizons:waila:1.19.37")
+    }
+
+    testImplementation(platform("org.junit:junit-bom:5.14.1"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+// The convention plugin must not replace the version of the pack by a newer one
+configurations.compileClasspath.resolutionStrategy.force("com.github.GTNewHorizons:GTNHLib:0.11.60")

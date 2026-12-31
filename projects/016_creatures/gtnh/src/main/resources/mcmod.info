@@ -1,0 +1,21 @@
+{
+  "modListVersion": 2,
+  "modList": [{
+    "modid": "${modId}",
+    "name": "${modName}",
+    "description": "Creatures that act on their own needs instead of a fixed routine. Squirrels climb trees, give each other room, visit your base out of curiosity, raise their young and grow old. They bury nuts for bad times, and some of the forgotten ones become trees. Hares graze in the meadows and run in zigzags, and mice scurry from flower to flower. All three look for food, move on when it runs out and only have young where there is enough left. Now and then a fox comes by and hunts them, and nobody else. It stalks, sprints and pounces, and whoever notices it in time hides, runs or climbs a tree. What it leaves behind lies there for a while and feeds the crows. An owl sleeps in the crown of a tree and hunts mice at night. Deer live in small groups at the edge of the forest, and when one of them leaps away, all of them do. At dusk the hedgehog sets out, and nobody gets past its spines. At rivers and lakes an otter dives for fish, eats them on its back and drifts along. Robins, blue tits and crows land on roofs, fences and machines and move on after a while. The two small ones scold the fox and warn everybody. Sometimes wild geese pass high above. Animals and monsters of other mods stay unchanged.",
+    "version": "${modVersion}",
+    "mcversion": "${minecraftVersion}",
+    "url": "",
+    "updateUrl": "",
+    "authorList": ["Snellefiets"],
+    "credits": "",
+    "logoFile": "",
+    "screenshots": [],
+    "parent": "",
+    "requiredMods": [],
+    "dependencies": [],
+    "dependants": [],
+    "useDependencyInformation": false
+  }]
+}

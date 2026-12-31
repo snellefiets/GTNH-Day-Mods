@@ -1,0 +1,9 @@
+{
+  "robin": { "category": "neutral", "sounds": ["robin1", "robin2", "robin3"] },
+  "blue_tit": { "category": "neutral", "sounds": ["blue_tit1", "blue_tit2", "blue_tit3"] },
+  "crow": { "category": "neutral", "sounds": ["crow1", "crow2", "crow3"] },
+  "owl": { "category": "neutral", "sounds": ["owl1", "owl2", "owl3"] },
+  "robin_alarm": { "category": "neutral", "sounds": ["robin_alarm1", "robin_alarm2", "robin_alarm3"] },
+  "blue_tit_alarm": { "category": "neutral", "sounds": ["blue_tit_alarm1", "blue_tit_alarm2", "blue_tit_alarm3"] },
+  "wild_goose": { "category": "neutral", "sounds": ["wild_goose1", "wild_goose2", "wild_goose3"] }
+}
