@@ -3,7 +3,7 @@
 > Squirrels, deer, foxes, otters, owls and other animals that look for food, hunt, hide and raise their young.
 
 A squirrel buries a nut, a robin scolds, and somewhere a fox lies flat in the grass. Day Creatures MC adds squirrels, hares,
-mice, hedgehogs, deer, otters, foxes, owls, robins, blue tits and crows to plain Minecraft, and wild geese that pass high
+mice, hedgehogs, deer, otters, foxes, owls, robins, blue tits and crows to Minecraft, and wild geese that pass high
 above. They warn each other, raise their young and grow old. They come by themselves, a few at a time, and some visit your
 base.
 
@@ -43,7 +43,7 @@ base.
 - **Minecraft 26.4.1** (required).
 - **Fabric Loader 0.20.1 or newer** (required).
 
-No Fabric API needed. Not for GregTech: New Horizons.
+No Fabric API needed.
 
 ## Items in this mod
 
