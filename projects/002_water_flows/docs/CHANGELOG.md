@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.13.0
+
+- New: Long Distance Waterflow. A lake that is connected to the sea fills up again, even far away and around many corners. Now
+  and then messengers set off from a place that is not full, follow the water up to 10,000 blocks, and where they find clearly
+  more of it, both sides share. No water is created or lost.
+- It only reaches as far as the world is loaded, and it is on in existing worlds, too.
+- New settings under “Near and far”: switch it off, let the messengers zigzag or follow the shore, and choose how many there
+  are, how far they go, how many rings of neighbors share and how often they set off.
+- `/water` also tells how many messengers were sent and how many brought water.
+
 ## 0.12.0
 
 - The Mop Bucket now picks up what is around the block you click, too, until it is full. Hold the sprint key to take only that

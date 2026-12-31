@@ -16,7 +16,7 @@ public final class Sides {
 
     private Sides() {}
 
-    static int opposite(int side) {
+    public static int opposite(int side) {
         return side ^ 1;
     }
 }

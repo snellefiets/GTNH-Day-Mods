@@ -15,6 +15,7 @@ import com.snellefiets.daywaterflows.config.DisplacementConfig;
 import com.snellefiets.daywaterflows.config.FlowConfig;
 import com.snellefiets.daywaterflows.config.GapsConfig;
 import com.snellefiets.daywaterflows.config.LiquidsConfig;
+import com.snellefiets.daywaterflows.config.MessengerConfig;
 import com.snellefiets.daywaterflows.config.PerformanceConfig;
 import com.snellefiets.daywaterflows.config.PipeConfig;
 import com.snellefiets.daywaterflows.config.PumpConfig;
@@ -46,6 +47,7 @@ public class CommonProxy {
         ConfigurationManager.registerConfig(FlowConfig.class);
         ConfigurationManager.registerConfig(SealingConfig.class);
         ConfigurationManager.registerConfig(ControlTickerConfig.class);
+        ConfigurationManager.registerConfig(MessengerConfig.class);
         ConfigurationManager.registerConfig(PerformanceConfig.class);
         ConfigurationManager.registerConfig(SwitchConfig.class);
         ConfigurationManager.registerConfig(DisplacementConfig.class);
