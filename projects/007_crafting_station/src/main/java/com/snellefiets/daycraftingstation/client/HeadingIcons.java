@@ -1,5 +1,6 @@
 package com.snellefiets.daycraftingstation.client;
 
+import java.util.Comparator;
 import java.util.List;
 
 import net.minecraft.client.Minecraft;
@@ -48,7 +49,7 @@ public final class HeadingIcons extends WindowPart {
         if (!(window instanceof CraftingStationGui)) return;
         if (!(window.inventorySlots instanceof StationContainer station)) return;
         Tab tab = station.storage == null ? null : station.storage.headingTab();
-        Slot first = tab == null ? null : firstSlot(station);
+        Slot first = tab == null ? null : topLeftSlot(station);
         if (first == null) return;
         int nameWidth = Minecraft.getMinecraft().fontRenderer.getStringWidth(tab.title);
         int x = window.guiLeft + first.xDisplayPosition + nameWidth + GAP;
@@ -56,12 +57,17 @@ public final class HeadingIcons extends WindowPart {
         Layer.onWindow(() -> IconRow.draw(shown(tab.marks), x, y, SIZE));
     }
 
-    /** Tinkers does not tell where its chest area is. The slots know it. */
+    /**
+     * Tinkers does not tell where its chest area is. The slots know it, but the first one in the list can stand
+     * anywhere.
+     */
     @Nullable
-    private static Slot firstSlot(StationContainer station) {
-        for (Slot slot : station.inventorySlots) {
-            if (slot instanceof ChestSlot && slot.func_111238_b()) return slot;
-        }
-        return null;
+    private static Slot topLeftSlot(StationContainer station) {
+        return station.inventorySlots.stream()
+            .filter(slot -> slot instanceof ChestSlot && slot.func_111238_b())
+            .min(
+                Comparator.<Slot>comparingInt(slot -> slot.yDisplayPosition)
+                    .thenComparingInt(slot -> slot.xDisplayPosition))
+            .orElse(null);
     }
 }

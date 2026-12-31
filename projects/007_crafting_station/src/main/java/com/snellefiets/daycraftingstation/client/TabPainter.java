@@ -80,7 +80,7 @@ final class TabPainter {
             int number = index == 0 ? CombinedStorage.NONE : tabs.get(index - 1).number;
             Look look = index == hoveredIndex ? Look.HOVERED : Look.CLOSED;
             if (number == openTab) look = Look.OPEN;
-            drawBox(places.at(index), look, places.isInFirstRow(index));
+            drawBox(places.at(index), look, places.hangsOnWindow(index));
             if (index == 0) drawWord(places.at(index), look);
         }
     }

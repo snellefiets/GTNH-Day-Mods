@@ -34,7 +34,8 @@ public final class TabBar extends WindowPart {
     }
 
     private static TabPlaces places(GuiContainer window) {
-        return new TabPlaces(window.width, window.height, tabs(window).size());
+        Rectangle4i area = new Rectangle4i(window.guiLeft, window.guiTop, window.xSize, window.ySize);
+        return new TabPlaces(window.width, window.height, area, tabs(window).size());
     }
 
     /** Index 0 is all together, after that come the chests. */
@@ -77,7 +78,7 @@ public final class TabBar extends WindowPart {
         int number = index == 0 ? CombinedStorage.NONE : tabs(window).get(index - 1).number;
         if (mouseButton == LEFT && number != station.openTab()) {
             station.selectTab(number);
-            ((CraftingStationGui) window).updateChest();
+            ChestArea.renew((CraftingStationGui) window);
             playClickSound();
         } else if (mouseButton == RIGHT && index > 0) {
             station.selectMainChest(number == station.mainChest() ? CombinedStorage.NONE : number);
