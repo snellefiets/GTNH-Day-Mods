@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "${modId}",
+  "version": "${modVersion}",
+  "name": "${modName}",
+  "description": "Creatures for plain Minecraft that act on their own needs instead of a fixed routine.",
+  "authors": ["Snellefiets"],
+  "contact": {
+    "homepage": "https://github.com/snellefiets"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "mixins": ["daycreaturesmc.mixins.json"],
+  "depends": {
+    "fabricloader": ">=${loaderVersion}",
+    "minecraft": "${minecraftVersion}",
+    "java": ">=25"
+  }
+}

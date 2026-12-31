@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "package": "com.snellefiets.daycreatures.hook",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "BuiltInPackSourceMixin",
+    "BuiltInRegistriesMixin",
+    "CreativeModeTabMixin",
+    "DefaultAttributesMixin",
+    "EntityCallbacksMixin",
+    "ServerLevelMixin"
+  ],
+  "client": [
+    "client.EntityRenderersMixin",
+    "client.MinecraftMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

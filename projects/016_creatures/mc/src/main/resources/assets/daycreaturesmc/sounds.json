@@ -1,0 +1,51 @@
+{
+  "robin": {
+    "sounds": [
+      "daycreaturesmc:robin1",
+      "daycreaturesmc:robin2",
+      "daycreaturesmc:robin3"
+    ]
+  },
+  "blue_tit": {
+    "sounds": [
+      "daycreaturesmc:blue_tit1",
+      "daycreaturesmc:blue_tit2",
+      "daycreaturesmc:blue_tit3"
+    ]
+  },
+  "crow": {
+    "sounds": [
+      "daycreaturesmc:crow1",
+      "daycreaturesmc:crow2",
+      "daycreaturesmc:crow3"
+    ]
+  },
+  "owl": {
+    "sounds": [
+      "daycreaturesmc:owl1",
+      "daycreaturesmc:owl2",
+      "daycreaturesmc:owl3"
+    ]
+  },
+  "robin_alarm": {
+    "sounds": [
+      "daycreaturesmc:robin_alarm1",
+      "daycreaturesmc:robin_alarm2",
+      "daycreaturesmc:robin_alarm3"
+    ]
+  },
+  "blue_tit_alarm": {
+    "sounds": [
+      "daycreaturesmc:blue_tit_alarm1",
+      "daycreaturesmc:blue_tit_alarm2",
+      "daycreaturesmc:blue_tit_alarm3"
+    ]
+  },
+  "wild_goose": {
+    "sounds": [
+      "daycreaturesmc:wild_goose1",
+      "daycreaturesmc:wild_goose2",
+      "daycreaturesmc:wild_goose3"
+    ]
+  }
+}
