@@ -4,7 +4,7 @@
 daycraftingstation.storage=全部存储（%s）
 
 # Tabs below the window, one for everything and one for each chest
-daycraftingstation.tab.all=全部
+daycraftingstation.tab.all=全
 daycraftingstation.tab.all.tip=将合成站周围的所有物品汇总为一个有序列表
 daycraftingstation.tab.used=已使用 %s / %s 个槽位
 daycraftingstation.unknown=存储容器
