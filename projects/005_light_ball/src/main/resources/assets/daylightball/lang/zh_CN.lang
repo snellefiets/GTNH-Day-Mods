@@ -1,0 +1,5 @@
+# Day Light Ball, Simplified Chinese. One line per key: tile.daylightball.example.name=Example
+
+item.daylightball.light_ball.name=照明球
+item.daylightball.light_ball.tooltip.1=右键点击投掷
+item.daylightball.light_ball.tooltip.2=在你重新拾起前会一直发光

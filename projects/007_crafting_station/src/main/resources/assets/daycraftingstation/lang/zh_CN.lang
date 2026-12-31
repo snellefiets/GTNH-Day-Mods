@@ -1,0 +1,24 @@
+# Day Crafting Station, Simplified Chinese
+
+# Heading above the list, followed by the number of chests
+daycraftingstation.storage=全部存储（%s）
+
+# Tabs below the window, one for everything and one for each chest
+daycraftingstation.tab.all=全部
+daycraftingstation.tab.all.tip=将合成站周围的所有物品汇总为一个有序列表
+daycraftingstation.tab.used=已使用 %s / %s 个槽位
+daycraftingstation.unknown=存储容器
+
+# Where the chest stands, seen from the player. The first word gets a capital letter: "Right, below"
+daycraftingstation.side.left=左侧
+daycraftingstation.side.right=右侧
+daycraftingstation.side.front=前方
+daycraftingstation.side.behind=后方
+daycraftingstation.side.below=下方
+daycraftingstation.side.above=上方
+
+# The chest that takes back what belongs nowhere else
+daycraftingstation.main=主箱子
+daycraftingstation.main.tip=用于收纳其他箱子放不下的物品
+daycraftingstation.main.set=右键点击：设为主箱子
+daycraftingstation.main.unset=右键点击：取消主箱子
