@@ -63,4 +63,4 @@ This mod contains the following items:
 - **Wild Geese Spawn Egg**
 
 ---
-Version 0.14.0 · Minecraft 26.4.1 · Fabric · tested in singleplayer · [Changelog](CHANGELOG.md)
+Version 0.14.0 · Minecraft 26.4.1 · Fabric · tested in singleplayer · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/day-creatures-mc) · [Changelog](CHANGELOG.md)

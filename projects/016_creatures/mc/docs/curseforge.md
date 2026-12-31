@@ -6,6 +6,7 @@ Made from the guide by a script, so both always say the same. Change the guide, 
 
 | Field | Value |
 |---|---|
+| Page | https://www.curseforge.com/minecraft/mc-mods/day-creatures-mc |
 | Name | Day Creatures MC |
 | Summary | Squirrels, deer, foxes, otters, owls and other animals that look for food, hunt, hide and raise their young. |
 | Main category | World Gen |
