@@ -11,6 +11,7 @@ This is a hobby project. It is not part of GTNH and not made or endorsed by the 
 | Mod | Version | What it does | Needs |
 |---|---|---|---|
 | [Day Crafting Station](projects/007_crafting_station/docs/README.md) | 0.3.1 | Your Crafting Station from Tinkers' Construct uses every chest that touches it, even diagonally, not just one | |
+| [Day Creatures](projects/016_creatures/docs/README.md) | 0.14.0 | Squirrels, deer, foxes, otters, owls and other animals that look for food, hunt, hide and raise their young | Day Lib |
 | [Day Dining Table](projects/009_dining_table/docs/README.md) | 0.1.4 | A table that feeds you at the push of a button, always with the food you had least often lately | |
 | [Day Hoppy](projects/010_hopper_plus/docs/README.md) | 0.2.4 | A hopper that works in any direction, even upwards, and pulls from the block you place it on | |
 | [Day IO Plug](projects/003_io_plug/docs/README.md) | 0.4.0 | Connects any machine with an inventory or tank to pipes, even the Bricked Blast Furnace and the Coke Oven | Day Lib |
@@ -21,9 +22,18 @@ This is a hobby project. It is not part of GTNH and not made or endorsed by the 
 | [Day Water Flows](projects/002_water_flows/docs/README.md) | 0.11.0 | Real, finite water: it flows downhill in eight levels, collects at the lowest point and never just disappears | Day Lib |
 | [Day Lib](projects/000_lib/docs/README.md) | 0.16.0 | Shared library for my GTNH Day mods. Install it when one of them asks for it | |
 
+### For plain Minecraft
+
+This one is for people who do not play GTNH. It does not run in the modpack.
+
+| Mod | Version | What it does | Needs |
+|---|---|---|---|
+| [Day Creatures MC](projects/016_creatures/mc/docs/README.md) | 0.14.0 | The animals of Day Creatures for Minecraft 26.4.1 | Fabric Loader |
+
 ## Installing
 
-Built for and tested with **GTNH 2.9.3**. Everything else the mods need, such as GregTech, is already in the pack.
+Built for and tested with **GTNH 2.9.3**. Everything else the mods need, such as GregTech, is already in the pack. Only Day
+Creatures MC is for plain Minecraft, its guide says how to install it.
 
 1. Download the jars from [CurseForge](https://www.curseforge.com/members/snellefiets/projects), or build them as described below.
 2. Put the jar of the mod you want into the `mods` folder of your instance, together with Day Lib if the table says so.
@@ -43,6 +53,7 @@ cd projects/005_light_ball
 ```
 
 If the table says that a mod needs Day Lib, build `projects/000_lib` first, because the mod is built against its jar.
+Day Creatures is in `projects/016_creatures/gtnh`, Day Creatures MC in `projects/016_creatures/mc`.
 
 `main` is where the work goes on, so it can be ahead of CurseForge. The code of each uploaded version has a tag, for example
 `day-lift-0.6.0`.
