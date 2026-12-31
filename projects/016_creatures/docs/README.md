@@ -4,8 +4,7 @@
 
 A squirrel buries a nut, a robin scolds, and somewhere a fox lies flat in the grass. Day Creatures adds squirrels, hares,
 mice, hedgehogs, deer, otters, foxes, owls, robins, blue tits and crows to the Overworld, and wild geese that pass high
-above. They warn each other, raise their young and grow old. They come by themselves, a few at a time, and some visit your
-base.
+above. They warn each other, raise their young and grow old. A few come at a time, some visit your base.
 
 ![Squirrels at an oak, two deer behind them](images/squirrels-and-deer.jpg)
 
@@ -24,7 +23,8 @@ base.
 - **Warnings.** Robins and blue tits scold a hunter, and when one deer leaps away, all of them do.
 - **Spines.** A hedgehog rolls up until the fox gives up.
 - **Squirrels in the trees.** They jump from crown to crown and bury nuts. A few forgotten ones grow into trees.
-- **Food and families.** Where there is enough food, they have young. If not, they move on.
+- **Food and families.** With enough food they have young, otherwise they move on. The countdown to the Tick Day at
+  the top left shows when.
 - **Birds on your roof.** Robins, blue tits and crows rest on roofs, fences and machines.
 
 ![Fox creeping towards a hare](images/fox-and-hare.jpg)
@@ -34,9 +34,8 @@ base.
 - **From the first minute:** there is nothing to craft.
 - **Your animals are safe.** The fox and the owl only hunt animals of this mod, never your livestock.
 - **No trees in your base:** nuts only sprout away from homes and buildings.
-- **Settings:** Esc, Mod Options, Day Creatures, Config. Set how many of each kind may come (0 for none) and how loud the
-  birds are.
-- **The spawn items** are for Creative mode.
+- **Settings:** Esc, Mod Options, Day Creatures, Config. How many of each kind come (0 for none), how loud the birds
+  are. Day Lib can hide the countdown.
 
 ## Dependencies
 
