@@ -34,7 +34,7 @@ public final class StationContainer extends GridContainer {
     private static final int SHIFT_CLICK = 1;
 
     @Nullable
-    private final CombinedStorage storage;
+    public final CombinedStorage storage;
     private final StorageSlots slots;
     private final StorageFiller filler;
     private final Choices choices;

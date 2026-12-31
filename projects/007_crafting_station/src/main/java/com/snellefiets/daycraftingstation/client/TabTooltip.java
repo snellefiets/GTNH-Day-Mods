@@ -25,7 +25,7 @@ final class TabTooltip {
 
     static List<String> forChest(StationContainer station, Tab tab) {
         List<String> lines = new ArrayList<>();
-        lines.add(tab.name);
+        lines.add(NamedLine.asText(tab.name, tab.marks.icons()));
         lines.add(EnumChatFormatting.GRAY + tab.location);
         lines.add(EnumChatFormatting.GRAY + fillLevel(station, tab.number));
         if (tab.number == station.mainChest()) {

@@ -3,32 +3,21 @@ package com.snellefiets.daycraftingstation.client;
 import java.util.Collections;
 import java.util.List;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.audio.PositionedSoundRecord;
 import net.minecraft.client.gui.inventory.GuiContainer;
-import net.minecraft.inventory.Slot;
-import net.minecraft.util.ResourceLocation;
 
 import com.snellefiets.daycraftingstation.station.StationContainer;
 import com.snellefiets.daycraftingstation.storage.CombinedStorage;
 import com.snellefiets.daycraftingstation.storage.Tab;
 
 import codechicken.lib.vec.Rectangle4i;
-import codechicken.nei.api.API;
-import codechicken.nei.api.INEIGuiHandler;
-import codechicken.nei.guihook.GuiContainerManager;
-import codechicken.nei.guihook.IContainerDrawHandler;
-import codechicken.nei.guihook.IContainerInputHandler;
-import codechicken.nei.guihook.IContainerTooltipHandler;
 import tconstruct.tools.gui.CraftingStationGui;
 
 /**
  * The tabs below the crafting window: first all chests together, then each one on its own. They hang at the bottom
  * because the chest area on the left has a different size for every chest, so they would move around while clicking
- * through. NEI lets anyone draw on any window and asks before Minecraft who a click belongs to.
+ * through.
  */
-public final class TabBar
-    implements IContainerDrawHandler, IContainerTooltipHandler, IContainerInputHandler, INEIGuiHandler {
+public final class TabBar extends WindowPart {
 
     private static final int LEFT = 0;
     private static final int RIGHT = 1;
@@ -36,11 +25,7 @@ public final class TabBar
     private TabBar() {}
 
     public static void register() {
-        TabBar bar = new TabBar();
-        GuiContainerManager.addDrawHandler(bar);
-        GuiContainerManager.addTooltipHandler(bar);
-        GuiContainerManager.addInputHandler(bar);
-        API.registerNEIGuiHandler(bar);
+        new TabBar().registerWithNei();
     }
 
     private static List<Tab> tabs(GuiContainer window) {
@@ -100,54 +85,4 @@ public final class TabBar
         }
         return true;
     }
-
-    private static void playClickSound() {
-        Minecraft.getMinecraft()
-            .getSoundHandler()
-            .playSound(PositionedSoundRecord.func_147674_a(new ResourceLocation("gui.button.press"), 1));
-    }
-
-    // What else NEI asks --------------------------------------------------------------------------
-
-    @Override
-    public boolean keyTyped(GuiContainer window, char character, int keyCode) {
-        return false;
-    }
-
-    @Override
-    public void onKeyTyped(GuiContainer window, char character, int keyCode) {}
-
-    @Override
-    public boolean lastKeyTyped(GuiContainer window, char character, int keyCode) {
-        return false;
-    }
-
-    @Override
-    public void onMouseClicked(GuiContainer window, int x, int y, int mouseButton) {}
-
-    @Override
-    public void onMouseUp(GuiContainer window, int x, int y, int mouseButton) {}
-
-    @Override
-    public boolean mouseScrolled(GuiContainer window, int x, int y, int amount) {
-        return false;
-    }
-
-    @Override
-    public void onMouseScrolled(GuiContainer window, int x, int y, int amount) {}
-
-    @Override
-    public void onMouseDragged(GuiContainer window, int x, int y, int mouseButton, long heldTime) {}
-
-    @Override
-    public void onPreDraw(GuiContainer window) {}
-
-    @Override
-    public void renderObjects(GuiContainer window, int mouseX, int mouseY) {}
-
-    @Override
-    public void renderSlotUnderlay(GuiContainer window, Slot slot) {}
-
-    @Override
-    public void renderSlotOverlay(GuiContainer window, Slot slot) {}
 }

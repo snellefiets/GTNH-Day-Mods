@@ -20,6 +20,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.snellefiets.daycraftingstation.storage.CombinedStorage;
 import com.snellefiets.daycraftingstation.storage.ErrorLog;
+import com.snellefiets.daycraftingstation.storage.Marks;
 import com.snellefiets.daycraftingstation.storage.Offset;
 import com.snellefiets.daycraftingstation.storage.Tab;
 
@@ -65,10 +66,11 @@ final class TabBuilder {
     private Tab tab(int number, CombinedStorage.Part part, int slots) {
         Offset position = part.positions[0];
         ItemStack picture = picture(x + position.x, y + position.y, z + position.z);
-        String name = name(part, picture);
+        Marks marks = BlockLabels.at(world, x + position.x, y + position.y, z + position.z);
+        String name = marks.name.isEmpty() ? name(part, picture) : marks.name;
         int columns = slots <= SLOTS_WITH_ALL_COLUMNS ? COLUMNS : COLUMNS - 1;
-        String title = shortened(name, columns * WIDTH_PER_SLOT - MARGIN);
-        return new Tab(number, name, title, location(position), picture);
+        String title = shortened(name, columns * WIDTH_PER_SLOT - MARGIN - HeadingIcons.width(marks));
+        return new Tab(number, name, title, location(position), picture, marks);
     }
 
     /**

@@ -3,9 +3,11 @@ package com.snellefiets.daycraftingstation;
 import net.minecraftforge.common.MinecraftForge;
 
 import com.snellefiets.daycraftingstation.client.ClientStationGuiHandler;
+import com.snellefiets.daycraftingstation.client.HeadingIcons;
 import com.snellefiets.daycraftingstation.client.NewlyFilledSlots;
 import com.snellefiets.daycraftingstation.client.StationOverlayHandler;
 import com.snellefiets.daycraftingstation.client.TabBar;
+import com.snellefiets.daycraftingstation.client.questbook.QuestButton;
 import com.snellefiets.daycraftingstation.network.StationOpened;
 import com.snellefiets.daycraftingstation.station.StationGuiHandler;
 
@@ -29,7 +31,10 @@ public class ClientProxy extends CommonProxy {
         // These classes know NEI, without NEI nobody may load them
         if (Loader.isModLoaded("NotEnoughItems")) {
             TabBar.register();
+            HeadingIcons.register();
             StationOverlayHandler.register();
+            // These also know BetterQuesting
+            if (Loader.isModLoaded("betterquesting")) QuestButton.register();
         }
     }
 

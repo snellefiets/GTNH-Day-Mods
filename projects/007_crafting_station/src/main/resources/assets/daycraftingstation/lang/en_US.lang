@@ -17,6 +17,9 @@ daycraftingstation.side.behind=behind
 daycraftingstation.side.below=below
 daycraftingstation.side.above=above
 
+# The small book in every window that recipes can be put into
+daycraftingstation.questbook=Open quest book
+
 # The chest that takes back what belongs nowhere else
 daycraftingstation.main=Main chest
 daycraftingstation.main.tip=Takes back what has no place in the other chests

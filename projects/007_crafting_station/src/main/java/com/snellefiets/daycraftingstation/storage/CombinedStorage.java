@@ -97,6 +97,12 @@ public abstract class CombinedStorage implements IInventory {
         return Collections.emptyList();
     }
 
+    /** The storage that the heading speaks of, null for all together. The server does not need it. */
+    @Nullable
+    public Tab headingTab() {
+        return null;
+    }
+
     /**
      * Only this storage is visible now, {@link #NONE} = all together. Only the client needs to know for its heading.
      */

@@ -16,12 +16,14 @@ public final class Tab {
     public final String location;
     @Nullable
     public final ItemStack picture;
+    public final Marks marks;
 
-    public Tab(int number, String name, String title, String location, @Nullable ItemStack picture) {
+    public Tab(int number, String name, String title, String location, @Nullable ItemStack picture, Marks marks) {
         this.number = number;
         this.name = name;
         this.title = title;
         this.location = location;
         this.picture = picture;
+        this.marks = marks;
     }
 }

@@ -6,6 +6,8 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.StatCollector;
 
+import org.jetbrains.annotations.Nullable;
+
 /**
  * The combined storage on the client. Only this array knows there what is in the chests, the server fills it through
  * the open window.
@@ -93,10 +95,17 @@ public final class StorageMirror extends CombinedStorage {
         openTab = storage;
     }
 
+    @Nullable
+    @Override
+    public Tab headingTab() {
+        for (Tab tab : tabs) if (tab.number == openTab) return tab;
+        return null;
+    }
+
     /** The heading above the list. */
     @Override
     public String getInventoryName() {
-        for (Tab tab : tabs) if (tab.number == openTab) return tab.title;
-        return StatCollector.translateToLocalFormatted(NAME, storageCount());
+        Tab tab = headingTab();
+        return tab == null ? StatCollector.translateToLocalFormatted(NAME, storageCount()) : tab.title;
     }
 }
