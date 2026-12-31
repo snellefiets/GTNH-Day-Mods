@@ -8,6 +8,10 @@ Thank you for giving my mods a try, and have fun with them.
 
 You can find all of them in [GTNH Day Mods](https://github.com/snellefiets/GTNH-Day-Mods).
 
+## Dependencies
+
+- **GregTech: New Horizons 2.9.3** (required). The modpack my mods are made for.
+
 ## Items in this mod
 
 This mod contains the following items:
@@ -19,4 +23,4 @@ This mod contains the following items:
 - **Creosote Coal**
 
 ---
-Version 0.16.0 · GTNH 2.9.3 · tested in singleplayer · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/day-lib) · [Changelog](CHANGELOG.md)
+Version 0.21.0 · GTNH 2.9.3 · tested in singleplayer · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/day-lib) · [Changelog](CHANGELOG.md)

@@ -30,6 +30,10 @@ Thank you for giving my mods a try, and have fun with them.
 
 You can find all of them in [GTNH Day Mods](https://github.com/snellefiets/GTNH-Day-Mods).
 
+## Dependencies
+
+- **GregTech: New Horizons 2.9.3** (required). The modpack my mods are made for.
+
 ## Items in this mod
 
 This mod contains the following items:
@@ -42,7 +46,7 @@ This mod contains the following items:
 
 ---
 
-Version 0.16.0 · GTNH 2.9.3 · tested in singleplayer · [Changelog](https://github.com/snellefiets/GTNH-Day-Mods/blob/main/projects/000_lib/docs/CHANGELOG.md)
+Version 0.21.0 · GTNH 2.9.3 · tested in singleplayer · [Changelog](https://github.com/snellefiets/GTNH-Day-Mods/blob/main/projects/000_lib/docs/CHANGELOG.md)
 
 Written with the help of AI, checked and played by me. [How these mods are made](https://github.com/snellefiets/GTNH-Day-Mods#how-these-mods-are-made) · [Guide and source](https://github.com/snellefiets/GTNH-Day-Mods/blob/main/projects/000_lib/docs/README.md) · [Report a problem](https://github.com/snellefiets/GTNH-Day-Mods/issues)
 ````
@@ -51,13 +55,16 @@ Written with the help of AI, checked and played by me. [How these mods are made]
 
 | Field | Value |
 |---|---|
-| Display name | Day Lib 0.16.0 |
+| Display name | Day Lib 0.21.0 |
 | Game version | 1.7.10 |
 | Mod loader | Forge |
 | Related projects, all as required dependency | Gretech 5 Unofficial GTNH (1702647) · GTNHLib (688894) · ModularUI (624243) |
 
-Changelog for 0.16.0:
+Changelog for 0.21.0:
 
 ````markdown
-- No changes for players. Day Water Flows needs this version from 0.11.0 on.
+- The Tickbreak is now called Tick Day. It no longer pauses the game: mods do their work while you play on.
+- What the mods did can stand in the chat afterwards. You can switch that off under Mod Options, like the countdown and the
+  warning.
+- Needed by Day Creatures, and by Day Water Flows from 0.12.0 on.
 ````

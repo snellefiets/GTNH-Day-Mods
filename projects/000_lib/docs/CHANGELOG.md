@@ -2,7 +2,10 @@
 
 ## 0.21.0
 
-- No changes for players. Day Water Flows needs this version from 0.12.0 on.
+- The Tickbreak is now called Tick Day. It no longer pauses the game: mods do their work while you play on.
+- What the mods did can stand in the chat afterwards. You can switch that off under Mod Options, like the countdown and the
+  warning.
+- Needed by Day Creatures, and by Day Water Flows from 0.12.0 on.
 
 ## 0.20.0
 
