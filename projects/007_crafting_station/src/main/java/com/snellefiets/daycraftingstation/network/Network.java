@@ -16,5 +16,6 @@ public final class Network {
 
     public static void register() {
         CHANNEL.registerMessage(StationOpened.Handler.class, StationOpened.class, 0, Side.CLIENT);
+        CHANNEL.registerMessage(BulkContents.Handler.class, BulkContents.class, 1, Side.CLIENT);
     }
 }

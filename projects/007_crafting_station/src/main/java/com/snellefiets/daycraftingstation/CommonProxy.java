@@ -3,6 +3,7 @@ package com.snellefiets.daycraftingstation;
 import net.minecraftforge.common.MinecraftForge;
 
 import com.gtnewhorizon.gtnhlib.config.ConfigException;
+import com.snellefiets.daycraftingstation.network.BulkContents;
 import com.snellefiets.daycraftingstation.network.Network;
 import com.snellefiets.daycraftingstation.network.StationOpened;
 import com.snellefiets.daycraftingstation.station.SingleDrops;
@@ -33,4 +34,7 @@ public class CommonProxy {
 
     /** Only on the client. */
     public void receive(StationOpened message) {}
+
+    /** Only on the client. */
+    public void receive(BulkContents message) {}
 }

@@ -2,6 +2,7 @@ package com.snellefiets.daycraftingstation.storage;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.function.Consumer;
 
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
@@ -22,6 +23,9 @@ public final class ConnectedChests extends CombinedStorage {
      * empties a slot and looks again would take another stack right away.
      */
     private final boolean[] emptied;
+    /** null = nobody wants to know what is in the drawers and barrels. */
+    @Nullable
+    private BulkWatch watch;
 
     private ConnectedChests(Layout layout, List<Storage> storages, List<RealSlot> realSlots) {
         super(layout);
@@ -61,6 +65,11 @@ public final class ConnectedChests extends CombinedStorage {
         return list;
     }
 
+    /** Tells what is really in the drawers and barrels, now and whenever it changes. */
+    public void reportBulkContents(Consumer<List<Pile>> listener) {
+        watch = new BulkWatch(storages, listener);
+    }
+
     @Override
     public boolean isUseableByPlayer(EntityPlayer player) {
         for (Storage storage : storages) if (!storage.isUsable(player)) return false;
@@ -83,6 +92,7 @@ public final class ConnectedChests extends CombinedStorage {
     @Override
     public void refill() {
         Arrays.fill(emptied, false);
+        if (watch != null) watch.tick();
     }
 
     /** A barrel always hands out the same stack and changes it later. A copy, so that nobody keeps that one. */

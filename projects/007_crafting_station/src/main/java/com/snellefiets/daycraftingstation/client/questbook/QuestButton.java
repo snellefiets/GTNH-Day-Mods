@@ -17,7 +17,9 @@ import org.jetbrains.annotations.Nullable;
 
 import com.snellefiets.daycraftingstation.client.Layer;
 import com.snellefiets.daycraftingstation.client.WindowPart;
+import com.snellefiets.daycraftingstation.client.stock.SourceWindow;
 
+import betterquesting.api2.client.gui.GuiScreenCanvas;
 import codechicken.lib.vec.Rectangle4i;
 import codechicken.nei.recipe.RecipeInfo;
 
@@ -40,6 +42,7 @@ public final class QuestButton extends WindowPart {
     public static void register() {
         BookVisit visit = new BookVisit();
         MinecraftForge.EVENT_BUS.register(visit);
+        SourceWindow.lookBehind(GuiScreenCanvas.class, page -> visit.window());
         new QuestButton(visit).registerWithNei();
     }
 

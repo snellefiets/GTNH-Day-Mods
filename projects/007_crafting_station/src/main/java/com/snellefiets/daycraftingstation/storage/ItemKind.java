@@ -39,6 +39,21 @@ public final class ItemKind {
         return new ItemKind(stack.getItem(), variant(stack.getItem(), stack.getItemDamage()));
     }
 
+    /**
+     * Would a player count the other one as well when pointing at this item? If the item has no extra data, any will
+     * do.
+     */
+    public static boolean isMeant(ItemStack pointedAt, ItemStack other) {
+        if (!of(pointedAt).equals(of(other))) return false;
+        return hasCondition(pointedAt.getItem()) || !pointedAt.hasTagCompound()
+            || ItemStack.areItemStackTagsEqual(pointedAt, other);
+    }
+
+    /** Is it a tool, or anything else that wears off? */
+    private static boolean hasCondition(Item item) {
+        return item == GregTech.TOOL || item.isDamageable();
+    }
+
     private static int variant(Item item, int meta) {
         // All tools from GregTech are one item
         if (item == GregTech.TOOL) return meta - meta % GREGTECH_META_STEP;

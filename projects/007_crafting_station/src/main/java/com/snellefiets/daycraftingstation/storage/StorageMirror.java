@@ -1,6 +1,7 @@
 package com.snellefiets.daycraftingstation.storage;
 
 import java.util.List;
+import java.util.function.Consumer;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
@@ -19,12 +20,29 @@ public final class StorageMirror extends CombinedStorage {
     private final List<Tab> tabs;
     /** The storage that is currently visible on its own. */
     private int openTab;
+    /** What is really in the drawers and barrels, null until the server has told. */
+    @Nullable
+    private List<Pile> bulkContents;
 
     public StorageMirror(Layout layout, List<Tab> tabs) {
         super(layout);
         this.tabs = tabs;
         openTab = layout.openTab;
         contents = new ItemStack[layout.storageOf.length];
+    }
+
+    public void setBulkContents(List<Pile> piles) {
+        bulkContents = piles;
+    }
+
+    /** Everything in all storages, no matter which tab is open. */
+    public void forEachPile(Consumer<Pile> action) {
+        for (int slot = 0; slot < contents.length; slot++) {
+            ItemStack stack = contents[slot];
+            boolean toldByServer = bulkContents != null && isBulk(slot);
+            if (stack != null && !toldByServer) action.accept(new Pile(stack, stack.stackSize));
+        }
+        if (bulkContents != null) bulkContents.forEach(action);
     }
 
     @Override

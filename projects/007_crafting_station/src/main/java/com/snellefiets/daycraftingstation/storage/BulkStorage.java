@@ -46,6 +46,26 @@ final class BulkStorage extends Storage {
         return true;
     }
 
+    String blockName() {
+        return block.getClass()
+            .getName();
+    }
+
+    /** Everything that is in it, not only the next stack. */
+    void addPiles(PileList list) {
+        if (block.isInvalid()) return;
+        if (StorageRule.isDrawers(block)) {
+            DrawerPiles.add(block, list);
+        } else if (StorageRule.isBarrel(block)) {
+            BarrelPiles.add(block, list);
+        } else {
+            for (RealSlot slot : realSlots()) {
+                ItemStack stack = slot.contents();
+                if (stack != null) list.add(stack, new Pile(stack, stack.stackSize));
+            }
+        }
+    }
+
     /** Nothing is put into the slots of the list, {@link #insert} is there for that. */
     @Override
     boolean canInsert(IInventory chest, int slot, ItemStack stack) {

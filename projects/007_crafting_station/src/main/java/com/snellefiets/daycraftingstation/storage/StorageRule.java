@@ -37,9 +37,8 @@ public final class StorageRule {
 
     private static final Class<?> GREGTECH_MACHINE = findClass(
         "gregtech.api.interfaces.tileentity.IGregTechTileEntity");
-    private static final Class<?>[] BULK_CLASSES = {
-        findClass("com.jaquadro.minecraft.storagedrawers.api.storage.IDrawerGroup"),
-        findClass("mcp.mobius.betterbarrels.common.blocks.TileEntityBarrel") };
+    private static final Class<?> DRAWERS = findClass("com.jaquadro.minecraft.storagedrawers.api.storage.IDrawerGroup");
+    private static final Class<?> BARREL = findClass("mcp.mobius.betterbarrels.common.blocks.TileEntityBarrel");
 
     /** Per block and metadata, whether all slots accept the same. */
     private static final Map<Block, Map<Integer, Boolean>> UNIFORM_SLOTS = new HashMap<>();
@@ -101,11 +100,17 @@ public final class StorageRule {
     }
 
     private static boolean isBulk(TileEntity chest) {
-        if (!(chest instanceof ISidedInventory)) return false;
-        for (Class<?> bulkClass : BULK_CLASSES) {
-            if (isA(chest, bulkClass)) return true;
-        }
-        return false;
+        return chest instanceof ISidedInventory && (isDrawers(chest) || isBarrel(chest));
+    }
+
+    /** A block of Storage Drawers, also a controller. */
+    static boolean isDrawers(TileEntity chest) {
+        return isA(chest, DRAWERS);
+    }
+
+    /** A barrel of JABBA. */
+    static boolean isBarrel(TileEntity chest) {
+        return isA(chest, BARREL);
     }
 
     private static boolean isA(TileEntity chest, @Nullable Class<?> type) {

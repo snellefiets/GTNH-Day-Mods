@@ -30,6 +30,12 @@ public final class BookVisit {
     /** The book keeps its pages. They must not lead to a window that is long gone when its key opens it next time. */
     private final Set<GuiScreenCanvas> pages = Collections.newSetFromMap(new IdentityHashMap<>());
 
+    /** Where the player comes from, null if the book was opened in the world. */
+    @Nullable
+    GuiContainer window() {
+        return window;
+    }
+
     void start(GuiContainer from) {
         window = from;
         Minecraft.getMinecraft()

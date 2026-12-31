@@ -6,10 +6,11 @@
       "name": "Everything Within Reach",
       "icon": { "item": "TConstruct:CraftingStation" },
       "text": [
-        "Your Crafting Station uses every chest that touches it, even diagonally. Shift-click the plus in NEI, and the ingredients come from all of them at once.",
-        "Each chest has a tab below the window, and All shows everything in one list. Right-click a tab to make it the main chest: it takes whatever has no place in the others.",
-        "Full buckets stack in its crafting grid, up to 16 in a slot, so one shift-click on the plus sets up several rounds. Everywhere else they still need a slot each.",
-        "The small book in the window, also at a Crafting Table, opens this quest book. Look up what a quest needs and shift-click the plus: it goes straight into the grid.",
+        "Your Crafting Station uses every chest that touches it, even diagonally. Shift-click the plus in NEI: the ingredients come from all of them.",
+        "Each chest has a tab, and All shows everything. Right-click a tab to make it the main chest: it takes whatever has no place in the others.",
+        "Full buckets stack in the crafting grid, up to 16 in a slot.",
+        "Point at any item: its text now also says how many you have, in your inventory and in all these chests. Beside a recipe, a list shows it for each ingredient.",
+        "The small book in the window, also at a Crafting Table, opens this quest book. Look up what a quest needs and shift-click the plus there.",
         "Put a few chests around your station and open it."
       ],
       "open": "TConstruct:CraftingStation",

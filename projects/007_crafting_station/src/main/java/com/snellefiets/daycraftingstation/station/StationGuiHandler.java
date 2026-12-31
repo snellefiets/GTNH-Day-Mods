@@ -6,6 +6,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import com.snellefiets.daycraftingstation.network.BulkContents;
 import com.snellefiets.daycraftingstation.network.Network;
 import com.snellefiets.daycraftingstation.network.StationOpened;
 import com.snellefiets.daycraftingstation.storage.CombinedStorage;
@@ -32,6 +33,9 @@ public final class StationGuiHandler implements IGuiHandler {
         if (player instanceof EntityPlayerMP playerMP) {
             CombinedStorage.Layout layout = storage == null ? null : storage.layout;
             Network.CHANNEL.sendTo(new StationOpened(x, y, z, toolStation, clickIntoGrid, layout), playerMP);
+            if (storage != null) {
+                storage.reportBulkContents(piles -> Network.CHANNEL.sendTo(new BulkContents(piles), playerMP));
+            }
         }
         return new StationStandIn(real, storage, toolStation, clickIntoGrid)
             .getGuiContainer(player.inventory, world, x, y, z);
