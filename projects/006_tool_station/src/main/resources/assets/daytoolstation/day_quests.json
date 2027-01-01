@@ -9,6 +9,7 @@
         "Repairing a tool ingot by ingot takes forever. The Tool Station and the Tool Forge have three buttons for that.",
         "Put your tool and the ingots into the slots yourself, nothing is taken from your chests. Then pick a button.",
         "Single uses one ingot per slot, as before. Whole ingots takes as many as are fully used. Full repairs the tool completely, even if the last ingot is only partly needed. Hover over a button to see what it costs.",
+        "Building a new tool? Choose it on the left and point at an empty slot to see which part goes in.",
         "Repair something with Full, then tick the box."
       ],
       "checkbox": true,
