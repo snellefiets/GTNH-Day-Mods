@@ -1,0 +1,21 @@
+# Day Tool Station, Simplified Chinese. One line per key
+daytoolstation.button.einzeln=单次修复
+daytoolstation.button.einzeln.info=沿用原版方式，每个槽位仅消耗1个锭
+daytoolstation.button.ganze_barren=整锭修复
+daytoolstation.button.ganze_barren.info=消耗的每个锭都会完整发挥修复量，不浪费溢出部分
+daytoolstation.button.voll=完全修复
+daytoolstation.button.voll.info=将工具彻底修满，最后一个锭可能仅消耗部分修复量
+
+daytoolstation.button.one_ingot=1个锭
+daytoolstation.button.ingots=%s个锭
+daytoolstation.button.then_percent=%s，修复后耐久：%s%%
+daytoolstation.button.then_ammo=%s，修复后弹药：%s
+daytoolstation.button.not_worth_it=当前损耗低于1个锭的修复量
+
+# Something other than an ingot is in the slot, like leather or flint
+daytoolstation.button.einzeln.info.piece=沿用原版方式，每个槽位仅消耗1份材料
+daytoolstation.button.ganze_barren.info.piece=消耗的每份材料都会完整发挥修复量，不浪费溢出部分
+daytoolstation.button.voll.info.piece=将工具彻底修满，最后一份材料可能仅消耗部分修复量
+daytoolstation.button.one_ingot.piece=1份材料
+daytoolstation.button.ingots.piece=%s份材料
+daytoolstation.button.not_worth_it.piece=当前损耗低于1份材料的修复量

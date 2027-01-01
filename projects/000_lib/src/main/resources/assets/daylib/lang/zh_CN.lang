@@ -1,0 +1,39 @@
+# Day Lib, Simplified Chinese. One line per key: tile.daylib.example.name=Example
+tile.daylib.dampfaggregat.name=蒸汽动力单元
+tile.daylib.dampfaggregat.touch=将它放在设备旁任意一面即可
+tile.daylib.dampfaggregat.hint=排气口前方需要留出无遮挡的空位
+tile.daylib.eisenkasten.name=铁机器外壳
+item.daylib.bronzeknopf.name=青铜按钮
+item.daylib.inspection_glass.name=检视镜
+item.daylib.creosote_coal.name=杂酚油煤
+item.daylib.creosote_coal.tooltip.1=可代替煤炭用做燃料，燃烧时间为煤炭的7.5倍
+item.daylib.creosote_coal.tooltip.2=一块可烧炼60个物品
+daylib.inspection_glass.look=手持并看向方块，即可查看其运行状态
+daylib.inspection_glass.report=右键点击可查看完整报告
+daylib.inspection_glass.topics=适用对象：%s
+daylib.powerunit.level=%s / %s L
+daylib.powerunit.steam=蒸汽：%s / %s L
+daylib.powerunit.on=开启
+daylib.powerunit.off_redstone=关闭（红石）
+daylib.powerunit.vent_blocked=排气口被堵塞
+daylib.powerunit.vent_hint=用扳手旋转，使其朝向无遮挡的空位
+
+# Tick Day, every 20 minutes of play
+daylib.tickday.name=结算日
+daylib.tickday.countdown=距离下一次%2$s还有%1$s。
+daylib.tickday.announce=距离结算日还有%s秒！
+daylib.tickday.result=%s（%s毫秒）
+daylib.tickday.command.usage=/tickday now | list | <距下次结算日的秒数>
+daylib.tickday.command.entry=%s %s
+daylib.tickday.command.set=距下次结算日还有%s秒。
+daylib.tickday.command.no_task=没有模组需要结算日，未开启倒计时。
+
+# Mod Options
+config.daylib.tickbreak=结算日
+config.daylib.tickbreak.showcountdown=结算日：在左上角显示倒计时
+config.daylib.tickbreak.announce=结算日：提前30秒在聊天栏发送提醒
+config.daylib.tickbreak.showresults=结算日：在聊天栏显示结果
+config.daylib.powerunit=蒸汽动力单元
+config.daylib.powerunit.tankliters=蒸汽动力单元：满载时的蒸汽量（升）
+config.daylib.powerunit.ventliters=蒸汽动力单元：触发排气的蒸汽消耗量（升）
+config.daylib.powerunit.ventdamage=蒸汽动力单元：排气造成的伤害

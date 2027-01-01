@@ -1,0 +1,33 @@
+# Day IO Plug, Simplified Chinese. One line per key: tile.dayioplug.example.name=Example
+tile.dayioplug.ioplug.name=IO接驳器
+
+dayioplug.window.items=物品
+dayioplug.window.fluid=流体
+dayioplug.window.input=输入
+dayioplug.window.output=输出
+dayioplug.window.slot=槽位
+dayioplug.window.tank=流体槽
+dayioplug.window.all=全部
+dayioplug.window.all_slots=全部%s个槽位
+dayioplug.window.all_single=1个槽位
+dayioplug.window.tank_by_machine=流体槽：由机器决定
+dayioplug.window.no_machine=无机器
+dayioplug.window.checking=正在检测机器
+dayioplug.window.empty=空
+dayioplug.window.contents_items=%s x %s
+dayioplug.window.contents_fluid=%s L %s
+dayioplug.window.furnace=熔炉 %s
+dayioplug.window.furnace_side=%s侧
+dayioplug.window.furnace_above=上方
+dayioplug.window.furnace_below=下方
+
+dayioplug.direction.north=北
+dayioplug.direction.south=南
+dayioplug.direction.west=西
+dayioplug.direction.east=东
+
+dayioplug.waila.slot=%s，%s，槽位 %s
+dayioplug.waila.all=%s，%s，全部
+dayioplug.waila.tank=%s，%s，流体槽 %s
+dayioplug.waila.no_number=%s，%s
+dayioplug.waila.furnace=熔炉 %s，%s
