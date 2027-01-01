@@ -11,7 +11,7 @@ This is a hobby project. It is not part of GTNH and not made or endorsed by the 
 | Mod | Version | What it does | Needs |
 |---|---|---|---|
 | [Day Block Labels](projects/012_block_labels/docs/README.md) | 0.8.1 | Put flat item icons on chests and any other block, so you can see what belongs where without opening anything | |
-| [Day Crafting Station](projects/007_crafting_station/docs/README.md) | 0.3.1 | Your Crafting Station from Tinkers' Construct uses every chest that touches it, even diagonally, not just one | |
+| [Day Crafting Station](projects/007_crafting_station/docs/README.md) | 0.5.1 | Your Crafting Station from Tinkers' Construct uses every chest that touches it, even diagonally, not just one | |
 | [Day Creatures](projects/016_creatures/docs/README.md) | 0.14.0 | Squirrels, deer, foxes, otters, owls and other animals that look for food, hunt, hide and raise their young | Day Lib |
 | [Day Dining Table](projects/009_dining_table/docs/README.md) | 0.1.4 | A table that feeds you at the push of a button, always with the food you had least often lately | |
 | [Day Hoppy](projects/010_hopper_plus/docs/README.md) | 0.2.4 | A hopper that works in any direction, even upwards, and pulls from the block you place it on | |
