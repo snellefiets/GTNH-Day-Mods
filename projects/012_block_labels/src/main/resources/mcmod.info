@@ -1,0 +1,21 @@
+{
+  "modListVersion": 2,
+  "modList": [{
+    "modid": "${modId}",
+    "name": "${modName}",
+    "description": "Prints items onto any block, from chests to plain stone, on any of its six sides, so you can see what belongs where without opening anything. Only a thin wooden line sits below the item, and a click on it sets items, position and size. It can also give the block a name, labels and tags, which the Holo Glasses show. It is only about labelling, so no sorting, no filters and no display of how much is inside.",
+    "version": "${modVersion}",
+    "mcversion": "${minecraftVersion}",
+    "url": "",
+    "updateUrl": "",
+    "authorList": ["Snellefiets"],
+    "credits": "",
+    "logoFile": "",
+    "screenshots": [],
+    "parent": "",
+    "requiredMods": [],
+    "dependencies": [],
+    "dependants": [],
+    "useDependencyInformation": false
+  }]
+}

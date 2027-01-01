@@ -1,0 +1,20 @@
+# Day Block Labels, English
+tile.dayblocklabels.block_label.name=Block Label
+tile.dayblocklabels.block_label.tooltip1=Place it on any side of a block.
+tile.dayblocklabels.block_label.tooltip2=Ctrl + right-click the wooden line to show the item in your hand.
+tile.dayblocklabels.block_label.tooltip3=Right-click the line to change everything else.
+gui.dayblocklabels.items=Items
+gui.dayblocklabels.position=Position
+gui.dayblocklabels.size=Size
+gui.dayblocklabels.size.s=S
+gui.dayblocklabels.size.m=M
+gui.dayblocklabels.size.l=L
+gui.dayblocklabels.rotate=Rotate
+gui.dayblocklabels.wood=Wood
+gui.dayblocklabels.preview=Preview
+gui.dayblocklabels.naming=Naming & Tagging
+gui.dayblocklabels.name=Name
+gui.dayblocklabels.labels=Labels
+gui.dayblocklabels.tags=Tags
+gui.dayblocklabels.clear=Clear
+gui.dayblocklabels.remove=Click to remove
