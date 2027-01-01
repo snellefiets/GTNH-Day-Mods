@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.22.0
+
+- New item: Dompost. It only has a use and a way to make it if you also use a mod that needs it.
+
 ## 0.21.0
 
 - The Tickbreak is now called Tick Day. It no longer pauses the game: mods do their work while you play on.

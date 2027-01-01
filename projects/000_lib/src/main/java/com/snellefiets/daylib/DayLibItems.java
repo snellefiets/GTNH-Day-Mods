@@ -13,11 +13,14 @@ import cpw.mods.fml.common.registry.GameRegistry;
 public final class DayLibItems {
 
     public static final String BRONZE_BUTTON = "bronzeknopf";
+    public static final String DOMPOST = "dompost";
 
     public static Item bronzeButton;
     public static Item inspectionGlass;
     /** Burns wherever coal burns. Only made with Day Fuels. */
     public static Item creosoteCoal;
+    /** Compost, shared by the mods that make it and the ones that use it. */
+    public static Item dompost;
 
     private DayLibItems() {}
 
@@ -30,5 +33,7 @@ public final class DayLibItems {
         GameRegistry.registerItem(inspectionGlass, ItemInspectionGlass.NAME);
         creosoteCoal = new ItemWithTooltip(DayLib.MOD_ID, CreosoteCoal.NAME, 2);
         GameRegistry.registerItem(creosoteCoal, CreosoteCoal.NAME);
+        dompost = new ItemWithTooltip(DayLib.MOD_ID, DOMPOST, 1);
+        GameRegistry.registerItem(dompost, DOMPOST);
     }
 }
