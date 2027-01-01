@@ -6,6 +6,7 @@ Made from the guide by a script, so both always say the same. Change the guide, 
 
 | Field | Value |
 |---|---|
+| Page | https://www.curseforge.com/minecraft/mc-mods/day-block-labels |
 | Name | Day Block Labels |
 | Summary | For GregTech: New Horizons (GTNH): put flat item icons on chests and any other block, so you can see what belongs where without opening anything. |
 | Main category | Storage |

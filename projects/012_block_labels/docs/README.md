@@ -50,4 +50,4 @@ This mod contains the following items:
 - **Block Label**
 
 ---
-Version 0.8.1 · GTNH 2.9.3 · tested in singleplayer · [Changelog](CHANGELOG.md)
+Version 0.8.1 · GTNH 2.9.3 · tested in singleplayer · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/day-block-labels) · [Changelog](CHANGELOG.md)
