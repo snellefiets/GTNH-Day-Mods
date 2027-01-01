@@ -1,6 +1,7 @@
 package com.snellefiets.daywaterflows.messenger;
 
 import com.snellefiets.daywaterflows.flow.FlowRules;
+import com.snellefiets.daywaterflows.flow.Surface;
 
 /** From which difference on a full block gives something to a low one. */
 final class GivingRule {

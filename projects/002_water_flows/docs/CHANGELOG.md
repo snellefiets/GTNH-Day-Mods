@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.14.0
+
+- Long ditches now fill up to the end. If the water beside a block is a little higher, it follows that water up to 64 blocks,
+  also around corners, and fetches some from where it is clearly higher. In a narrow ditch every block ends up at 7/8 or more,
+  as long as something keeps filling the front.
+- New setting under “Near and far”: “Follow higher water”, how many blocks far. 0 switches it off.
+
 ## 0.13.0
 
 - New: Long Distance Waterflow. A lake that is connected to the sea fills up again, even far away and around many corners. Now

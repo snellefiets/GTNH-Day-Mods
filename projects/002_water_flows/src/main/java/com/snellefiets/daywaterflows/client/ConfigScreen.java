@@ -44,8 +44,8 @@ public final class ConfigScreen extends GuiConfig {
         { PerformanceConfig.class, "farBlocks" }, { ControlTickerConfig.class, "farRunners" },
         { ControlTickerConfig.class, "farInterval" },
         // For both
-        { ControlTickerConfig.class, "range" }, { ControlTickerConfig.class, "minDifference" },
-        { PerformanceConfig.class, "timeMicroseconds" },
+        { ControlTickerConfig.class, "range" }, { ControlTickerConfig.class, "followRange" },
+        { ControlTickerConfig.class, "minDifference" }, { PerformanceConfig.class, "timeMicroseconds" },
         // Long Distance Waterflow
         { MessengerConfig.class, "enabled" }, { MessengerConfig.class, "strategy" }, { MessengerConfig.class, "count" },
         { MessengerConfig.class, "distance" }, { MessengerConfig.class, "rings" },

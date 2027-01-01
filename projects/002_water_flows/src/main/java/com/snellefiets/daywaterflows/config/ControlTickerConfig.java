@@ -39,6 +39,13 @@ public final class ControlTickerConfig {
     @Config.RangeInt(min = 0, max = 64)
     public static volatile int range;
 
+    @Config.Comment({
+        "If the water beside a block is a little higher, a runner follows it this many blocks and fetches some from where it is clearly higher.",
+        "So long ditches fill up to the end. Longer ditches need a higher value, and that takes more time. 0 = not at all." })
+    @Config.DefaultInt(64)
+    @Config.RangeInt(min = 0, max = 256)
+    public static volatile int followRange;
+
     @Config.Comment("Runners and messengers even out levels from this difference on, in eighths of a block.")
     @Config.DefaultInt(2)
     @Config.RangeInt(min = 2, max = 8)

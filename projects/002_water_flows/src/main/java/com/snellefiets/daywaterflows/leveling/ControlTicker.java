@@ -9,6 +9,7 @@ import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
 import com.snellefiets.daywaterflows.compat.BubbleColumns;
 import com.snellefiets.daywaterflows.config.ControlTickerConfig;
 import com.snellefiets.daywaterflows.flow.ChunkData;
+import com.snellefiets.daywaterflows.flow.FlowWorld;
 import com.snellefiets.daywaterflows.flow.FlowingLiquid;
 import com.snellefiets.daywaterflows.flow.FlowingLiquids;
 import com.snellefiets.daywaterflows.flow.LiquidFlow;
@@ -26,6 +27,7 @@ public final class ControlTicker {
     /** Is something still standing still in this chunk that would run otherwise? */
     private final Predicate<ChunkData> isHeldBack;
     private LevelingRule levelingRule;
+    private HigherWaterRule higherWaterRule;
     private final ColumnRunner nearRunner;
     private final ColumnRunner farRunner;
     /** If another mod writes water into a dry chunk without reporting it, only this one finds it. */
@@ -46,6 +48,10 @@ public final class ControlTicker {
     /** Comes before the two others in every tick. The settings may have changed since the last one. */
     public void tick() {
         levelingRule = new LevelingRule(flow.rules, ControlTickerConfig.range, ControlTickerConfig.minDifference);
+        higherWaterRule = new HigherWaterRule(
+            flow.rules,
+            ControlTickerConfig.followRange,
+            ControlTickerConfig.minDifference);
         sinceNear++;
         sinceFar++;
     }
@@ -96,7 +102,9 @@ public final class ControlTicker {
         if (top == NO_LIQUID) {
             return false;
         }
-        levelingRule.levelOut(flow.view(flow.liquidAt(x, top, z)), x, top, z);
+        FlowWorld surface = flow.view(flow.liquidAt(x, top, z));
+        levelingRule.levelOut(surface, x, top, z);
+        higherWaterRule.fetch(surface, x, top, z);
         return true;
     }
 

@@ -1,6 +1,7 @@
 package com.snellefiets.daywaterflows.messenger;
 
 import com.snellefiets.daywaterflows.flow.IRuleWorld;
+import com.snellefiets.daywaterflows.flow.Surface;
 
 /** A block at the surface that is not full. */
 final class Start {

@@ -12,6 +12,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.EnumSource;
 
 import com.snellefiets.daywaterflows.flow.FlowRules;
+import com.snellefiets.daywaterflows.flow.Surface;
 import com.snellefiets.daywaterflows.flow.TestWorld;
 
 class MessengerTest {

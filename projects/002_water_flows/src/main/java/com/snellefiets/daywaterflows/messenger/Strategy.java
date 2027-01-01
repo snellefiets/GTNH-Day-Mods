@@ -1,5 +1,7 @@
 package com.snellefiets.daywaterflows.messenger;
 
+import com.snellefiets.daywaterflows.flow.Surface;
+
 /** Which way a messenger takes. The names stand in the config file. */
 public enum Strategy {
 

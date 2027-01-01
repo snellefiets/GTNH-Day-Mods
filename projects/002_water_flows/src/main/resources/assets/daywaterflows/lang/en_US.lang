@@ -104,6 +104,7 @@ config.daywaterflows.leveling.nearinterval=Near runner interval in ticks
 config.daywaterflows.leveling.farrunners=Far runners
 config.daywaterflows.leveling.farinterval=Far runner interval in ticks
 config.daywaterflows.leveling.range=Leveling distance
+config.daywaterflows.leveling.followrange=Follow higher water
 config.daywaterflows.leveling.mindifference=Leveling from difference
 config.daywaterflows.leveling.playerradius=Wake radius around players
 config.daywaterflows.messengers.enabled=Long Distance Waterflow

@@ -1,5 +1,7 @@
 package com.snellefiets.daywaterflows.messenger;
 
+import com.snellefiets.daywaterflows.flow.Surface;
+
 /**
  * The full water around the target gives to the low water around the start, block for block and ring after ring, 1 step
  * each.

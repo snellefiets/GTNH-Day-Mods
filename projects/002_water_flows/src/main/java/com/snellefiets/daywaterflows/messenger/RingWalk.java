@@ -1,5 +1,7 @@
 package com.snellefiets.daywaterflows.messenger;
 
+import com.snellefiets.daywaterflows.flow.Surface;
+
 import it.unimi.dsi.fastutil.longs.LongArrayList;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 

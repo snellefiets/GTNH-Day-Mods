@@ -1,6 +1,7 @@
 package com.snellefiets.daywaterflows.messenger;
 
 import com.snellefiets.daywaterflows.flow.Sides;
+import com.snellefiets.daywaterflows.flow.Surface;
 
 /**
  * Straight ahead, and at every shore on in a random direction. It only turns back in a dead end. Now and then it also

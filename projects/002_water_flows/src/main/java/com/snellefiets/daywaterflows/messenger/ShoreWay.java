@@ -1,6 +1,7 @@
 package com.snellefiets.daywaterflows.messenger;
 
 import com.snellefiets.daywaterflows.flow.Sides;
+import com.snellefiets.daywaterflows.flow.Surface;
 
 /**
  * Straight to the shore, then along it with one hand on it. Every now and then it looks out into the water, that does

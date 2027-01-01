@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 
+import com.snellefiets.daywaterflows.flow.Surface;
 import com.snellefiets.daywaterflows.flow.TestWorld;
 
 class WayTest {
