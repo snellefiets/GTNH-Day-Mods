@@ -33,7 +33,7 @@ public final class LevelingRule {
             return false;
         }
         int one = world.random(Sides.COUNT);
-        int other = world.random(2) == 0 ? one : across(one, world.random(2));
+        int other = world.random(2) == 0 ? one : Sides.across(one, world.random(2));
         int thereX = x;
         int thereZ = z;
         for (int distance = 0; distance < range; distance++) {
@@ -49,10 +49,5 @@ public final class LevelingRule {
             }
         }
         return false;
-    }
-
-    /** West and east lie across north and south. */
-    private static int across(int side, int which) {
-        return (side < 2 ? 2 : 0) + which;
     }
 }

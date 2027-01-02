@@ -5,6 +5,7 @@ import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.Gui;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.StatCollector;
 
 import org.lwjgl.opengl.GL11;
@@ -41,10 +42,9 @@ final class TabPainter {
     /** The open tab reaches this far over the edge of the window. */
     private static final int OVERLAP = 3;
     private static final int PICTURE = 16;
-    /**
-     * NEI is this much further in front while others may draw. The tabs have to stay behind what hangs on the mouse.
-     */
-    private static final int NEI_DEPTH = 200;
+    /** So large are one, two or three icons. All of them fit side by side over the picture. */
+    private static final int[] ICON_SIZES = { 10, 8, 6 };
+    private static final int ICONS_TO_EDGE = 2;
 
     private static final int FRAME = 0xFF000000;
     private static final String[] STAR = { "...#...", "..###..", "#######", ".#####.", ".##.##.", "##...##" };
@@ -61,23 +61,18 @@ final class TabPainter {
     }
 
     void draw(int openTab, int mainChest, int hoveredIndex) {
-        GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_DEPTH_BUFFER_BIT);
-        GL11.glPushMatrix();
-        GL11.glTranslatef(0, 0, -NEI_DEPTH);
-        GL11.glDisable(GL11.GL_LIGHTING);
-        GL11.glEnable(GL11.GL_DEPTH_TEST);
-        GL11.glDepthMask(true);
+        Layer.onWindow(() -> drawAll(openTab, mainChest, hoveredIndex));
+    }
+
+    private void drawAll(int openTab, int mainChest, int hoveredIndex) {
         // Also paints over what lies further in front. After that the pictures are visible in front of it
         GL11.glDepthFunc(GL11.GL_ALWAYS);
         drawBoxes(openTab, hoveredIndex);
         GL11.glDepthFunc(GL11.GL_LEQUAL);
         drawPictures();
-        GL11.glPopMatrix();
         GL11.glDisable(GL11.GL_LIGHTING);
         GL11.glDisable(GL11.GL_DEPTH_TEST);
         for (int i = 0; i < tabs.size(); i++) if (tabs.get(i).number == mainChest) drawStar(places.at(i + 1));
-        GL11.glColor4f(1, 1, 1, 1);
-        GL11.glPopAttrib();
     }
 
     private void drawBoxes(int openTab, int hoveredIndex) {
@@ -85,8 +80,8 @@ final class TabPainter {
             int number = index == 0 ? CombinedStorage.NONE : tabs.get(index - 1).number;
             Look look = index == hoveredIndex ? Look.HOVERED : Look.CLOSED;
             if (number == openTab) look = Look.OPEN;
-            drawBox(places.at(index), look, places.isInFirstRow(index));
-            if (index == 0) drawAll(places.at(index), look);
+            drawBox(places.at(index), look, places.hangsOnWindow(index));
+            if (index == 0) drawWord(places.at(index), look);
         }
     }
 
@@ -106,7 +101,7 @@ final class TabPainter {
         Gui.drawRect(left + 1, bottom - 2, right - 1, bottom - 1, look.dark);
     }
 
-    private static void drawAll(Rectangle4i place, Look look) {
+    private static void drawWord(Rectangle4i place, Look look) {
         FontRenderer font = Minecraft.getMinecraft().fontRenderer;
         String text = StatCollector.translateToLocal("daycraftingstation.tab.all");
         int x = place.x + center(place.w, font.getStringWidth(text) - 1);
@@ -120,7 +115,15 @@ final class TabPainter {
             int x = place.x + center(place.w, PICTURE);
             int y = place.y + center(place.h, PICTURE);
             if (tabs.get(i).picture != null) GuiContainerManager.drawItem(x, y, tabs.get(i).picture);
+            drawIcons(place, tabs.get(i).marks.iconsOfFirst());
         }
+    }
+
+    /** At the top left, so that the star at the bottom right never covers one. */
+    private static void drawIcons(Rectangle4i place, List<ItemStack> icons) {
+        if (icons.isEmpty()) return;
+        List<ItemStack> shown = icons.subList(0, Math.min(icons.size(), ICON_SIZES.length));
+        IconRow.draw(shown, place.x + ICONS_TO_EDGE, place.y + ICONS_TO_EDGE, ICON_SIZES[shown.size() - 1]);
     }
 
     private static int center(int available, int size) {

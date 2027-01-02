@@ -1,0 +1,27 @@
+{
+  "order": 30,
+  "quests": [
+    {
+      "id": "block_labels",
+      "name": "What Goes Where",
+      "icon": { "item": "dayblocklabels:block_label" },
+      "text": [
+        "Which chest was the coal in? Put a label on it.",
+        "Place a Block Label on any side of a chest, or of any other block. Then hold Ctrl and right-click the thin wooden line with an item in your hand, and that item appears on the block. You keep yours.",
+        "Right-click the line without Ctrl to set up to three items, their position and size, to rotate it or to change its wood. Left-click the line to take the label off. Everywhere else the chest opens as usual.",
+        "Naming & Tagging in the same window gives the block a name, labels and tags. Holo Glasses show them."
+      ],
+      "optional": [
+        { "item": "minecraft:paper" },
+        { "item": "minecraft:stick", "count": 2, "ore": "stickWood" },
+        { "item": "minecraft:chest" }
+      ],
+      "items": [
+        { "item": "dayblocklabels:block_label", "count": 8 }
+      ],
+      "rewards": [
+        { "item": "dreamcraft:CoinTechnicianI", "count": 5 }
+      ]
+    }
+  ]
+}

@@ -19,3 +19,6 @@ daytoolstation.button.voll.info.piece=The last one maybe only in part
 daytoolstation.button.one_ingot.piece=1 piece
 daytoolstation.button.ingots.piece=%s pieces
 daytoolstation.button.not_worth_it.piece=Less is missing than one piece restores
+
+# On an empty slot for a part and in the list of parts, below the name. %s is the key set in NEI
+daytoolstation.part.recipe=%s: how to make it

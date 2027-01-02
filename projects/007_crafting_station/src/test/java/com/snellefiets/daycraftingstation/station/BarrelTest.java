@@ -12,7 +12,14 @@ import static com.snellefiets.daycraftingstation.station.TestBench.INVENTORY;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
+
+import com.snellefiets.daycraftingstation.storage.Pile;
+import com.snellefiets.daycraftingstation.storage.StorageMirror;
 
 /** Drawers and barrels: they only show one stack at a time and hold much more. */
 class BarrelTest {
@@ -78,5 +85,46 @@ class BarrelTest {
         p.clickAndTick(INVENTORY, LEFT, SHIFT_CLICK);
         assertEquals(60, drawer.amount[2]);
         assertEquals(0, drawer.amount[0]);
+    }
+
+    /** A single stack is all the window shows of it. */
+    @Test
+    void reportsEverythingAndOnlyWhenItChanges() {
+        TestBench p = new TestBench();
+        TestBarrel barrel = p.barrel(1, 1, 1, 2, 640)
+            .fill(0, cobblestone(1), 500);
+        p.barrel(-1, 0, 0, 1, 640);
+        p.chest(1, 0, 0, iron(5));
+        p.open();
+        List<String> reports = new ArrayList<>();
+        p.storage.reportBulkContents(piles -> {
+            List<String> report = new ArrayList<>();
+            for (Pile pile : piles) report.add(pile.amount + " " + Stacks.name(pile.item));
+            reports.add(report.toString());
+        });
+        for (int i = 0; i < 25; i++) p.storage.refill();
+        assertEquals("[[64 minecraft:cobblestone@0]]", reports.toString());
+        barrel.fill(1, iron(1), 3);
+        for (int i = 0; i < 25; i++) p.storage.refill();
+        assertEquals("[64 minecraft:cobblestone@0, 3 minecraft:iron_ingot@0]", reports.get(1));
+        assertEquals(2, reports.size());
+    }
+
+    @Test
+    void clientCountsWhatTheServerReports() {
+        TestBench p = new TestBench();
+        p.barrel(1, 1, 1, 1, 640)
+            .fill(0, cobblestone(1), 500);
+        p.chest(1, 0, 0, iron(5));
+        p.open();
+        assertEquals("[64, 5]", amounts(p));
+        ((StorageMirror) p.onClient.storage).setBulkContents(Collections.singletonList(new Pile(cobblestone(1), 500)));
+        assertEquals("[5, 500]", amounts(p));
+    }
+
+    private static String amounts(TestBench p) {
+        List<Long> amounts = new ArrayList<>();
+        ((StorageMirror) p.onClient.storage).forEachPile(pile -> amounts.add(pile.amount));
+        return amounts.toString();
     }
 }

@@ -13,6 +13,7 @@ import com.snellefiets.daywaterflows.config.DisplacementConfig;
 import com.snellefiets.daywaterflows.config.FlowConfig;
 import com.snellefiets.daywaterflows.config.GapsConfig;
 import com.snellefiets.daywaterflows.config.LiquidsConfig;
+import com.snellefiets.daywaterflows.config.MessengerConfig;
 import com.snellefiets.daywaterflows.config.PerformanceConfig;
 import com.snellefiets.daywaterflows.config.PipeConfig;
 import com.snellefiets.daywaterflows.config.PumpConfig;
@@ -33,7 +34,7 @@ import cpw.mods.fml.client.config.IConfigElement;
 @SuppressWarnings("rawtypes")
 public final class ConfigScreen extends GuiConfig {
 
-    /** What happens near a player and what happens far away. In the file this is spread over three categories. */
+    /** What happens near a player and what happens far away. In the file this is spread over four categories. */
     private static final Object[][] NEAR_AND_FAR = {
         // Near
         { PerformanceConfig.class, "nearRings" }, { FlowConfig.class, "intervalTicks" },
@@ -43,8 +44,12 @@ public final class ConfigScreen extends GuiConfig {
         { PerformanceConfig.class, "farBlocks" }, { ControlTickerConfig.class, "farRunners" },
         { ControlTickerConfig.class, "farInterval" },
         // For both
-        { ControlTickerConfig.class, "range" }, { ControlTickerConfig.class, "minDifference" },
-        { PerformanceConfig.class, "timeMicroseconds" } };
+        { ControlTickerConfig.class, "range" }, { ControlTickerConfig.class, "followRange" },
+        { ControlTickerConfig.class, "minDifference" }, { PerformanceConfig.class, "timeMicroseconds" },
+        // Long Distance Waterflow
+        { MessengerConfig.class, "enabled" }, { MessengerConfig.class, "strategy" }, { MessengerConfig.class, "count" },
+        { MessengerConfig.class, "distance" }, { MessengerConfig.class, "rings" },
+        { MessengerConfig.class, "interval" }, { MessengerConfig.class, "intervalAfterFind" } };
 
     private static final Object[][] FLOW = { { FlowConfig.class, "minDifference" }, { FlowConfig.class, "edgeSearch" },
         { FlowConfig.class, "dipSearch" } };

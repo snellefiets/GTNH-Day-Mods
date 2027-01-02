@@ -14,6 +14,8 @@ import com.snellefiets.daywaterflows.flow.ChunkData;
 import com.snellefiets.daywaterflows.flow.LiquidFlow;
 import com.snellefiets.daywaterflows.leveling.ControlTicker;
 import com.snellefiets.daywaterflows.leveling.PlayerCheck;
+import com.snellefiets.daywaterflows.messenger.LoadedSurfaces;
+import com.snellefiets.daywaterflows.messenger.Messengers;
 import com.snellefiets.daywaterflows.sealing.Sealing;
 
 /**
@@ -28,8 +30,10 @@ public final class Overworld {
     private static final double UNTIL_SEALING = 0.25;
     /** After that it is the turn of the near blocks up to here. */
     private static final double UNTIL_NEAR = 0.75;
-    /** And up to here that of the runners nearby. The far ones are sure to get the rest. */
+    /** And up to here that of the runners nearby. */
     private static final double UNTIL_NEAR_RUNNERS = 0.85;
+    /** Then that of the messengers. The far blocks and runners are sure to get the rest. */
+    private static final double UNTIL_MESSENGERS = 0.92;
 
     /** Client threads also ask, but they only ever get {@code null}. */
     private static volatile Overworld current;
@@ -39,6 +43,7 @@ public final class Overworld {
     public final Leftovers leftovers;
     public final LiquidReplacement replacement;
     public final Sealing sealing;
+    public final Messengers messengers;
     private final Announcer announcer = new Announcer();
     private final ControlTicker controlTicker;
     private final PlayerCheck playerCheck;
@@ -53,6 +58,7 @@ public final class Overworld {
         leftovers = new Leftovers(flow);
         replacement = new LiquidReplacement(flow, leftovers);
         sealing = new Sealing(flow, announcer, announcer::isAnyoneListening);
+        messengers = new Messengers(new LoadedSurfaces(flow, sealing.leaks::holdsBack), flow.rules);
         controlTicker = new ControlTicker(flow, sealing.leaks::holdsBack);
         playerCheck = new PlayerCheck(flow);
     }
@@ -159,6 +165,7 @@ public final class Overworld {
         }
         leftovers.switchOver();
         sealing.switchOver();
+        messengers.callBack();
     }
 
     /** So that none starves the others, each first gets only a part of the time. */
@@ -179,6 +186,8 @@ public final class Overworld {
         playerCheck.tick();
         controlTicker.tick();
         controlTicker.checkNear();
+        flow.clock.until(UNTIL_MESSENGERS);
+        messengers.tick(flow.clock::isUp);
         flow.clock.until(1);
         workFar();
         // If there is still time, it goes on here

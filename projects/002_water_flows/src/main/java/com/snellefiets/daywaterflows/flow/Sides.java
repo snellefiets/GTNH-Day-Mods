@@ -16,7 +16,16 @@ public final class Sides {
 
     private Sides() {}
 
-    static int opposite(int side) {
+    public static int opposite(int side) {
         return side ^ 1;
+    }
+
+    /**
+     * West and east lie across north and south.
+     *
+     * @param which 0 or 1, which of the two
+     */
+    public static int across(int side, int which) {
+        return (side < 2 ? 2 : 0) + which;
     }
 }

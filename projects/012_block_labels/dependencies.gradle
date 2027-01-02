@@ -1,0 +1,33 @@
+/*
+ * Dependencies of this mod.
+ *
+ *   implementation               for building and in runClient. For everything the mod cannot
+ *                                work without (plus required-after:... in @Mod)
+ *   compileOnly                  for building only. For optional mods the pack may lack
+ *   runtimeOnlyNonPublishable    in the test game only (runClient), e.g. NotEnoughItems
+ *
+ * Always take versions from the manifest of the pack version you build for, never "the
+ * latest". The examples below are for GTNH 2.9.3:
+ * https://raw.githubusercontent.com/GTNewHorizons/DreamAssemblerXXL/HEAD/releases/manifests/2.9.3.json
+ *
+ * ":dev" is the jar with readable names. If a mod only offers the regular jar, wrap it in
+ * rfg.deobf("group:name:version"). Do not use "gradlew updateDependencies" here: it fetches
+ * the latest versions, not those of the pack.
+ */
+dependencies {
+    // Iron Chests, only to read the lid. Optional, only one class uses it
+    compileOnly("com.github.GTNewHorizons:ironchest:6.1.13:dev") { transitive = false }
+    // NEI, only to drag items from its list into the window. Optional, only one class uses it
+    compileOnly("com.github.GTNewHorizons:NotEnoughItems:2.8.178-GTNH:dev") { transitive = false }
+
+    // HoloInventory, only to ask whether the Holo Glasses are on. Optional, only one class uses it. The two below it
+    // belong to the glasses, the compiler wants to see everything they are made of
+    compileOnly("com.github.GTNewHorizons:HoloInventory:2.5.18-GTNH:dev") { transitive = false }
+    compileOnly("com.github.GTNewHorizons:Baubles-Expanded:2.2.30-GTNH:dev") { transitive = false }
+    compileOnly("com.github.GTNewHorizons:TinkersConstruct:1.14.126-GTNH:dev") { transitive = false }
+
+    // Automatic tests, they run with every build
+    testImplementation(platform("org.junit:junit-bom:5.14.1"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}

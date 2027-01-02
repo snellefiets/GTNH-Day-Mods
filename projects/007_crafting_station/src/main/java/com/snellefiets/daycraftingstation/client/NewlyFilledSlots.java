@@ -14,6 +14,6 @@ public final class NewlyFilledSlots {
     public void beforeDrawing(GuiScreenEvent.DrawScreenEvent.Pre event) {
         if (!(event.gui instanceof CraftingStationGui window)) return;
         if (!(window.inventorySlots instanceof StationContainer container)) return;
-        if (container.showNewlyFilled()) window.updateChest();
+        if (container.showNewlyFilled()) ChestArea.renew(window);
     }
 }

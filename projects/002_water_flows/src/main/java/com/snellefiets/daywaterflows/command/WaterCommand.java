@@ -12,12 +12,14 @@ import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.IChatComponent;
 
 import com.snellefiets.daywaterflows.chat.ChatMessages;
+import com.snellefiets.daywaterflows.config.MessengerConfig;
 import com.snellefiets.daywaterflows.flow.FlowSwitches;
 import com.snellefiets.daywaterflows.flow.FlowingLiquid;
 import com.snellefiets.daywaterflows.flow.FlowingLiquids;
 import com.snellefiets.daywaterflows.flow.IRuleWorld;
 import com.snellefiets.daywaterflows.flow.LiquidFlow;
 import com.snellefiets.daywaterflows.flow.TickClock;
+import com.snellefiets.daywaterflows.messenger.Messengers;
 import com.snellefiets.daywaterflows.overworld.Overworld;
 import com.snellefiets.daywaterflows.sealing.LeakSealer;
 import com.snellefiets.daywaterflows.sealing.SealingListener;
@@ -179,9 +181,15 @@ public final class WaterCommand extends CommandBase {
         sender.addChatMessage(ChatMessages.text("active", flow.counts.activeAround(chunkX, chunkZ, radius), all));
         sender.addChatMessage(ChatMessages.text("near_far", near, all - near));
         sender.addChatMessage(ChatMessages.text("not_ready", flow.counts.notReady()));
+        sender.addChatMessage(longDistance(Overworld.of(flow.world).messengers));
         TickClock clock = flow.clock;
         sender.addChatMessage(
             ChatMessages.text("time", duration(clock.last()), duration(clock.average()), duration(clock.highest())));
+    }
+
+    private static IChatComponent longDistance(Messengers messengers) {
+        return MessengerConfig.enabled ? ChatMessages.text("long_distance", messengers.sent(), messengers.found())
+            : ChatMessages.text("long_distance_off");
     }
 
     /** 13 steps are "1 5/8". */

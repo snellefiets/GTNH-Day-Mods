@@ -3,7 +3,7 @@
   "modList": [{
     "modid": "${modId}",
     "name": "${modName}",
-    "description": "The normal Crafting Station from Tinkers' Construct uses all chests that touch it, even diagonally, instead of just one. Tabs show each chest by itself, and one of them can be the main chest that takes back leftovers. Full buckets stack in its crafting grid, and only there. It is only about direct neighbors: no pipes, no remote storage, no new blocks.",
+    "description": "The normal Crafting Station from Tinkers' Construct uses all chests that touch it, even diagonally, instead of just one. Tabs show each chest by itself, and one of them can be the main chest that takes back leftovers. Full buckets stack in its crafting grid, and only there. A small button in every crafting window opens the quest book, and recipes from there go straight into the grid. It is only about direct neighbors: no pipes, no remote storage, no new blocks.",
     "version": "${modVersion}",
     "mcversion": "${minecraftVersion}",
     "url": "",

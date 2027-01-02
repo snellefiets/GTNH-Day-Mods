@@ -60,4 +60,4 @@ This mod contains the following items:
 - **Spawn Wild Geese**
 
 ---
-Version 0.14.0 · GTNH 2.9.3 · tested in singleplayer · needs [Day Lib](../../000_lib) · [Changelog](CHANGELOG.md)
+Version 0.14.0 · GTNH 2.9.3 · tested in singleplayer · needs [Day Lib](../../000_lib) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/day-creatures) · [Changelog](CHANGELOG.md)
