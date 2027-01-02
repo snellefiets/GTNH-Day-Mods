@@ -17,6 +17,13 @@ daycraftingstation.side.behind=后方
 daycraftingstation.side.below=下方
 daycraftingstation.side.above=上方
 
+# The small book in every window that recipes can be put into
+daycraftingstation.questbook=打开任务书
+
+# The list beside a recipe, and at its end how many ingredients had no room
+daycraftingstation.needs=你拥有
+daycraftingstation.needs.more=+%s
+
 # The chest that takes back what belongs nowhere else
 daycraftingstation.main=主箱子
 daycraftingstation.main.tip=用于收纳其他箱子放不下的物品

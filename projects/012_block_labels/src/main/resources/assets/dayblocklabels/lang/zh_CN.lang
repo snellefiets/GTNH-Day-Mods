@@ -1,0 +1,20 @@
+# Day Block Labels, Simplified Chinese
+tile.dayblocklabels.block_label.name=方块标签
+tile.dayblocklabels.block_label.tooltip1=可贴在方块的任意一面。
+tile.dayblocklabels.block_label.tooltip2=Ctrl + 右键点击木条，显示手中的物品。
+tile.dayblocklabels.block_label.tooltip3=右键点击木条可调整其他所有设置。
+gui.dayblocklabels.items=物品
+gui.dayblocklabels.position=位置
+gui.dayblocklabels.size=尺寸
+gui.dayblocklabels.size.s=小
+gui.dayblocklabels.size.m=中
+gui.dayblocklabels.size.l=大
+gui.dayblocklabels.rotate=旋转
+gui.dayblocklabels.wood=木材
+gui.dayblocklabels.preview=预览
+gui.dayblocklabels.naming=命名&标记
+gui.dayblocklabels.name=名称
+gui.dayblocklabels.labels=文字标签
+gui.dayblocklabels.tags=标记
+gui.dayblocklabels.clear=清空
+gui.dayblocklabels.remove=点击移除

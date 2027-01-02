@@ -19,3 +19,6 @@ daytoolstation.button.voll.info.piece=将工具彻底修满，最后一份材料
 daytoolstation.button.one_ingot.piece=1份材料
 daytoolstation.button.ingots.piece=%s份材料
 daytoolstation.button.not_worth_it.piece=当前损耗低于1份材料的修复量
+
+# On an empty slot for a part and in the list of parts, below the name. %s is the key set in NEI
+daytoolstation.part.recipe=%s：查看配方
